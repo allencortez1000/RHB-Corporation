@@ -1,0 +1,36 @@
+# Netlify settings for the Rabino Home Builders website.
+# The pages in site/ are already built (npm run build) and committed, so there is no build command:
+# Netlify publishes that folder exactly as it is.
+
+[build]
+  publish = "site"
+
+# STAGING ONLY. Keeps search engines from listing the site while it still has
+# placeholders and no final domain.
+# REMOVE THIS WHOLE BLOCK AT LAUNCH, after the real domain is set in
+# src/data/facts.js (SITE_URL) and the pages are rebuilt.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+# Basic protections on every response.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# A font file never changes under the same name, so browsers may keep it for a year.
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# The scripts carry a hash of their contents in their names, so they never change either.
+[[headers]]
+  for = "/assets/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

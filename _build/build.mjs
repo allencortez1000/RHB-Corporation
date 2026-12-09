@@ -1,0 +1,145 @@
+// Builds the whole website into ../site:
+//     npm run build        (the same as: node _build/build.mjs)
+//
+//  1. Reads every picture's real width and height into src/data/img-sizes.json.
+//  2. Builds the browser code with Vite (React, hydrated on each page) into site/assets/js.
+//  3. Builds a server copy of the same React components, and renders every page in PAGES to static HTML.
+//  4. Writes sitemap.xml and robots.txt, warns about long or repeated titles and descriptions,
+//     and writes KULANG.md (local only) with every placeholder.
+//
+// The result is plain HTML, CSS and JavaScript: site/ is the whole website, and the host needs no build command.
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { build } from 'vite';
+import react from '@vitejs/plugin-react';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const OUT = join(ROOT, 'site');
+const SSR_OUT = join(ROOT, '_build', '.ssr');
+
+/* ---------- 1. picture sizes ---------- */
+// Read from the file itself, so width and height are never guessed and the page does not jump while pictures load.
+function dims(file) {
+  const b = readFileSync(file);
+  if (b[0] === 0x89 && b[1] === 0x50) return [b.readUInt32BE(16), b.readUInt32BE(20)];
+  let i = 2;
+  while (i < b.length - 9) {
+    if (b[i] !== 0xFF) { i++; continue; }
+    const m = b[i + 1];
+    if (m === 0xFF) { i++; continue; }
+    if (m === 0xD8 || m === 0x01 || (m >= 0xD0 && m <= 0xD7)) { i += 2; continue; }
+    if (m >= 0xC0 && m <= 0xCF && m !== 0xC4 && m !== 0xC8 && m !== 0xCC) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
+    i += 2 + b.readUInt16BE(i + 2);
+  }
+  throw new Error(`Cannot read the size of ${file}`);
+}
+const IMG = join(ROOT, 'public', 'assets', 'img');
+const sizes = Object.fromEntries(readdirSync(IMG).filter(f => /\.(jpe?g|png)$/i.test(f)).sort().map(f => [f, dims(join(IMG, f))]));
+writeFileSync(join(ROOT, 'src', 'data', 'img-sizes.json'), JSON.stringify(sizes, null, 1) + '\n');
+
+/* ---------- 2 and 3. browser code, then the server renderer ---------- */
+const shared = { root: ROOT, base: './', configFile: false, logLevel: 'warn', plugins: [react()] };
+await build({
+  ...shared,
+  publicDir: 'public',
+  build: {
+    outDir: OUT, emptyOutDir: true, manifest: true, target: 'es2020',
+    rollupOptions: {
+      input: join(ROOT, 'src', 'entry-client.jsx'),
+      output: {
+        entryFileNames: 'assets/js/[name]-[hash].js',
+        chunkFileNames: 'assets/js/[name]-[hash].js',
+        assetFileNames: 'assets/js/[name]-[hash][extname]',
+      },
+    },
+  },
+});
+await build({
+  ...shared,
+  publicDir: false,
+  build: { ssr: join(ROOT, 'src', 'entry-server.jsx'), outDir: SSR_OUT, emptyOutDir: true, rollupOptions: { output: { entryFileNames: 'entry-server.mjs' } } },
+});
+// Imported by its plain address: the page chunks import shared code back from this same file,
+// and a query string here would load it twice, with two copies of the page context.
+const ssr = await import(pathToFileURL(join(SSR_OUT, 'entry-server.mjs')).href);
+const { PAGES, SITE_URL, TODAY, documentHtml, render } = ssr;
+
+// What each page links: the hashed entry script, the chunks to preload, and the stylesheet with a fingerprint.
+const manifestFile = join(OUT, '.vite', 'manifest.json');
+const manifest = JSON.parse(readFileSync(manifestFile, 'utf8'));
+rmSync(join(OUT, '.vite'), { recursive: true, force: true });
+const entry = Object.values(manifest).find(c => c.isEntry);
+const chunkFiles = (key, seen = new Set()) => {
+  const c = manifest[key];
+  if (!c || seen.has(key)) return [];
+  seen.add(key);
+  return [c.file, ...(c.imports || []).flatMap(k => chunkFiles(k, seen))];
+};
+const entryKey = Object.keys(manifest).find(k => manifest[k] === entry);
+const entryDeps = chunkFiles(entryKey).slice(1);
+const cssVer = createHash('sha1').update(readFileSync(join(OUT, 'assets', 'css', 'site.css'))).digest('hex').slice(0, 8);
+const share = sizes['share-rabino.jpg'];
+
+/* ---------- write the pages ---------- */
+const write = (p, text) => { const f = join(OUT, p); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, text, 'utf8'); };
+const kulang = [];
+for (const p of PAGES) {
+  const { html, kulang: found } = await render(p);
+  found.forEach(what => kulang.push({ page: p.path, what }));
+  const pageChunks = chunkFiles(p.module).filter(f => f !== entry.file);
+  write(p.path, documentHtml(p, html, {
+    css: `assets/css/site.css?v=${cssVer}`,
+    js: entry.file,
+    preload: [...new Set([...entryDeps, ...pageChunks])],
+    share,
+  }));
+}
+rmSync(SSR_OUT, { recursive: true, force: true });
+
+/* ---------- 4. sitemap, robots, checks, KULANG.md ---------- */
+const clean = p => `${SITE_URL}/${p.replace(/index\.html$/, '')}`;
+const indexable = PAGES.filter(p => !p.noindex);
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${indexable.map(p => `  <url><loc>${clean(p.path)}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n')}
+</urlset>
+`);
+write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+
+const seen = new Map();
+for (const p of PAGES) {
+  if (p.title.length > 65) console.warn(`LONG title (${p.title.length}): ${p.path}`);
+  if (p.desc.length > 165) console.warn(`LONG description (${p.desc.length}): ${p.path}`);
+  for (const t of [p.title, p.desc]) {
+    if (seen.has(t)) console.warn(`DUPLICATE on ${p.path} and ${seen.get(t)}: ${t}`);
+    seen.set(t, p.path);
+  }
+}
+
+// Every placeholder, grouped, then the hand-written notes from _build/kulang-notes.md. Stays on the working computer.
+const groups = new Map();
+for (const k of kulang) {
+  if (!groups.has(k.what)) groups.set(k.what, new Set());
+  groups.get(k.what).add(k.page);
+}
+const pretty = p => '/' + p.replace(/index\.html$/, '');
+const where = pages => (pages.size > 8
+  ? `footer ng bawat page, at ${[...pages].filter(p => /^(about|contact)\//.test(p)).map(pretty).join(', ')}`
+  : [...pages].map(pretty).join(', '));
+const notesFile = join(ROOT, '_build', 'kulang-notes.md');
+const notes = existsSync(notesFile) ? readFileSync(notesFile, 'utf8') : '';
+writeFileSync(join(ROOT, 'KULANG.md'), `# KULANG
+
+Ginawa ng \`npm run build\`. Huwag i-edit dito: palitan ang \`<K what="…" />\` sa \`src/\`, tapos i-build ulit.
+
+## A. Mga placeholder sa site (${groups.size})
+
+| # | Kulang | Nasaan |
+|---|---|---|
+${[...groups].map(([what, pages], i) => `| ${i + 1} | ${what} | ${where(pages)} |`).join('\n')}
+
+${notes}`, 'utf8');
+
+console.log(`wrote ${PAGES.length} pages, sitemap.xml (${indexable.length} URLs), robots.txt, KULANG.md (${groups.size} placeholders)`);

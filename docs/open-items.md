@@ -1,0 +1,117 @@
+# Open items
+
+What is still missing or temporary, as of 9 December 2026, and what has to happen before launch.
+
+The working list is `KULANG.md` in the project root. It is rebuilt by every build and stays on the working computer. This page is the publishable summary of it.
+
+## 1. Placeholders on the pages
+
+Each of these shows on the site as a lime box reading `[KULANG: …]`. The text inside the box is in Filipino, as written in the `<K what="…" />` placeholders in `src/`. Search `src/` for that text to find the line.
+
+| Missing | Search for | Shows on | Count |
+|---|---|---|---|
+| Office hours | `oras ng opisina` | The footer of every page, About, Contact | 1 |
+| DHSUD License to Sell number of each subdivision | `DHSUD License to Sell No. ng` | Projects, and each subdivision page | 3 |
+| Certificate of Registration number of each subdivision | `Certificate of Registration No. ng` | Each subdivision page | 3 |
+| Current price and payment terms of each subdivision | `kasalukuyang presyo at hulog ng` | Each subdivision page | 3 |
+| Development status of each subdivision | `status ng development ng` | Each subdivision page | 3 |
+| Current price list of each subdivision | `price list ng` | Each subdivision page | 3 |
+| Real photographs of D’Landsource Ville | `totoong larawan ng` | Its page | 1 |
+| Whether the office picture in the Home hero is a photograph or a render | `totoong larawan ba ito ng opisina` | Home | 1 |
+| Which project the Joyce model is built in | `saang project itinatayo ang Joyce` | House Models | 1 |
+| Financing accepted: Pag-IBIG, bank, in-house | `financing na tinatanggap` | How to Buy | 1 |
+| List of requirements for buying | `listahan ng requirements sa pagbili` | How to Buy | 1 |
+| SEC registration number | `SEC registration number` | About | 1 |
+| DHSUD registration of the developer | `DHSUD registration ng developer` | About | 1 |
+| Legal review by the client or their lawyer | `legal review ng client` | Privacy Policy, Terms of Use | 1 |
+| | | **Total** | **24** |
+
+The build's summary line says 24.
+
+The Home hero is the front of the office building (`hero-facade`, supplied 9 December 2026 as "Modern Rabino Office Building Facade.png"). Whether it is a photograph of the real building or a render is not confirmed, so it carries the placeholder above. The 3D animation of the same building follows it ([build-story.md](build-story.md)), labelled "3D animation". One thing to ask the client about the animation: the sign on the animated building shows a red square with a white mark, as the old picture did, not the three roofs and leaf of the logo in the header. If the real sign carries the logo, the animation should too.
+
+How to fill one in is in [content-guide.md](content-guide.md). If a line turns out not to apply, remove the whole line from the page with the owner's agreement. Do not leave a placeholder and do not fill it with a guess.
+
+## 2. Shown on the site, still to be confirmed by the client
+
+Every fact on the site was taken from the company's own published material and approved by the owner. The client has not yet confirmed the pages line by line. The list of what to put in front of them is in section B of `KULANG.md`.
+
+## 3. Temporary solutions
+
+| What | Now | Needed |
+|---|---|---|
+| Domain | The placeholder `https://rabino-domain-kulang.example` in canonical links, sharing tags, `sitemap.xml` and `robots.txt` | The real domain. One line, `SITE_URL` in `src/data/facts.js`, then a rebuild |
+| Search engines | `netlify.toml` sends `noindex` on every page | Remove that block at launch |
+| Form | Opens the visitor's email app with the request written out | A form service and a working inbox. One line, `FORM_ENDPOINT` in `src/settings.js`. Steps in [behaviour.md](behaviour.md) |
+| Logo | The JPG from the company's Facebook page, cropped. Nothing redrawn | The original vector file or a clean transparent PNG |
+| Privacy Policy and Terms of Use | Drafts, each carrying a placeholder | A read by the client or their lawyer, then the placeholder removed and the date set |
+| Amica Residences Bataan site plan | Out-of-date contact details in one corner are covered by a patch | A clean copy of the plan |
+| Sitemap date, "Last updated", "© 2026" | Fixed text in `src/` | Update by hand when they change ([architecture.md](architecture.md)) |
+
+Design decisions the owner may still want to revisit:
+
+- The look of the whole site was changed on 9 December 2026 to the direction called "Tanawin" ([design-system.md](design-system.md)). Two other directions, "Plano" and "Bloke", were drawn at the same time and are kept as local mockups in `_design-directions/`. The look before the change is kept in `_backups/2026-12-09_1411_bago-tanawin/`.
+
+## 4. Not on the site, because there is nothing real to put there
+
+- No testimonials and no team section. Neither will be written without real content.
+- No photographs of the office or of people, and no video.
+- Amica Residences Orion and D’Landsource Ville have no photographs, only a render and site plans.
+- One house model only.
+- Five questions on How to Buy, which is all the published material could answer.
+- The photographs of the entrance gate and the steel-letter sign (the Projects heading, the About band on Home and the About heading) show a development that has no page of its own. Whether it should have one is a question for the client.
+
+More detail is in section C of `KULANG.md`.
+
+## 5. Small things in the code
+
+Not urgent, and none affects a visitor.
+
+- `noCta` is set on six entries in `PAGES` and read nowhere.
+- The check script flags the logo entrance's image on every page. Adding `role="presentation"` to it in `intro()` would quiet that ([testing.md](testing.md)).
+- The check scripts have the path to the site written into them, and expect a server on port 8765.
+- The notes under both forms say that sending opens the email app. They must change when a form service is connected.
+
+## 6. Waiting on the owner
+
+- The address of the Netlify site, and confirmation that it is connected to the repository.
+- The real domain.
+- The choice of form service.
+- Whether this documentation is committed to the public repository.
+
+## Launch checklist
+
+Content
+
+- [ ] Every placeholder is filled, or its line removed. The build's summary line shows the count.
+- [ ] The client has read and confirmed the facts on every page.
+- [ ] The legal pages have been reviewed, the placeholder removed and "Last updated" set.
+- [ ] The original logo is in place, if supplied, and the favicons and sharing picture were made again from it.
+
+Form
+
+- [ ] `FORM_ENDPOINT` is set and a real test reached the office's inbox and landed on the Thank you page.
+- [ ] The notes under both forms say what now happens.
+- [ ] The Privacy Policy matches how the form's contents travel.
+
+Domain and search
+
+- [ ] `SITE_URL` holds the real domain, `TODAY` holds the launch date, and the pages are rebuilt.
+- [ ] `sitemap.xml`, `robots.txt` and a page's canonical link show the real domain.
+- [ ] The staging `noindex` block is removed from `netlify.toml`.
+- [ ] The domain points at the Netlify site and HTTPS works.
+
+Checking
+
+- [ ] Every page at 320, 390, 768, 1440 and wider, after the last change.
+- [ ] A real iPhone and a real Android phone. Safari and Firefox on a computer.
+- [ ] The Messenger link opens the right page. The phone number and the email address work.
+- [ ] `checks.mjs` reports no broken links.
+
+After the first public deploy
+
+- [ ] The hosted pages look right, and a made-up address shows the 404 page.
+- [ ] The response headers no longer include `noindex`.
+- [ ] A shared link shows the sharing picture on Facebook and in Messenger.
+- [ ] The structured data passes Google's Rich Results Test.
+- [ ] The sitemap is submitted in Google Search Console.

@@ -1,0 +1,30 @@
+# This repository is public and holds the website only: site/, src/, public/ and _build/.
+
+# Kept on the working computer, not published:
+# the working notes about the client, and the client's original photographs and flyers.
+intake.md
+design-prd.md
+KULANG.md
+_build/kulang-notes.md
+client-photos/
+/*_n.jpg
+# A copy of the office picture that was dropped into src/; its original is kept in client-photos/office/.
+src/Image/
+
+# Copies saved before each design change.
+_backups/
+
+# Screenshots taken to check the design, and local tool settings. Working files only.
+_qa-shots/
+_design-directions/
+.claude/
+
+# Made by every build
+node_modules/
+_build/.ssr/
+src/data/img-sizes.json
+
+# Operating-system files
+Thumbs.db
+desktop.ini
+.DS_Store

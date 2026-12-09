@@ -1,0 +1,196 @@
+# Testing
+
+How to check the site, what has been checked, and what has not.
+
+## The rule
+
+Nothing is called done until it has been opened in a real browser and looked at. Anything that was not checked is said plainly, not left out.
+
+## Checking by eye
+
+Start the local server (see the [README](../README.md)) and look at every page you changed.
+
+Widths to check: **320, 390, 768, 1440**, and one wider (1920 or 2560). Also one short laptop screen, 1280 by 720, for the Home hero.
+
+At each width, look for:
+
+- text that is cut off, overlapping, or touching the edge of the screen or of its section
+- a sideways scrollbar
+- a picture that is stretched, blank, or missing its label
+- a block left alone in a wide empty row
+- a last line with a single word in a heading
+
+States to look at once per change:
+
+| State | How to get it |
+|---|---|
+| Normal, with motion | Scroll the page from top to bottom at a normal pace |
+| Still | Add `?nomotion` to the address |
+| Reduced motion | Switch it on in the operating system, or in the browser's developer tools under Rendering |
+| No JavaScript | Switch JavaScript off in the developer tools and reload |
+| Keyboard only | Tab through the page: skip link first, visible focus ring throughout, Escape closes the dropdown and the phone menu |
+| Logo entrance | Add `?intro` to replay it |
+
+## The check scripts
+
+`_build/qa/` holds eleven scripts that drive the Google Chrome already installed on the computer. They were written while building the site and brought up to date for the React build on 9 December 2026.
+
+### Setting them up
+
+They need Node.js, Google Chrome, and the `playwright-core` package, which `npm install` puts in the project with the rest. `playwright-core` does not download a browser: the scripts ask for the installed Chrome (`channel: 'chrome'`).
+
+They open the pages from the local server, never from disk, because browsers do not run the site's scripts from a folder. Start it first, in its own terminal:
+
+```
+npm run preview
+```
+
+Then run the scripts from `_qa-shots/`, which is kept out of git, so their pictures land in `_qa-shots/out/`:
+
+```
+mkdir _qa-shots\out
+cd _qa-shots
+node ../_build/qa/checks.mjs
+```
+
+To check another address, such as the hosted site, set `QA_BASE` first (`$env:QA_BASE = "https://…/"` in PowerShell). `checks.mjs` also reads the files in `site/` directly for its link check.
+
+### What each script does
+
+| Script | Arguments | What it does |
+|---|---|---|
+| `checks.mjs` | None | The main check. See below |
+| `shot.mjs` | `<page> <width>x<height> <out.png> [scrollY or full] [reduce] [nojs]` | One screenshot. Prints whether the page is wider than the screen, its height, its `<h1>`, and any console errors |
+| `tiles.mjs` | `<page> <width>x<height> <prefix> <tile height> [start] [reduce] [nojs]` | Walks down the page so every reveal fires, then saves the whole page as a series of pictures. Lists elements that stick out past the screen |
+| `sect.mjs` | `<page> <width>x<height> <selector> <out.png>` | Scrolls to one section the way a visitor would and saves a picture of it |
+| `foot.mjs` | `<page> <width>x<height> <prefix>` | The same for the footer: the screen as the footer arrives, and the whole footer |
+| `contrast.mjs` | `<page> <width>x<height> [selector]` | Measures the contrast of every piece of text inside the selector against what is actually painted behind it, and lists anything below the limit. For text over photographs. The selector defaults to the footer |
+| `states.mjs` | None | Home at 768, 1280 by 720, 1920 and 2560. The dropdown by hover and by keyboard. Tab order. The phone menu. Reduced motion. JavaScript off |
+| `homestates.mjs` | None | Home with motion (numbers land on the right values, nothing left hidden), under reduced motion (nothing running, nothing hidden), and with JavaScript off (nothing invisible) |
+| `footstates.mjs` | None | The footer under reduced motion, with JavaScript off, and by keyboard |
+| `story.mjs` | `[<width>x<height> …]` | The Home hero, the building story, at the six test sizes or the ones given: a picture of every chapter in `out/story/`, the frames loaded before scrolling, the frame shown against the frame asked for, hidden panels that can take focus, the last panel against the building; then a tablet turned, the still versions, the keyboard and the ↓ links. See [build-story.md](build-story.md) |
+| `perf.mjs` | `[label] [runs]` | Home as a phone on a slow connection with a 4x slower processor, from a fresh start, as a mobile Lighthouse run does: the median LCP and its element, CLS, time spent in long tasks, bytes transferred and bytes of hero frames |
+
+`<page>` is a path under `site/`, for example `index.html` or `house-models/index.html`. Add `?nomotion` to see the still state.
+
+Examples, from `_qa-shots/`:
+
+```
+node ../_build/qa/checks.mjs
+node ../_build/qa/shot.mjs index.html 390x844 out/home-phone.png full
+node ../_build/qa/shot.mjs index.html 1440x900 out/home-top.png 0 reduce
+node ../_build/qa/contrast.mjs index.html 1440x900 .facts
+```
+
+### `checks.mjs` in detail
+
+1. **Links.** Every internal link, picture, stylesheet and script on every page must point at a file that exists. It also lists pictures in `assets/img` that no page uses.
+2. **Structure**, per page: exactly one `<h1>`; a title and a description, neither repeated on another page; a canonical link unless the page is `noindex`; the Open Graph tags; the language; alt text and width and height on every picture; structured data that parses; no skipped heading level. A page with a problem is marked `CHECK`, a clean page `ok`.
+3. **The form**, at phone width: arriving with `?about=` selects the right choice; sending it empty shows the three messages and moves focus to the first field; a bad email is caught; a good submission composes the email to the office.
+
+### Results on 9 December 2026, after the office picture came back as the Home hero, the story after it
+
+The hero became the front of the office building (`Facade.jsx`); the building story moved under it, stopped playing by itself, and its plan lost its lettering; its panels lost their green cards; the header logo became the cut-out one.
+
+- Build: 13 pages, 24 placeholders (the hero picture's: photograph or render?).
+- Links: 674 internal references on 13 pages, none broken. Unused pictures: `share-rabino.jpg` as expected; `logo-rabino.png`, now used only by the structured data and the sharing picture, which the check does not count; `hero-office-1672.jpg` and `-960.jpg`, the earlier hero picture.
+- Structure: all 13 pages `ok`. Form test: passed in every part.
+- `story.mjs` at 1920 by 1080, 1440 by 900, 1280 by 720, 768 by 1024, 390 by 844 and 360 by 740: no frame loads before the visitor scrolls (it used to fetch the 49 intro frames); once scrolling starts all frames arrive (420 desktop frames, 12.3 MB; 240 phone frames, 4.2 MB, smaller than before because the cleaned plan frames compress better); at every chapter the frame shown is the frame the scroll position asks for; the right panel shows; no link inside a hidden panel can take focus; the last panel stays off the building (1 px at 360 by 740). At the first chapter the header reads as hidden: the visitor is still scrolling down out of the hero, so the header has slid away; it returns as the pin takes hold. Turning a tablet keeps the place in the story (progress 0.507, frame 213 of the desktop frames). Still versions: the end picture and the first panel, no frames, no pin.
+- Contrast of the panels' words against what is painted behind them (the frame and the haze), measured in `story.mjs` at every chapter and size and in the still versions: all AA, lowest 5.32 to 1 ("80 and 160 sqm" at 1280 by 720, needs 3). Before the haze, with the words on the bare frames, 16 pieces failed at 1440 by 900 (down to 1.01 to 1 over the building's glass).
+- The hero's words against the picture and its shade, headline included (`contrast.mjs` with the headline's split words counted): all AA at the six sizes, lowest 3.46 to 1 (the 44 px headline at 360 by 740, needs 3). With the shade only on the picture, the headline failed at five sizes where it crossed the white walls; the shade now wraps the words.
+- `homestates.mjs`: every number lands on its value, nothing is left hidden; under reduced motion nothing runs; with JavaScript off nothing is invisible apart from the story's panels 2 to 6. The JavaScript-off step now waits 2.5 s: the hero's entrance is CSS, so it plays without JavaScript, and at 0.5 s its sentence was still fading in.
+- `states.mjs`: dropdown, tab order and phone menu as before; under reduced motion the hero's picture and words do not move.
+- Keyboard: Tab from the hero's last link goes past the story (its first panel has no links) to the first link after it ("See Amica Residences Orion"). "From plan to building" lands the story right under the header (88 px at 1440 by 900), where it pins. The three ↓ links land their sections 104 px from the top with the focus on them.
+- The header's logo, now with nothing behind it, looked at on the top of Home, House Models, How to Buy, About and Contact at 1440 and 390: without help it was hard to read on the brown wall, the AMICA letters and the trees; with the glow that follows its outline it reads on all of them.
+- `perf.mjs` (3 runs each): LCP 3.53 s, the logo of the entrance, which covers the page on a first visit (3.42 s with the story as the hero; 4.22 s with this hero before the phone got its own crop of the picture, because the phone was downloading the whole 272 KB width at high priority beside the logo); CLS 0; 632 KB transferred, no frames; long-task time beyond 50 ms 153 ms (128 ms with the story as the hero).
+
+### Results on 9 December 2026, after the building story went into the Home hero
+
+- Build: 13 pages, 23 placeholders (the old hero picture's placeholder went with it).
+- Links: 668 internal references on 13 pages, none broken. Unused pictures: `share-rabino.jpg` as expected, and `hero-office-1672.jpg` and `-960.jpg`, the old hero picture.
+- Structure: all 13 pages `ok`. Form test: passed in every part.
+- `story.mjs` at 1920 by 1080, 1440 by 900, 1280 by 720, 768 by 1024, 390 by 844 and 360 by 740: before any scrolling only the intro frames load (49 desktop frames, 364 KB; 31 phone frames, 182 KB); at every chapter the frame shown is the frame the scroll position asks for; the right panel shows; no link in a hidden panel can take focus; the header stays in view while pinned; the ticker follows straight after the pin. The last panel stays off the building at every size; at 1280 by 720 its top edge reaches 10 px into the row of planters. Turning a tablet part-way (768 by 1024 to 1024 by 768) switched to the desktop frames at the same point of the story. Reduced motion, `?nomotion`, Save-Data and no JavaScript: the still picture with the first panel, no pin, no frames. Tab from "View projects" leaves the hero for the first project card. The three ↓ links land their section under the header and move the focus to it.
+- Also checked once: on a first visit the intro waits under the logo entrance and plays as it lifts; scrolling during the intro stops it and the scroll takes over; scrolling back up takes the building apart again.
+- `perf.mjs` (3 runs each, before and after the change): LCP 4.29 s before (the hero photograph), 3.42 s after (the logo of the entrance, which covers the page on a first visit); CLS 0 before and after; long-task time beyond 50 ms 75 ms before, 128 ms after (GSAP is loaded in three small steps to keep this down); 792 KB transferred before, 780 KB after, of which 181 KB are hero frames. This is not a Lighthouse score: Lighthouse itself was not run.
+- `homestates.mjs`: every number lands on its value, nothing is left hidden; under reduced motion nothing runs; with JavaScript off nothing is invisible apart from the hero's panels 2 to 6, which the script now counts separately. The walk down the page now reads the page's height at every step, because the pinned hero adds its length a moment after loading.
+- `contrast.mjs` on the hero's first panel: lowest 10.26 to 1. The panels use only solid colour pairs: white 12.15, body text 10.26, lime 7.83, soft labels 9.03 on green; the red button 4.83.
+
+### Results on 9 December 2026, after the change to the Tanawin design
+
+- Build: run twice, it wrote byte-for-byte the same files in `site/`.
+- Links: 671 internal references on 13 pages, none broken. Unused pictures: only `share-rabino.jpg`, as expected.
+- Structure: all 13 pages `ok`.
+- Form test: passed in every part.
+- `homestates.mjs`: with motion, every number lands on its value, the ticker runs, the photographs move with the scroll, nothing is left hidden; under reduced motion nothing runs and nothing is hidden; with JavaScript off nothing is invisible.
+- `states.mjs`: dropdown, tab order and phone menu as described above; under reduced motion the hero photograph has no animation.
+- `footstates.mjs`: passed.
+
+### Results on 9 December 2026, React build, before the design change
+
+- Build: run twice, it wrote byte-for-byte the same files in `site/`.
+- Links: 657 internal references on 13 pages, none broken.
+- Structure: all 13 pages `ok`.
+- Form test: passed in every part. Arriving with `?about=` selects the subdivision; an empty send gives the messages in words and moves focus to the name; a bad email is caught; a good send composes the email to the office.
+- Unused pictures: `share-rabino.jpg` is listed. This is expected: it is used through its full web address in the sharing tags, which the link check does not follow.
+- `states.mjs`: the dropdown opens by Enter, Tab enters it, Escape closes it and returns focus to its button; the phone menu locks the page and Escape closes it; under reduced motion the hero photograph does not move and nothing runs or stays hidden.
+- `homestates.mjs`: every counting number lands on its real value with motion, under reduced motion and with JavaScript off; nothing is left hidden in any of the three.
+- `footstates.mjs` and `foot.mjs`: the footer heading rises word by word with motion and is plain text under reduced motion; with JavaScript off the form is visible and falls back to the email app.
+- `contrast.mjs`: nothing below the limit. Lowest readings in the current design: the footer 5.2 to 1 at 1440 and 5.4 at 390; the steps on Home 4.97; the facts band 6.7; the card in the Home hero 6.66; the About band on Home 7.8; Contact 9.0.
+
+### Things that will surprise you
+
+- **A screenshot taken right after loading shows the logo entrance**, not the page. `shot.mjs` and `states.mjs` wait less than half a second. Pass `reduce`, use `full`, which takes long enough for the entrance to finish, or add `?nomotion` to the page.
+- **The 404 page at a deep address logs failed requests.** Before the page's small script can point its links at the site's root, Chrome already asks for a few files relative to the wrong folder. The page then loads them from the right place and shows correctly. This is the price of a 404 page that also opens from disk ([architecture.md](architecture.md)).
+- **Home is five to six screens longer than it looks.** The hero stays pinned while the page scrolls under it, and ScrollTrigger adds that length a moment after the page loads. A script that reads the page's height once, straight after loading, stops short of the bottom.
+- **Opened from disk, a page shows no motion at all**: no logo entrance, no reveals, a plain hero. Browsers do not run module scripts from a folder. Use the local server.
+- **Pictures that drift with the scroll only do so in browsers that support scroll-driven animation**, such as current Chrome and Edge. Elsewhere the pictures simply stay still. That is intended.
+
+## Layout sweeps
+
+During the first build the pages were also swept by scripts from the website-builder toolkit the site was designed with: text clipped by its box, elements overlapping, text too close to a section's edge, lonely blocks and short last lines, and unstyled elements. Those scripts are not part of this repository.
+
+Flags that were looked at and accepted as correct:
+
+- The questions section on How to Buy reports a negative bottom gap. The closed answers have a size of zero, which the sweep misreads.
+- The 404 page reports a lonely block. The large "404" beside it is decoration and is hidden from the sweep.
+- In the design before 9 December, the About band's navy plate hung below its photograph. In the current design the green panel of each photograph heading rises into the photograph, and on a subdivision page with a photograph the facts card overlaps the foot of the heading. Those overlaps are the design.
+- Short last lines remain only in the long legal text.
+
+## What has been checked
+
+After the change to the Tanawin design, 9 December 2026, in Chrome on Windows, on the local server:
+
+- Every page at 320, 390, 768, 960 and 1440 wide: no sideways scrolling.
+- Looked at by eye, whole and with `?nomotion`: Home at 1440, 390 and 320; Projects, the three subdivision pages, House Models, How to Buy, About, Contact, Thank you and the 404 page.
+- The Home hero at 768 by 1024, 1024 by 768, 1280 by 720, 1366 by 768, 1536 by 864, 1920 by 1080 and 2560 by 1440: the buttons are on the first screen at every size. The header fits on one line at 960.
+- After the office picture went into the Home hero: the hero looked at at 1440 by 900, 1280 by 720, 1920 by 1080, 768 by 1024 and 390 by 844 (the sign stays clear of the green panel at every size), and the check scripts run again with the results above.
+- Not checked: Safari, Firefox, and real phones.
+
+After the building story went into the Home hero, 9 December 2026, in Chrome on Windows, on the local server: every chapter looked at at 1920 by 1080, 1440 by 900, 1280 by 720, 768 by 1024, 390 by 844 and 360 by 740, the still versions at 1440 and 390, and a tablet turned part-way. Not checked: Safari on macOS and iOS, Android Chrome on a real phone, Firefox, and a real Lighthouse run.
+
+Before that, on the React build in the earlier design, 9 December 2026, in Chrome on Windows, on the local server:
+
+- Every page at 1440 by 900 and 390 by 844: exactly one `<h1>`, no sideways scrolling, nothing left hidden after scrolling to the end, no errors in the console. Every page at 320 wide: no sideways scrolling.
+- Looked at by eye: every page whole at 1440; Home, a subdivision page and House Models whole at phone width; the Home hero at 768 by 1024, 1024 by 768, 1280 by 720, 1366 by 768, 1440 by 900, 1536 by 864, 1920 by 1080 and 2560 by 1440; the hero opening step by step at 1440; the logo entrance; the dropdown and the phone menu open; JavaScript off; the 404 page at a deep address.
+- The check scripts above, with the results given.
+
+
+Before that, on the first build of the earlier version, 1 December 2026, in Chrome on Windows:
+
+- Every page at 320, 390, 768, 1280 by 720, 1440, 1920 and 2560.
+- Sweeps at 320, 390, 768 and 1440: nothing clipped, nothing overlapping, no text below the contrast limit.
+- Contrast of text over photographs: footer 6.0 to 1 at its lowest, facts band 6.3, house model on Home 5.05, steps on Home 5.7. The limit is 4.5 for normal text.
+- Keyboard use, reduced motion, and JavaScript off.
+
+The logo entrance was added on 5 December 2026 in a separate working session, and was shown on the local server before the owner asked for it to be published. What was checked then is not recorded here. The full width-by-width pass has not been repeated since.
+
+## What has not been checked
+
+- **Other browsers.** Safari, iPhone Safari, Firefox and Samsung Internet. Everything so far was in Chrome on a Windows computer.
+- **Real phones.** Phone widths were checked in Chrome on the computer, with a phone-sized window and touch switched on, not on a device.
+- **Speed on mobile data.**
+- **The Messenger link.** It was built from the address of the Facebook page and never opened.
+- **The phone number and the email address.** They were taken from the company's published material and not called or written to.
+- **The form in a real email app.** The test confirms the right message is composed and handed to the browser. It does not confirm an email app opens and sends it.
+- **Structured data and social previews** in Google's and Facebook's own testers. These need the public address.
+- **The hosted site.** Nothing in this documentation confirms how the Netlify copy looks or behaves.

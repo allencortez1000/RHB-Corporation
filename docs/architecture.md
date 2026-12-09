@@ -1,0 +1,204 @@
+# Architecture
+
+How the website is put together, and how the build that writes its pages works.
+
+## The idea
+
+`site/` is the product. It is ordinary HTML, CSS and JavaScript that any web host can serve as it is.
+
+The pages are written in React, in `src/`. The build renders every page to finished HTML ahead of time (static prerendering), so each page arrives complete: search engines, link previews and visitors with JavaScript off all see the full content. In the browser, React then takes over the same markup ("hydration") to run the animations, the menus and the form.
+
+The header, the footer and each fact are written once, in components and data files, and stay the same on all pages.
+
+The built pages are committed to git. That is why the host needs no build command, and why the owner never has to run anything. Whoever maintains the site runs the build after a change and commits the result.
+
+## Commands
+
+Run these in the project root. Node.js 20.19 or newer is needed.
+
+| Command | What it does |
+|---|---|
+| `npm install` | Installs React and Vite into `node_modules/`. Once, and after `package.json` changes |
+| `npm run build` | Writes `site/`, `sitemap.xml`, `robots.txt` and `KULANG.md` |
+| `npm run preview` | Serves `site/` at `http://127.0.0.1:5173/` to look at it |
+
+## What is generated and what is written by hand
+
+| Files | Made by | Edit by hand? |
+|---|---|---|
+| `src/**` | Written by hand: the pages, the components and the facts | Yes |
+| `public/assets/css/site.css` | Written by hand | Yes |
+| `public/assets/img/*` | `_build/make-images.ps1` and `_build/make-logo-cutout.ps1` | No. Change the script and run it again |
+| `public/assets/fonts/*` | Downloaded once | No |
+| `site/**` (pages, `assets/js/*`, copies of `public/`), `site/sitemap.xml`, `site/robots.txt` | `npm run build` | No. Emptied and rewritten on every build |
+| `src/data/img-sizes.json` (local only) | `npm run build` | No. Picture sizes read from the files |
+| `KULANG.md` in the project root (local only) | `npm run build` | No. Its lower half comes from `_build/kulang-notes.md` |
+
+Everything in `public/` is copied into `site/` unchanged. Never edit a file inside `site/`: the next build replaces it.
+
+## Where things are
+
+```
+src/
+  settings.js          the form's address and the logo entrance timings
+  data/facts.js        the company and the content that repeats across pages
+  data/pages.js        PAGES: which pages exist, with titles and descriptions
+  lib/links.jsx        relative links, canonical addresses
+  lib/reveal.js        the shared "appear on scroll" observer
+  lib/story.js         the engine of the building story on Home: frames, pin, scrub, panels
+  lib/seo.js           the <head> of every page, and the structured data
+  components/ui.jsx    small parts: icons, pictures, buttons, placeholders
+  components/*.jsx     Intro, Header, Facade (the Home hero), BuildStory (the story after it), Footer, Form, sections
+  pages/*.jsx          one file per page, or per kind of page
+  App.jsx              the frame of every page
+  entry-server.jsx     used by the build to render a page to HTML
+  entry-client.jsx     runs in the browser and hydrates the page
+_build/build.mjs       the build itself
+```
+
+## Facts: `src/data/facts.js`
+
+| Constant | Holds |
+|---|---|
+| `SITE_URL` | The site's address, used for canonical links, Open Graph, `sitemap.xml` and `robots.txt`. A placeholder until the real domain is chosen |
+| `TODAY` | The date written as `lastmod` in the sitemap. A fixed text: change it by hand when the content changes |
+| `F` | The company: `name`, `tagline`, `street`, `town`, `province`, `zip`, `phone` (as shown), `tel` (as dialled), `email`, `fb`, `messenger`, `maps` |
+| `PROJECTS` | One entry per subdivision. See below |
+| `JOYCE` | The Joyce house model: `stats`, `features`, and `rows` (the price table) |
+| `NUMBERS` | The company in three numbers, with their labels: the facts band on Home and the building story |
+| `STEPS` | The four buying steps |
+| `TICKER` | The words in the moving line under the building story on Home |
+| `FAQ` | Five questions and answers. They also become `FAQPage` structured data |
+| `NAV` | The four main menu items |
+| `OUTLINE` | The logo's traced outlines, read from `_build/logo-outline.json` |
+
+`Street`, `Address` and `Email` in `src/components/ui.jsx` write the same street and email with line-break control, so they wrap cleanly on narrow screens. Keep them in step with `F`.
+
+Fields of one `PROJECTS` entry:
+
+| Field | Meaning |
+|---|---|
+| `slug` | Folder name and address: `projects/<slug>/` |
+| `name` | Display name |
+| `place`, `size` | Short forms for the communities panel of the building story on Home: the barangay and town, and the lot area (`Sabatan, Orion`, `100 sqm`) |
+| `where`, `town` | Full location line, and the town alone (used in structured data) |
+| `lotTypes`, `lotArea` | Shown in the facts list |
+| `title`, `desc`, `intro` | Browser title, search description, and the opening paragraph on its page |
+| `card` | The picture on its card on Home, on its row on Projects, and in the heading of its page: `img`, `alt`, `tag` (the label on the picture, such as "Actual photo" or "3D render"). `plan: true` says the picture is a site plan and not a photograph |
+| `plan` | The site development plan: `img`, `alt` |
+| `more` | `null`, or one extra picture with text: `img`, `alt`, `tag`, `title`, `text` |
+| `near` | Optional. A list of `[place, minutes]` pairs for the "What is close by" section |
+
+`card.plan: true` changes the project's page: the heading has no photograph, the facts card stands in its place beside the heading text, and the facts list gains a "Photographs" line holding a placeholder. On Home the plan is shown whole on its card instead of cropped.
+
+## Small parts: `src/components/ui.jsx`
+
+| Part | What it does |
+|---|---|
+| `Img` | A complete `<img>` with its real width and height, lazy loading, and optional `srcset`, `sizes`, `eager`, `cls`. A picture with an empty `alt` gets `role="presentation"` |
+| `Bg` | A photograph behind a section under a flat tint. See [design-system.md](design-system.md) |
+| `Icon`, `Btn`, `Go` | The inline SVG icons, the pill button, and the arrow link |
+| `Ridge` | The line of hills drawn over the foot of every heading photograph, and inside the 404 |
+| `Crumbs` | The breadcrumb trail on inner pages |
+| `K` | A visible placeholder that is also recorded. See "Placeholders" below |
+| `R` | Wraps an element so it appears as it scrolls into view. See [behaviour.md](behaviour.md) |
+| `Words`, `Count` | A heading that rises word by word, and a number that counts up |
+
+Links come from `useLinks()` in `src/lib/links.jsx`: `page(p)` and `asset(p)` work out a relative link from the page being rendered to another page or to a file in `assets/`, and `visitUrl(about)` links to the form on the Contact page, with that choice already selected when a name is given. They know which page is being rendered from `PageContext`, which `App.jsx` sets.
+
+## The frame of every page
+
+| Component | Writes |
+|---|---|
+| `Intro` | The logo entrance, on every page. See [behaviour.md](behaviour.md) |
+| `Header` | The skip link, the header with the menu and the "Book a site visit" button, and the phone menu (the drawer) |
+| `Footer` | The footer, which also holds the closing form, and the fixed action bar for phones. On Contact and Thank-you the form half is left out (`formless`), because those pages already hold the form or its answer |
+| `schema(p)` in `lib/seo.js` | The structured data block. See [seo.md](seo.md) |
+| `documentHtml(p, …)` in `lib/seo.js` | The whole document around the page: `<head>`, the page, and the scripts |
+
+## Pages: `src/pages/`
+
+| File | Page |
+|---|---|
+| `Home.jsx` | Home. Its hero is `components/Facade.jsx`, the front of the office building; the building story follows (`components/BuildStory.jsx`, [build-story.md](build-story.md)) |
+| `ProjectsIndex.jsx` | Projects |
+| `ProjectPage.jsx` | One subdivision. Rendered once for each entry in `PROJECTS` |
+| `HouseModels.jsx` | House Models (the Joyce model) |
+| `HowToBuy.jsx` | How to Buy |
+| `About.jsx` | About |
+| `Contact.jsx` | Contact |
+| `Plain.jsx` | Thank you, and the 404 page |
+| `Legal.jsx` | Privacy Policy and Terms of Use |
+
+Shared pieces in `components/sections.jsx`: `PhotoBand` draws the photograph heading of Projects, House Models, How to Buy, About and Contact, and the About band on Home ([design-system.md](design-system.md)). `ProjectCard` draws one project card on Home. `ProjectRow` draws one project row on Projects. `PriceTable` draws the Joyce price table, on House Models and on How to Buy. `Steps` draws the four buying steps. `Ticker` is the moving line under the Home hero.
+
+## The page list: `src/data/pages.js`
+
+`PAGES` is the list of pages to write. Fields of one entry:
+
+| Field | Meaning |
+|---|---|
+| `path` | Where the file is written, under `site/` |
+| `module`, `load` | The page's component. In the browser, only that page's code is loaded |
+| `title`, `desc` | Browser title and search description. Each must be unique |
+| `section` | Which menu item to underline when the visitor is inside that section |
+| `crumbs` | The breadcrumb trail, also written as structured data |
+| `props` | Values passed to the page component, such as which project it shows |
+| `noindex` | Keep the page out of search engines and out of the sitemap |
+| `is404` | Marks the 404 page. See "Addresses and links" below |
+| `formless` | Leave the form half of the footer out |
+| `schema` | Extra structured data for this page |
+
+## The build: `_build/build.mjs`
+
+`npm run build` runs it. In order, it:
+
+1. Reads the width and height of every picture in `public/assets/img/` into `src/data/img-sizes.json`, so sizes are never guessed.
+2. Builds the browser code with Vite into `site/assets/js/`. Each file name carries a fingerprint of its contents, and each page gets its own small file.
+3. Builds the same components for Node.js, renders every entry of `PAGES` to HTML, and wraps it with `documentHtml()`.
+4. Writes `sitemap.xml` with every page that is not `noindex`, and `robots.txt`.
+5. Warns in the terminal about a title over 65 characters or a description over 165 (`LONG …`), and about two pages sharing one (`DUPLICATE …`).
+6. Writes `KULANG.md` in the project root, and prints the summary line.
+
+The summary line reads: `wrote 13 pages, sitemap.xml (11 URLs), robots.txt, KULANG.md (23 placeholders)`. The 3D work is not part of this site.
+
+The build is repeatable: run twice on the same inputs, it writes the same files.
+
+## Addresses and links
+
+- Links between pages are relative and end in `index.html`, for example `../house-models/index.html`. This lets the site open from a folder on disk as well as from a server.
+- Canonical addresses, the sitemap and Open Graph use the clean form with a trailing slash, for example `https://<domain>/house-models/`.
+- The 404 page can be shown at any address, so its relative links would break. A small script in its `<head>` adds `<base href="/">` when the page is served over the web, and leaves it out when the file is opened from disk.
+- Opened from disk (`file:`), a page shows all of its content without the animations, because browsers do not run module scripts from disk.
+
+## Cache fingerprints
+
+The scripts are named after a fingerprint of their contents (`assets/js/Home-1a2b3c4d.js`), and the stylesheet is linked with one:
+
+```html
+<link rel="stylesheet" href="assets/css/site.css?v=1a2b3c4d">
+```
+
+A browser therefore never pairs new pages with an old cached copy. The fingerprint is worked out during the build, so **rebuild after every change to `site.css`**, even when no page content changed.
+
+## Placeholders
+
+A fact that is not known is never guessed. In a page it is written as `<K what="what is missing" />`. That does two things:
+
+1. Puts a visible box on the page: `[KULANG: what is missing]`, lime with a dashed dark green border (`.kulang` in the stylesheet). "Kulang" is Filipino for "missing".
+2. Records the placeholder and the page it is on, while the build renders.
+
+At the end of the build, all recorded placeholders are grouped into a table in `KULANG.md`, followed by the hand-written notes from `_build/kulang-notes.md`. Both files stay on the working computer. The boxes themselves are in the public pages, which is the point: nothing unfinished can reach launch unnoticed.
+
+To fill one in, replace the `<K … />` with the real value and rebuild. See [content-guide.md](content-guide.md).
+
+## Fixed text to remember
+
+A few dates and numbers are written out as plain text and will not update themselves:
+
+| What | Where |
+|---|---|
+| Sitemap date | `TODAY` in `src/data/facts.js` |
+| "Last updated December 1, 2026" on the legal pages | `src/pages/Legal.jsx` |
+| "© 2026" in the footer | `src/components/Footer.jsx` |
+| Founding date and number of employees in the structured data | `schema()` in `src/lib/seo.js` |

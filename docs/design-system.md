@@ -1,0 +1,258 @@
+# Design system
+
+The visual rules of the site, and the parts it is built from. Everything here lives in one file: `public/assets/css/site.css`, about 700 lines, written by hand, with a comment heading above each part.
+
+The design before this one, "Tatlong Bubong" (three roofs in the logo's navy, green and red), was replaced on 9 December 2026. A copy of its stylesheet, source and docs is in `_backups/2026-12-09_1411_bago-tanawin/` on the working computer.
+
+## The concept
+
+The working name is "Tanawin", Filipino for "view" or "landscape". The company sells land in Bagac and Orion, so the land itself is the page:
+
+- **Real photographs, full width.** Most pages open on a photograph that runs edge to edge under the header.
+- **The ridge line.** The outline of the hills is drawn across the foot of those photographs. Its front hill is the same green as the ground below, so the photograph seems to stand on the page.
+- **A green ground with a panel rising out of it.** The heading sits on a solid green panel that rises from the ground into the lower left of the photograph. A white card can stand on the right.
+- **Text never sits directly on a photograph.** It sits on a solid panel or card, or the photograph is covered by one flat tint first.
+- **Round shapes.** Pill buttons, cards with 20 to 28 pixel corners, round markers. No triangles, no sharp plates.
+
+The plan, written as six lines at the top of the stylesheet:
+
+| | |
+|---|---|
+| Voice | Calm and open: the land you will live on |
+| Idea | Standing on a lot in Bagac, looking at the mountain |
+| Picture | Real photographs full bleed, with the ridge line of the hills drawn across their foot |
+| Colour | Coconut green as the ground of every dark band, sunlit lime as its accent, white; red only for buttons |
+| Type | Schibsted Grotesk for headings and numbers, Hanken Grotesk for text |
+| Layout | A photograph across the top; the heading on a green panel rising into its lower left; a white card on the right |
+
+## Colour
+
+Defined once as CSS variables at the top of the stylesheet.
+
+| Variable | Value | Used for |
+|---|---|---|
+| `--green` | `#123D2B` | Coconut green. The ground of every dark band: photograph bands, the projects band on Home, the footer, the phone menu, plates and price cards |
+| `--green-2` | `#1C5A3E` | Cards on green, the back hill of the ridge, small labels and rules on white |
+| `--lime` | `#A6E22E` | Sunlight: accents on green, link underlines, the facts band on Home, the total row of the price table, placeholder boxes |
+| `--red` | `#D4361C` | Buttons |
+| `--red-dark` | `#B02C15` | A button under the pointer |
+| `--ink` | `#10241B` | Text on light grounds |
+| `--soft` | `#4C6157` | Secondary text on light grounds |
+| `--soft-on-dark` | `#CFE3D6` | Secondary text on green |
+| `--white` | `#fff` | The ground of most sections, cards |
+| `--mist` | `#EEF5EF` | The ground of alternate sections, light cards |
+| `--error`, `--error-on-dark` | `#B42318`, `#FFB3A6` | Form error messages |
+| `--line`, `--line-strong`, `--line-on-dark` | Ink or white at low strength | Thin rules |
+
+Rules for using them:
+
+- **Red means "press here".** It is used for buttons only.
+- White on red has a contrast of 4.83 to 1, so button labels pass at any size. The red is a little deeper than the one in the logo for that reason.
+- Lime is never used for text on white: it is too light. On green it reaches 7.83 to 1.
+- Text over a tinted photograph was measured with what is actually painted behind it. The lowest result was 4.97 to 1, in the steps on Home. If a tint, a photograph or a text colour changes, measure again ([testing.md](testing.md)).
+
+## Type
+
+Three families, all open-source fonts from Google Fonts (taken from the Fontsource packages on npm), hosted in `public/assets/fonts/` so the site makes no request to another server.
+
+| Role | Family | Weights | Variable |
+|---|---|---|---|
+| Display: `h1`, `h2`, `h3`, buttons, large numerals, prices | Schibsted Grotesk | 700, 800 | `--display` |
+| Text: everything else | Hanken Grotesk | 400, 500, 600 | `--text` |
+| The top of Home only: the hero and the building story's panels | Plus Jakarta Sans | 200 to 800, one variable file | `--story-font` |
+
+Plus Jakarta Sans is used nowhere else, and only Home preloads it (`fonts` in its entry in `src/data/pages.js`), so the headline does not change shape as it loads.
+
+Each weight comes as two files, `latin` and `latin-ext`, and the browser downloads only what a page needs.
+
+**The peso sign.** Schibsted Grotesk has no `₱`. The display stack names Hanken Grotesk second, so the browser takes only that one character from Hanken, and the stylesheet loads Hanken at weight 800 (`latin-ext` only) so the sign matches the heavy numbers beside it. Keep `.peso` on any new place that shows a price. Do not turn on tabular figures there: Schibsted's tabular comma is wide and leaves gaps in "₱3,800,000".
+
+Sizes scale smoothly with the screen:
+
+| Variable | Range | Used for |
+|---|---|---|
+| `--fs-display` | 38 to 72 px | The Home headline |
+| `--fs-h1` | 34 to 64 px | Page headings |
+| `--fs-h2` | 28 to 52 px | Section headings |
+| `--fs-h3` | 20 to 24 px | Small headings |
+| `--fs-body` | 16 to 18 px | Text |
+| `--fs-small` | 15 px | Notes, captions, small labels |
+| `--fs-label` | 14 px | Labels in lists of facts |
+
+Labels are written in sentence case with no extra letter spacing. Headings and short paragraphs use `text-wrap: balance`, so lines break evenly.
+
+## Space and layout
+
+| Variable | Value | Meaning |
+|---|---|---|
+| `--container` | 1280 px | The widest the content gets |
+| `--gutter` | 20 to 56 px | Space at the sides of the screen |
+| `--section` | 64 to 128 px | Space above and below a section |
+| `--header-h` | 72 px, and 88 px from 960 px wide | Height of the header |
+| `--r-lg`, `--r`, `--r-sm` | 28, 20 and 12 px | Corner rounding of large cards, cards and pictures, and form fields |
+
+Widths where the layout changes:
+
+| From | What changes |
+|---|---|
+| 560 px | Form fields pair up |
+| 600 px | Steps, galleries and tick lists go to two columns |
+| 700 px | The price table replaces the price cards |
+| 768 px | The facts sit side by side. The phone action bar goes away |
+| 900 px | Photograph bands put the panel and the card side by side, and the panel rises further into the photograph. Most two-column layouts begin: project cards and rows, the house model, the footer's form half, a subdivision's heading, legal pages |
+| 960 px | The full menu replaces the Menu button |
+| 1000 px | Steps and galleries go to four columns, and the steps are joined across the top. The Contact page goes to two columns |
+
+The site was designed and checked at 320, 390, 768, 960, 1024 by 768, 1280 by 720, 1366 by 768, 1440, 1536 by 864, 1920 by 1080 and 2560 by 1440 pixels.
+
+## Parts
+
+Class names, grouped by where they are used. The context classes come first, because they change how other parts look.
+
+**Context**
+
+| Class | Effect |
+|---|---|
+| `.on-dark` | Put on any green area. Text, links, labels and focus rings inside switch to their light versions |
+| `.on-light` | Put on a white card inside a green area. Everything switches back. Its rules come after the `.on-dark` rules in the stylesheet, and must stay there |
+| `.has-bg` | The section has a photograph behind it |
+| `.section`, `.section--mist`, `.section--tight-top` | A section with standard spacing, with the mist ground, or with less space above |
+| `.lead-right` | The section's heading sits on the right half |
+| `.container` | The centred column with gutters |
+
+**Small parts**
+
+| Class | What it is |
+|---|---|
+| `.eyebrow` | The small label over a heading: green on white, lime on green |
+| `.lede` | The larger opening paragraph |
+| `.prose` | Running text with a comfortable line length |
+| `.btn` | The pill button. Red by default. `.btn--ghost` is outlined green, `.btn--light` is white with green text for green areas, `.btn--sm` is smaller, `.btn--block` is full width |
+| `.cta-row` | A row of buttons that wraps |
+| `.go` | A bold link with an arrow and a lime underline, used under cards and sections |
+| `.link` | A link inside text: a lime underline that rises into a highlight |
+| `.tag` | The white label on a picture that says what it is: "Actual photo", "3D render", "Site plan" |
+| `.kulang` | A visible placeholder |
+| `.frame` | A rounded box that crops a picture to a ratio: `--43`, `--34`, `--1610`. `--plan` shows a whole site plan on white |
+| `.ridge` | The ridge line of the hills, drawn by the `Ridge` component |
+
+**Site chrome**
+
+`.site-header` (clear at the top of the page, white once it scrolls), `.brand` (the logo, cut out, with nothing behind it but a soft white glow that follows its outline, so it reads on the photographs the clear header runs over; on white once the page scrolls), `.nav` (the menu, on a green pill), `.dd` (the dropdown), `.drawer` (the phone menu), `.site-footer`, `.actionbar` (the bar on phones), `.intro` (the logo entrance).
+
+**Photograph bands**
+
+Built by the `PhotoBand` component in `src/components/sections.jsx`:
+
+```
+.pband.on-dark          the section: its background is the green ground
+├─ figure.pband__pic    the photograph, full width, under the header
+│  ├─ .pband__img img   moves: settles from slightly enlarged, sinks as the page scrolls
+│  ├─ .ridge            the hills at its foot
+│  └─ .pband__tag       "Actual photo"
+└─ .pband__row
+   ├─ .pband__panel     the green panel with the breadcrumb, heading and text; rises into the photograph
+   └─ .pband__card      optional white card on the right (.on-light)
+```
+
+| Variant | Used for |
+|---|---|
+| `.facade` | The Home hero: the front of the office building filling the first screen, under the clear header. No panel: the headline, sentence and buttons in white, in Plus Jakarta Sans, over a green shade rising from the picture's foot (`rgb(9 33 23)`, 86% at the foot to none two thirds up). Its own button `.btn--clear` (white outline) |
+| `.story` | The building story, after the hero ([build-story.md](build-story.md)). A stage the height of the screen under the header in the frames' background colour `#E4E4DF`, the only colour on the site that is not a token: it belongs to the frames. Panels (`.story__panel`) with no card: dark green words in Plus Jakarta Sans over an edgeless haze of that colour, in the corners the manifest names, aligned with the container on desktop, full width less 40 px on phones. Desktop layout from 768 px wide and wider than 4:5 |
+| `.pband--band` | A band further down a page: the About band on Home. Its photograph settles as it scrolls into view instead |
+| `.pband--short` | A lower photograph: Contact |
+| none | The heading of Projects, House Models, How to Buy and About |
+
+**Home sections**
+
+| Class | What it is |
+|---|---|
+| `.ticker` | The moving line of names, on green |
+| `.facts`, `.fact` | The band of three large numbers, in sunlight: a photograph of palms under a lime tint |
+| `.pcards`, `.pcard` | The three project cards on the green band. The whole card is the link |
+| `.model`, `.stats`, `.prices` | The house model feature |
+| `.steps`, `.step` | The four steps in green circles, joined by a dashed path |
+
+**Inner pages**
+
+| Class | What it is |
+|---|---|
+| `.crumbs` | The breadcrumb trail |
+| `.sband`, `.glance` | A subdivision's heading: green, with its picture beside the text, and its facts on a white card that overlaps the band's lower edge (`.glance--below`). A subdivision with only a site plan shows the card in the picture's place (`.sband--card`) |
+| `.prows`, `.prow` | The project rows on Projects: a picture and a green plate. `.prow--flip` swaps the sides |
+| `.spec` | A list of label and value pairs |
+| `.plan` | The site development plan |
+| `.near` | The list of nearby places with travel times |
+| `.licence` | A mist card for licences, registrations and requirements |
+| `.split` | Text on one side, a picture or a list on the other. `--flip`, `--even`, `--plan`, `--faq` |
+| `.gallery` | A grid of rounded pictures, `--3` or `--4` across |
+| `.ticks` | A list with round lime markers |
+| `.price`, `.price-cards` | The price table, and the cards that replace it on narrow screens |
+| `.timeline` | The company timeline on About |
+| `.dolist` | The four cards under "Land and homes." on About |
+| `.faq` | Questions that open and close, built on `<details>` |
+| `.legal` | The two-column legal layout |
+| `.contact-grid`, `.contact-card` | The Contact page |
+| `.plain` | The simple layout of Thank you and 404 |
+| `.form`, `.field`, `.check`, `.error`, `.form__status` | The form and its messages |
+
+## A photograph behind a section
+
+Built by the `Bg` component (`<Bg file="…" tint="…" />` in `src/components/ui.jsx`). It writes four layers:
+
+```
+.has-bg                 the section
+└─ .bg                  clips the picture to the section
+   ├─ .bg__layer        moves slowly with the scroll
+   │  └─ img            the photograph, decoration only
+   └─ .bg__tint--…      one flat colour over it
+```
+
+| Tint | Colour and strength | Used behind |
+|---|---|---|
+| `lime` | Lime at 80% | The facts band on Home |
+| `mist` | Mist at 90% | The steps on Home |
+| `green` | Green at 82% | The footer's call to action |
+
+A different picture can be given for phones with the `mobile` option. Inner pages below their heading are mostly plain on purpose: tables, forms and questions are easier to read on a plain ground.
+
+## Motion
+
+Motion is calm and mostly happens once. Nothing is hidden for good if the motion fails.
+
+| What moves | How | Where |
+|---|---|---|
+| Logo entrance | The logo draws itself, then flies into the header | First page of a visit |
+| Header | Slides away going down, returns going up | Every page |
+| First photograph | Settles from 110% to its real size over 16 seconds, and sinks a little as the page scrolls away from it | Every page that opens on a photograph band |
+| Ticker | One line moving left on a 48-second loop. Pauses under the pointer and off screen | Home |
+| Reveals | See below | Every page |
+| Numbers | Count up to their value in under a second | Facts band, house model, House Models heading, About |
+| Step path | The dashed path between the steps draws itself | Home, How to Buy |
+| Drifting photographs | Pictures behind sections and in project rows move a few percent with the scroll. The About band's photograph on Home settles from slightly enlarged as it comes into view | Browsers that support scroll-driven animation. Others show the pictures still |
+| Buttons and links | A fill slides across a button, an underline rises behind a link, an arrow moves 4 px, a card's picture grows a little | Everywhere |
+
+**Reveals.** The `R` component (`<R kind="…" delay={120}>` in `src/components/ui.jsx`) makes an element appear as it enters the screen.
+
+| Kind | Effect | Use for |
+|---|---|---|
+| (none) | Rises 18 px and fades in | Blocks of text, cards |
+| `wipe` | Uncovered from left to right | Large numerals and short text |
+| `cover` | A solid block slides off it: green on light grounds, lime on green | Pictures |
+| `Words` component | The heading arrives word by word | One heading: the footer's |
+
+Use `cover`, not `wipe`, for pictures. `wipe` hides the element itself, and a browser may delay loading a lazy picture that is fully hidden. `cover` hides the picture behind a separate block, so the picture loads ahead of time. The first photograph of a page is never revealed this way: it is shown at once, because it is usually the largest thing on the first screen.
+
+**When motion is switched off.** If the visitor's device asks for reduced motion, every animation and transition is turned off and all content is shown at once. The same still state can be forced on any page by adding `?nomotion` to its address, which is useful for checking and for screenshots.
+
+## Accessibility
+
+- A "Skip to the content" link is the first thing the keyboard reaches.
+- Every control shows a clear focus ring: ink on light grounds, lime on green, a lime glow around form fields.
+- The dropdown opens on hover, on focus and from its own button, and closes with Escape. The phone menu keeps the keyboard inside it while open, and closes with Escape.
+- Buttons and form fields are at least 48 px tall.
+- One `<h1>` per page, and heading levels do not skip.
+- Pictures with meaning have alt text that describes them. Decorative pictures, and the ridge line, are hidden from screen readers.
+- Form errors are written in words, tied to their field, and announced.
+- With JavaScript off, every page still shows all of its content. Reveal styles only hide things when the page has the `js` class, which a small script in the `<head>` adds.
+- Renders are always labelled as renders, both on the picture and in the surrounding text.

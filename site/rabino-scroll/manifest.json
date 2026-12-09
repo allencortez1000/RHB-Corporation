@@ -1,0 +1,153 @@
+{
+  "name": "Rabino Home Builders - from plan to building",
+  "backgroundColor": "#E4E4DF",
+  "progressNote": "Chapter ranges are scroll progress 0..1 across the scrub range (scrub.start -> scrub.end frames). The scroll draws every frame from 0: the plan, walls only, then the building. Frames 0-97 (desktop) and 0-62 (mobile) and the plan posters have had the plan's lettering and details taken out, leaving the walls (docs/build-story.md).",
+  "sequences": {
+    "desktop": {
+      "path": "/rabino-scroll/desktop/{index}.webp",
+      "indexPad": 4,
+      "frameCount": 420,
+      "width": 1600,
+      "height": 900,
+      "fps": 15,
+      "scrub": {
+        "start": 0,
+        "end": 419
+      },
+      "pinLength": "680%",
+      "posters": {
+        "plan": "/rabino-scroll/poster-desktop-plan.webp",
+        "end": "/rabino-scroll/poster-desktop-end.webp"
+      },
+      "chapters": [
+        {
+          "id": "intro",
+          "beat": "floor plan on the ground",
+          "range": [
+            0.0,
+            0.185
+          ],
+          "position": "bottom-left"
+        },
+        {
+          "id": "since2014",
+          "beat": "ground floor rising",
+          "range": [
+            0.194,
+            0.318
+          ],
+          "position": "top-left"
+        },
+        {
+          "id": "numbers",
+          "beat": "2nd and 3rd floors rising",
+          "range": [
+            0.336,
+            0.513
+          ],
+          "position": "bottom-right"
+        },
+        {
+          "id": "communities",
+          "beat": "roof and real materials appearing",
+          "range": [
+            0.531,
+            0.69
+          ],
+          "position": "top-right"
+        },
+        {
+          "id": "steps",
+          "beat": "camera circling the finished building",
+          "range": [
+            0.708,
+            0.867
+          ],
+          "position": "top-left"
+        },
+        {
+          "id": "visit",
+          "beat": "final front view of the building",
+          "range": [
+            0.885,
+            1.0
+          ],
+          "position": "bottom-center"
+        }
+      ]
+    },
+    "mobile": {
+      "path": "/rabino-scroll/mobile/{index}.webp",
+      "indexPad": 4,
+      "frameCount": 240,
+      "width": 720,
+      "height": 1280,
+      "fps": 15,
+      "scrub": {
+        "start": 0,
+        "end": 239
+      },
+      "pinLength": "570%",
+      "posters": {
+        "plan": "/rabino-scroll/poster-mobile-plan.webp",
+        "end": "/rabino-scroll/poster-mobile-end.webp"
+      },
+      "chapters": [
+        {
+          "id": "intro",
+          "beat": "floor plan on the ground",
+          "range": [
+            0.0,
+            0.195
+          ],
+          "position": "top"
+        },
+        {
+          "id": "since2014",
+          "beat": "ground floor rising",
+          "range": [
+            0.204,
+            0.335
+          ],
+          "position": "top"
+        },
+        {
+          "id": "numbers",
+          "beat": "2nd and 3rd floors rising",
+          "range": [
+            0.353,
+            0.606
+          ],
+          "position": "top"
+        },
+        {
+          "id": "communities",
+          "beat": "roof and real materials appearing",
+          "range": [
+            0.624,
+            0.808
+          ],
+          "position": "top"
+        },
+        {
+          "id": "steps",
+          "beat": "close-up of the finished building",
+          "range": [
+            0.825,
+            0.913
+          ],
+          "position": "top"
+        },
+        {
+          "id": "visit",
+          "beat": "final close-up: sign and LED screen",
+          "range": [
+            0.921,
+            1.0
+          ],
+          "position": "bottom"
+        }
+      ]
+    }
+  }
+}

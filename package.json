@@ -1,0 +1,24 @@
+{
+  "name": "rabino-home-builders",
+  "private": true,
+  "version": "1.0.0",
+  "description": "The website of Rabino Home Builders Corporation: React components prerendered to static HTML in site/.",
+  "type": "module",
+  "scripts": {
+    "build": "node _build/build.mjs",
+    "preview": "vite preview --outDir site --port 5173 --strictPort"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "playwright-core": "^1.65.2",
+    "vite": "^8.4.2"
+  }
+}

@@ -1,0 +1,127 @@
+# Content guide
+
+How to make the common changes. Every recipe ends the same way, so that part is written once here.
+
+## After every change
+
+1. Rebuild: `npm run build`. Read the terminal for `LONG` or `DUPLICATE` warnings.
+2. Preview with `npm run preview` (see the [README](../README.md)) and look at the changed pages at 320, 390, 768 and 1440 pixels wide.
+3. Run the link and structure check ([testing.md](testing.md)).
+4. Look at `git status` before committing. Only `site/`, `src/`, `public/`, `_build/`, `package.json`, `package-lock.json`, `vite.config.js`, `netlify.toml` and the documentation should ever be staged.
+5. Push only when the owner asks. A push to `main` publishes the site once the host is connected ([deployment.md](deployment.md)).
+
+## The rule that comes first
+
+Do not invent a fact. If a price, size, licence number, address, figure or name is not known for certain, write a placeholder with `<K what="…" />` and tell the owner. This applies to small things too, such as office hours.
+
+## Fill in a placeholder
+
+1. Search `src/` for the placeholder's text, for example `SEC registration number`.
+2. Replace the whole `<K what="…" />` with the real value.
+3. Rebuild. The summary line should count one placeholder fewer, and `KULANG.md` loses that row.
+
+Office hours appear in three places with the same placeholder: the footer, the About page and the Contact page. Replace all three, or add an `hours` entry to `F` and use `{F.hours}` in each.
+
+## Change the company's contact details
+
+Most of it is in `F` in `src/data/facts.js`. A few copies are written out elsewhere and must be changed by hand.
+
+| Detail | Main place | Other copies |
+|---|---|---|
+| Phone | `F.phone` (as shown) and `F.tel` (as dialled, `+63…`) | The description of the Contact page in `PAGES` |
+| Email | `F.email` | `Email` in `src/components/ui.jsx` (same address with wrap points), and `FORM_EMAIL` in `src/settings.js` |
+| Street address | `F.street`, `F.town`, `F.province`, `F.zip` | `Street` in `src/components/ui.jsx` (same address with wrap control), `F.maps` (the search text for Google Maps), the description of the Contact page, and the paragraph in the About band in `Home.jsx` |
+| Facebook, Messenger | `F.fb`, `F.messenger` | None |
+| Tagline | `F.tagline` | The Home headline is written separately in `Facade.jsx` |
+
+## Change the company facts (2014, 2020, 120 employees)
+
+These are repeated, because each place words them differently. Search `src/` for the number and change every hit:
+
+- the facts band and the About band in `Home.jsx`
+- the heading and the timeline in `About.jsx`
+- the description of the About page in `PAGES`
+- `foundingDate` and `numberOfEmployees` in `schema()` in `src/lib/seo.js`
+- "Since 2014" in `TICKER`, and the hidden sentence in `Ticker` (`sections.jsx`)
+
+## Edit a subdivision
+
+Change its entry in `PROJECTS`. The fields are described in [architecture.md](architecture.md). One entry feeds its own page, its line in the communities panel of the building story on Home, its card on Home, its row on Projects, the menu, the phone menu, the footer, the form's list of choices, the About page and the sitemap.
+
+## Add a subdivision
+
+1. Make its pictures: add lines to `_build/make-images.ps1` and run it ([images.md](images.md)). It needs a card picture and a site plan at least.
+2. Add an entry to `PROJECTS`, including the short `place` and `size` for the communities panel of the building story on Home. The panel is laid out for three places: with a fourth, check that panel at 1440 by 900, 1280 by 720 and phone width (`_build/qa/story.mjs`).
+3. Change the wording that states the count. These are plain text:
+   - "Three subdivisions in Bagac and Orion, Bataan." in `Home.jsx`
+   - "Three subdivisions in Bataan.", "Two in Bagac and one in Orion." and the "Subdivisions: 3" line in `ProjectsIndex.jsx`
+   - "The three subdivisions, side by side" in the menu, in `Header.jsx`
+   - "Lots in three subdivisions" in `About.jsx`
+   - "its three subdivisions" in the first `FAQ` answer
+   - the description of the Projects page in `PAGES`
+4. Add its name and place to `TICKER`, and to the hidden sentence in `Ticker` (`src/components/sections.jsx`) that screen readers hear in its place.
+5. If it is in a town other than Bagac or Orion, also change the places where the towns are named: the Home hero paragraph in `Facade.jsx`, the opening of `About.jsx`, the titles and descriptions in `PAGES`, and `description` and `areaServed` in `schema()`.
+6. Rebuild and check Home, Projects, the new page, the menu at desktop and phone widths, and the footer.
+
+If licence numbers, prices or status are not known, leave the placeholders that `ProjectPage.jsx` already writes.
+
+## Change the Joyce prices
+
+`JOYCE.rows` holds the price table. Each row is `[label, house only, house and lot]`. It feeds:
+
+- the table on House Models and on How to Buy (through `PriceTable` in `sections.jsx`)
+- the two prices on Home (`Home.jsx`), which read the first row
+
+Written out separately, to change by hand:
+
+- the discounts ("50% down payment: 2.5% less", "Spot cash: 5% less") in `HouseModels.jsx`, in `HowToBuy.jsx` and in two `FAQ` answers
+- the floor and lot areas: `JOYCE.stats`, the opening paragraph of `HouseModels.jsx`, and the title and description of the House Models page in `PAGES`
+
+Peso amounts must include the `₱` sign. The stylesheet sets them in the display typeface, because the text typeface does not contain that sign ([design-system.md](design-system.md)).
+
+## Add a second house model
+
+The House Models page is written for one model. Adding another means restructuring `HouseModels.jsx`: move the model's content into data like `JOYCE`, and loop over the models. Decide with the owner first whether each model gets its own page.
+
+## Change the buying steps, the questions, or the ticker
+
+- `STEPS`: `[title, text]` pairs. Shown on Home and on How to Buy. The layout is built for four.
+- `FAQ`: `[question, answer]` pairs. Shown on How to Buy and written into the structured data. Only answer from what the company has published.
+- `TICKER`: plain names and places. Odd items are drawn solid and even items in outline, so keep the pattern name, place, name, place.
+
+## Change the menu, the header or the footer
+
+- Menu items: `NAV`. The Contact link is not in the desktop menu; the "Book a site visit" button takes that role. The phone menu adds Contact itself.
+- Header and phone menu: `src/components/Header.jsx`.
+- Footer: `src/components/Footer.jsx`. Its link columns are written out by hand, apart from the list of subdivisions.
+
+## Add a page
+
+1. Add a component in `src/pages/` that returns the page's content. Start it with a `PhotoBand` that has `crumbs`, a `title` (the only `<h1>` on the page), a photograph and `eager`. Copy the shape of `About.jsx`.
+2. Add an entry to `PAGES` in `src/data/pages.js` with `path`, `module` and `load` (copy them from another entry and change the file name), `title` (65 characters at most), `desc` (165 at most), and `crumbs`.
+3. To put it in the menu, add it to `NAV` and set `section` on the page entry. To put it in the footer, add a link in `Footer.jsx`.
+4. Rebuild. The sitemap picks the page up by itself unless it is `noindex`.
+
+## Change the look or the behaviour
+
+The look is in `public/assets/css/site.css`, and the behaviour in the components in `src/` ([behaviour.md](behaviour.md)). Edit them there, never in `site/`, then **rebuild**, so that the fingerprints in every page's links change and browsers fetch the new files.
+
+Before designing or redesigning a section, read [design-system.md](design-system.md). The owner has rejected flat, colour-only sections twice. A section should carry a real photograph in or behind it and one piece of motion, built from the patterns already in the stylesheet.
+
+For a large design change, make one change at a time and save a copy first. The owner asked for a copy before each change when the folder had no git. The copies go in `_backups/` (local only), in a folder named by date, time and what is about to change, for example `2026-12-01_1533_bago-footer-E` ("bago" is Filipino for "before"). Git history now gives a second way back, but the owner has not said the copies may stop.
+
+## Replace or add a picture
+
+See [images.md](images.md). In short: put the original in `client-photos/`, add or change a `Make` line in `_build/make-images.ps1`, run the script, then use the new file name in the page with `<Img file="…" alt="…" />`, real alt text and the right label ("Actual photo", "3D render" or "Site plan").
+
+## Edit the legal pages
+
+The text of the Privacy Policy and the Terms of Use is in `src/pages/Legal.jsx`. Both pages show a placeholder asking for a legal review, and "Last updated" is a fixed date in the same file. When the client's lawyer has approved the text, remove the placeholder and set the date.
+
+## Wire the form to a form service
+
+See [behaviour.md](behaviour.md). It is one setting, `FORM_ENDPOINT`, in `src/settings.js`.
+
+## Set the real domain
+
+See the launch checklist in [open-items.md](open-items.md).
