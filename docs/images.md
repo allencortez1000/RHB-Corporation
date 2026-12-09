@@ -81,7 +81,7 @@ Photographs:
 
 | File | Shows | Used |
 |---|---|---|
-| `hero-facade-1672.jpg`, `-960.jpg`, `-phone.jpg` | The front of the office building: three storeys, glass balconies, the company's sign above the entrance, no cars. From `client-photos/office/Modern Rabino Office Building Facade.png`, supplied 9 December 2026, as supplied (no tone). `-phone` is its middle 784 pixels, centred on the sign and the entrance, for screens taller than 4:5, which show only the middle (139 KB instead of 272). Not confirmed to be a photograph rather than a render; the page marks it | The Home hero |
+| `hero-facade-1672.jpg`, `-960.jpg`, `-phone.jpg` | The front of the office building: three storeys, glass balconies, the company's sign above the entrance, no cars. From `client-photos/office/Modern Rabino Office Building Facade.png`, supplied 9 December 2026, as supplied (no tone). `-phone` is its middle 784 pixels, centred on the sign and the entrance, for screens taller than 4:5, which show only the middle (139 KB instead of 272). Not confirmed to be a photograph rather than a render; shown with no label at the owner's request | The Home hero |
 | `hero-office-1672.jpg`, `-960.jpg` | The same building with cars parked in front. Given more light and colour by the script. Not confirmed to be an actual photograph | No page since 9 December 2026, when the Home hero became the building story. Still published; remove it if it will not come back |
 | `hero-entrance-1600.jpg`, `-960.jpg` | An entrance gate and steel sign | Projects heading |
 | `hero-house-1536.jpg`, `-960.jpg` | A finished two-storey house from its courtyard | House Models heading |

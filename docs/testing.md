@@ -92,7 +92,7 @@ node ../_build/qa/contrast.mjs index.html 1440x900 .facts
 
 The hero became the front of the office building (`Facade.jsx`); the building story moved under it, stopped playing by itself, and its plan lost its lettering; its panels lost their green cards; the header logo became the cut-out one.
 
-- Build: 13 pages, 24 placeholders (the hero picture's: photograph or render?).
+- Build: 13 pages, 24 placeholders (the hero picture's: photograph or render?). Later the same day the owner had that one taken off: 23.
 - Links: 674 internal references on 13 pages, none broken. Unused pictures: `share-rabino.jpg` as expected; `logo-rabino.png`, now used only by the structured data and the sharing picture, which the check does not count; `hero-office-1672.jpg` and `-960.jpg`, the earlier hero picture.
 - Structure: all 13 pages `ok`. Form test: passed in every part.
 - `story.mjs` at 1920 by 1080, 1440 by 900, 1280 by 720, 768 by 1024, 390 by 844 and 360 by 740: no frame loads before the visitor scrolls (it used to fetch the 49 intro frames); once scrolling starts all frames arrive (420 desktop frames, 12.3 MB; 240 phone frames, 4.2 MB, smaller than before because the cleaned plan frames compress better); at every chapter the frame shown is the frame the scroll position asks for; the right panel shows; no link inside a hidden panel can take focus; the last panel stays off the building (1 px at 360 by 740). At the first chapter the header reads as hidden: the visitor is still scrolling down out of the hero, so the header has slid away; it returns as the pin takes hold. Turning a tablet keeps the place in the story (progress 0.507, frame 213 of the desktop frames). Still versions: the end picture and the first panel, no frames, no pin.

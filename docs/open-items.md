@@ -17,18 +17,17 @@ Each of these shows on the site as a lime box reading `[KULANG: …]`. The text 
 | Development status of each subdivision | `status ng development ng` | Each subdivision page | 3 |
 | Current price list of each subdivision | `price list ng` | Each subdivision page | 3 |
 | Real photographs of D’Landsource Ville | `totoong larawan ng` | Its page | 1 |
-| Whether the office picture in the Home hero is a photograph or a render | `totoong larawan ba ito ng opisina` | Home | 1 |
 | Which project the Joyce model is built in | `saang project itinatayo ang Joyce` | House Models | 1 |
 | Financing accepted: Pag-IBIG, bank, in-house | `financing na tinatanggap` | How to Buy | 1 |
 | List of requirements for buying | `listahan ng requirements sa pagbili` | How to Buy | 1 |
 | SEC registration number | `SEC registration number` | About | 1 |
 | DHSUD registration of the developer | `DHSUD registration ng developer` | About | 1 |
 | Legal review by the client or their lawyer | `legal review ng client` | Privacy Policy, Terms of Use | 1 |
-| | | **Total** | **24** |
+| | | **Total** | **23** |
 
-The build's summary line says 24.
+The build's summary line says 23.
 
-The Home hero is the front of the office building (`hero-facade`, supplied 9 December 2026 as "Modern Rabino Office Building Facade.png"). Whether it is a photograph of the real building or a render is not confirmed, so it carries the placeholder above. The 3D animation of the same building follows it ([build-story.md](build-story.md)), labelled "3D animation". One thing to ask the client about the animation: the sign on the animated building shows a red square with a white mark, as the old picture did, not the three roofs and leaf of the logo in the header. If the real sign carries the logo, the animation should too.
+The Home hero is the front of the office building (`hero-facade`, supplied 9 December 2026 as "Modern Rabino Office Building Facade.png"). Whether it is a photograph of the real building or a render is not confirmed. It carried a placeholder asking that, which the owner had taken off the same day, so the picture now shows with no label; the question stays open. The 3D animation of the same building follows it ([build-story.md](build-story.md)), labelled "3D animation". One thing to ask the client about the animation: the sign on the animated building shows a red square with a white mark, as the old picture did, not the three roofs and leaf of the logo in the header. If the real sign carries the logo, the animation should too.
 
 How to fill one in is in [content-guide.md](content-guide.md). If a line turns out not to apply, remove the whole line from the page with the owner's agreement. Do not leave a placeholder and do not fill it with a guess.
 

@@ -338,7 +338,6 @@ main:focus{outline:none}
 .facade__img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
 /* the shade wraps the words and fades out above them, so it reaches over the heading however tall the words are */
 .facade__foot{position:relative;z-index:1;padding-top:clamp(120px,24vh,280px);background:linear-gradient(to top, rgb(9 33 23 / .92) 0%, rgb(9 33 23 / .8) 48%, rgb(9 33 23 / .5) 74%, rgb(9 33 23 / 0) 100%)}
-.facade__tag{z-index:1;top:calc(var(--header-h) + 14px);bottom:auto;left:auto;right:var(--edge)}
 .facade__in{padding-bottom:clamp(76px,11vh,120px)}
 .facade__h{max-width:12ch;margin-bottom:clamp(14px,2vh,22px);color:#fff;font:800 clamp(2.75rem,1.2rem + 4.2vw,5.5rem)/.98 "Plus Jakarta Sans",var(--display);letter-spacing:-.045em;text-wrap:balance;text-shadow:0 2px 24px rgb(9 33 23 / .45)}
 .facade__h .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}

@@ -3,12 +3,12 @@
 // soft green shade at its foot (.facade__foot: it wraps the words, so it always reaches above the heading). No card.
 // The heading's words rise one by one as the page opens (CSS only, after the logo entrance if it plays); the picture
 // settles from slightly enlarged. The building story follows (BuildStory.jsx).
-// Whether the picture is a photograph or a render is not confirmed yet, so its label is a placeholder.
+// It carries no label: the owner had the placeholder asking whether it is a photograph or a render taken off.
 import { Fragment } from 'react';
 import { F } from '../data/facts.js';
 import SIZES from '../data/img-sizes.json';
 import { useLinks } from '../lib/links.jsx';
-import { Btn, Icon, Img, K } from './ui.jsx';
+import { Btn, Icon, Img } from './ui.jsx';
 
 const TITLE = 'Turning dreams into possibilities.';
 
@@ -27,7 +27,6 @@ export default function Facade() {
             sizes="(max-aspect-ratio: 16/9) 178vh, 100vw"
             alt="A three-storey building with glass balconies and the Rabino Home Builders Corporation sign above its entrance" />
         </picture>
-        <span className="tag facade__tag"><K what="totoong larawan ba ito ng opisina, o render?" /></span>
       </div>
       <div className="facade__foot">
         <div className="container facade__in">
