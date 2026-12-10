@@ -16,7 +16,7 @@ Do not invent a fact. If a price, size, licence number, address, figure or name 
 
 ## Fill in a placeholder
 
-1. Search `src/` for the placeholder's text, for example `SEC registration number`.
+1. Search `src/` for the placeholder's text, for example `DHSUD registration ng developer`.
 2. Replace the whole `<K what="…" />` with the real value.
 3. Rebuild. The summary line should count one placeholder fewer, and `KULANG.md` loses that row.
 
@@ -30,7 +30,7 @@ Most of it is in `F` in `src/data/facts.js`. A few copies are written out elsewh
 |---|---|---|
 | Phone | `F.phone` (as shown) and `F.tel` (as dialled, `+63…`) | The description of the Contact page in `PAGES` |
 | Email | `F.email` | `Email` in `src/components/ui.jsx` (same address with wrap points), and `FORM_EMAIL` in `src/settings.js` |
-| Street address | `F.street`, `F.town`, `F.province`, `F.zip` | `Street` in `src/components/ui.jsx` (same address with wrap control), `F.maps` (the search text for Google Maps), the description of the Contact page, and the paragraph in the About band in `Home.jsx` |
+| Street address | `F.street`, `F.town`, `F.province`, `F.zip` | `Street` in `src/components/ui.jsx` (same address with wrap control), `F.maps` (the search text for Google Maps), the title and description of About and the description of Contact in `PAGES`, the paragraph in the About band in `Home.jsx`, the introduction and the heading "Find us in …" in `About.jsx`, the place in `TICKER` and the hidden sentence in `Ticker` (`sections.jsx`), and the Home hero's description of the picture in `Facade.jsx` |
 | Facebook, Messenger | `F.fb`, `F.messenger` | None |
 | Tagline | `F.tagline` | The Home headline is written separately in `Facade.jsx` |
 

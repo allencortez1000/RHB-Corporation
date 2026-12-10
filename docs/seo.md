@@ -40,7 +40,7 @@ Set per page in `PAGES`, and for subdivisions in each `PROJECTS` entry (`title`,
 | D’Landsource Ville | D’Landsource Ville \| Lots in Nag-ilog, Parang, Bagac, Bataan |
 | House Models | Joyce House Model: 69 sqm, 2 Bedrooms \| Rabino Home Builders |
 | How to Buy | How to Buy a Lot or House \| Rabino Home Builders Corporation |
-| About | About Rabino Home Builders Corporation \| Pilar, Bataan |
+| About | About Rabino Home Builders Corporation \| Orion, Bataan |
 | Contact | Book a Site Visit \| Contact Rabino Home Builders Corporation |
 | Thank you | Thank You \| Rabino Home Builders Corporation |
 | Privacy Policy | Privacy Policy \| Rabino Home Builders Corporation |

@@ -1,4 +1,5 @@
-// The Home hero: the front of the office building (hero-facade, made by _build/make-images.ps1) filling the first
+// The Home hero: the front of the company's office, the RHBC Corporate Building in Orion (hero-facade, made by
+// _build/make-images.ps1; the owner confirmed on 10 December 2026 that it is the office), filling the first
 // screen under the header, with the heading, a line about the company and the two main buttons in white over a
 // soft green shade at its foot (.facade__foot: it wraps the words, so it always reaches above the heading). No card.
 // The heading's words rise one by one as the page opens (RiseNow: CSS only, after the logo entrance if it plays); the picture
@@ -24,7 +25,7 @@ export default function Facade() {
             srcset={[['hero-facade-960.jpg', 960], ['hero-facade-1672.jpg', 1671]]}
             // the picture covers the screen: on a tall screen it is as wide as 16:9 at the screen's height
             sizes="(max-aspect-ratio: 16/9) 178vh, 100vw"
-            alt="A three-storey building with glass balconies and the Rabino Home Builders Corporation sign above its entrance" />
+            alt="The RHBC Corporate Building in Orion, Bataan: the company's office, three storeys with glass balconies and the Rabino Home Builders Corporation sign above the entrance" />
         </picture>
       </div>
       <div className="facade__foot">

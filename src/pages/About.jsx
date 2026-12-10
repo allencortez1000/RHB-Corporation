@@ -9,7 +9,7 @@ export default function About() {
     <>
       <PhotoBand id="about-h" crumbs={[['About', 'about']]} title="In business since 2014." eager
         pic={{ file: 'hero-signage-1600.jpg', srcset: [['hero-signage-960.jpg', 960], ['hero-signage-1600.jpg', 1600]], alt: 'Steel letters of a sign set among planting at a Rabino development', tag: 'Actual photo' }}>
-        <p className="lede">{F.name} is a property developer in Bataan. It sells lots in three subdivisions in Bagac and Orion and builds the Joyce house model, from its office in Pilar.</p>
+        <p className="lede">{F.name} is a property developer in Bataan, with its office in Orion. It sells lots in three subdivisions in Bagac and Orion and builds the Joyce house model.</p>
       </PhotoBand>
 
       <section className="section section--mist" aria-labelledby="co-h">
@@ -56,7 +56,7 @@ export default function About() {
         <div className="container split split--even">
           <div className="split__text">
             <p className="eyebrow">The office</p>
-            <Words as="h2" id="office-h" text="Find us in Pilar." />
+            <Words as="h2" id="office-h" text="Find us in Orion." />
             <address className="office"><Address /></address>
             <p><strong>Office hours:</strong> <K what="oras ng opisina" /></p>
             <p><Go to={F.maps} rel="noopener">Open in Google Maps</Go></p>
@@ -64,7 +64,7 @@ export default function About() {
           <R className="licence">
             <h3>Registrations</h3>
             <dl className="spec">
-              <div><dt>SEC registration</dt><dd><K what="SEC registration number" /></dd></div>
+              <div><dt>SEC registration</dt><dd>CS202006720</dd></div>
               <div><dt>DHSUD registration</dt><dd><K what="DHSUD registration ng developer" /></dd></div>
             </dl>
           </R>

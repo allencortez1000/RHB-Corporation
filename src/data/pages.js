@@ -56,14 +56,14 @@ export const PAGES = [
   {
     path: 'about/index.html', module: 'src/pages/About.jsx', load: () => import('../pages/About.jsx').then(m => m.default),
     section: 'about', crumbs: [['About', 'about']],
-    title: 'About Rabino Home Builders Corporation | Pilar, Bataan',
-    desc: 'Rabino Home Builders Corporation began in 2014 as a single proprietorship, became a corporation in 2020 and has 120 employees. Office in Pilar, Bataan.',
+    title: 'About Rabino Home Builders Corporation | Orion, Bataan',
+    desc: 'Rabino Home Builders Corporation began in 2014 as a single proprietorship, became a corporation in 2020 and has 120 employees. Office in Orion, Bataan.',
   },
   {
     path: 'contact/index.html', module: 'src/pages/Contact.jsx', load: () => import('../pages/Contact.jsx').then(m => m.default),
     formless: true, crumbs: [['Contact', 'contact']],
     title: 'Book a Site Visit | Contact Rabino Home Builders Corporation',
-    desc: 'Book a site visit with Rabino Home Builders Corporation. Call (047) 275-0482, send a message, or visit the office in Bataan Freeway Center Point Bldg., Pilar.',
+    desc: 'Book a site visit with Rabino Home Builders Corporation. Call (047) 275-0482, send a message, or visit the office at the RHBC Corporate Building in Orion.',
   },
   {
     path: 'thank-you/index.html', module: 'src/pages/Plain.jsx', load: () => import('../pages/Plain.jsx').then(m => m.ThankYou),

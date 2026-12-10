@@ -96,12 +96,12 @@ Title: "How to Buy a Lot or House | Rabino Home Builders Corporation"
 
 ## About
 
-Title: "About Rabino Home Builders Corporation | Pilar, Bataan"
+Title: "About Rabino Home Builders Corporation | Orion, Bataan"
 
 1. **Heading.** A photograph of the Amica Residences sign, "In business since 2014." and an introduction.
 2. **The company, "From one owner to a corporation."** A three-line timeline: 2014, 2020, and 120 employees.
 3. **What we do, "Land and homes."** The three subdivisions and the Joyce model, each with a link.
-4. **The office, "Find us in Pilar."** The address, office hours (placeholder), a Google Maps link, and a box with the SEC and DHSUD registrations (both placeholders).
+4. **The office, "Find us in Orion."** The address of the RHBC Corporate Building, office hours (placeholder), a Google Maps link, and a box with the registrations: the SEC registration number, CS202006720, and the DHSUD registration (placeholder).
 
 ## Contact
 

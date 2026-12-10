@@ -10,13 +10,13 @@ export const TODAY = '2026-12-09';
 export const F = {
   name: 'Rabino Home Builders Corporation',
   tagline: 'Turning Dreams into Possibilities.',
-  street: 'Unit 3-5, 8-9 Bataan Freeway Center Point Bldg., Brgy. Ala-Uli',
-  town: 'Pilar', province: 'Bataan', zip: '2101',
+  street: 'RHBC Corporate Bldg., Damulog Road, Brgy. Daang Pare',
+  town: 'Orion', province: 'Bataan', zip: '2102',
   phone: '(047) 275-0482', tel: '+63472750482',
   email: 'rabinobuildersmrktng.bataan@gmail.com',
   fb: 'https://www.facebook.com/rabinohomebuilderscorp',
   messenger: 'https://m.me/rabinohomebuilderscorp',
-  maps: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Bataan Freeway Center Point Bldg, Ala-Uli, Pilar, Bataan'),
+  maps: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('RHBC Corporate Building, Damulog Road, Daang Pare, Orion, Bataan'),
 };
 
 // place and size are the short forms on the Home hero's card. size is the lot area, shortened.
@@ -83,7 +83,7 @@ export const STEPS = [
 ];
 
 // The moving line under the Home hero. Odd items are drawn solid, even items in outline: keep name, place, name, place.
-export const TICKER = ['Amica Residences Orion', 'Sabatan, Orion', 'Amica Residences Bataan', 'Parang, Bagac', 'D’Landsource Ville', 'Nag-ilog, Bagac', 'Joyce house model', 'Inner, corner and commercial lots', 'Pilar, Bataan', 'Since 2014'];
+export const TICKER = ['Amica Residences Orion', 'Sabatan, Orion', 'Amica Residences Bataan', 'Parang, Bagac', 'D’Landsource Ville', 'Nag-ilog, Bagac', 'Joyce house model', 'Inner, corner and commercial lots', 'Orion, Bataan', 'Since 2014'];
 
 // Shown on How to Buy and written into its FAQPage structured data. Answer only from what the company has published.
 export const FAQ = [

@@ -88,7 +88,7 @@ export function Crumbs({ list }) {
 
 // The street and the email with line-break control, so they wrap cleanly on narrow screens. Keep in step with F.
 export const Street = () => (
-  <>Unit{' '}<span className="nowrap">3-5</span>, <span className="nowrap">8-9</span> Bataan Freeway Center Point Bldg., Brgy.{' '}<span className="nowrap">Ala-Uli</span></>
+  <>RHBC Corporate Bldg., Damulog Road, Brgy.{' '}<span className="nowrap">Daang Pare</span></>
 );
 export const Address = () => <><Street />,<br />{F.town}, {F.province} {F.zip}</>;
 export const Email = () => <>rabinobuildersmrktng.<wbr />bataan<wbr />@gmail.com</>;

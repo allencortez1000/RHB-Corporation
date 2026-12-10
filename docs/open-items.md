@@ -20,18 +20,21 @@ Each of these shows on the site as a lime box reading `[KULANG: …]`. The text 
 | Which project the Joyce model is built in | `saang project itinatayo ang Joyce` | House Models | 1 |
 | Financing accepted: Pag-IBIG, bank, in-house | `financing na tinatanggap` | How to Buy | 1 |
 | List of requirements for buying | `listahan ng requirements sa pagbili` | How to Buy | 1 |
-| SEC registration number | `SEC registration number` | About | 1 |
 | DHSUD registration of the developer | `DHSUD registration ng developer` | About | 1 |
 | Legal review by the client or their lawyer | `legal review ng client` | Privacy Policy, Terms of Use | 1 |
-| | | **Total** | **23** |
+| | | **Total** | **22** |
 
-The build's summary line says 23.
+The build's summary line says 22.
 
-The Home hero is the front of the office building (`hero-facade`, supplied 9 December 2026 as "Modern Rabino Office Building Facade.png"). Whether it is a photograph of the real building or a render is not confirmed. It carried a placeholder asking that, which the owner had taken off the same day, so the picture now shows with no label; the question stays open. The 3D animation of the same building follows it ([build-story.md](build-story.md)), labelled "3D animation". One thing to ask the client about the animation: the sign on the animated building shows a red square with a white mark, as the old picture did, not the three roofs and leaf of the logo in the header. If the real sign carries the logo, the animation should too.
+Filled since: the SEC registration number (About), on 10 December 2026, from the company profile the owner supplied that day.
+
+The Home hero is the front of the company's office, the RHBC Corporate Building in Orion, which the owner confirmed on 10 December 2026 (`hero-facade`, supplied 9 December 2026 as "Modern Rabino Office Building Facade.png"). Whether it is a photograph of the real building or a render is not confirmed. It carried a placeholder asking that, which the owner had taken off the same day, so the picture now shows with no label; the question stays open. The 3D animation of the same building follows it ([build-story.md](build-story.md)), labelled "3D animation". One thing to ask the client about the animation: the sign on the animated building shows a red square with a white mark, as the old picture did, not the three roofs and leaf of the logo in the header. If the real sign carries the logo, the animation should too.
 
 How to fill one in is in [content-guide.md](content-guide.md). If a line turns out not to apply, remove the whole line from the page with the owner's agreement. Do not leave a placeholder and do not fill it with a guess.
 
 ## 2. Shown on the site, still to be confirmed by the client
+
+The company profile and the 2026 business permit, supplied on 10 December 2026, give the office as the RHBC Corporate Building in Orion. The owner confirmed the same day that the office is now there, and that it is the building in the Home hero, so the site gives that address instead of the earlier office in Pilar. The two documents also give different phone numbers and a different email from the ones on the site. The site keeps its number and email until the owner says which to show; the places to change are listed in [content-guide.md](content-guide.md). The profile also lists six projects where the site has three: Amica Residences 1 and 2, Amica Residences Parang, Amica North Residences, D Landsource Ville and Amica Coast. How they match the site's three is a question for the client.
 
 Every fact on the site was taken from the company's own published material and approved by the owner. The client has not yet confirmed the pages line by line. The list of what to put in front of them is in section B of `KULANG.md`.
 

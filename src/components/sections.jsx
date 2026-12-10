@@ -45,7 +45,7 @@ export function Ticker() {
   const items = TICKER.map((t, i) => <li key={i} className={i % 2 ? 'is-outline' : undefined}><Icon.ridge /><span>{t}</span></li>);
   return (
     <section ref={ref} className={cx('ticker on-dark', paused && 'is-paused')} aria-label="Projects and places">
-      <p className="sr-only">Amica Residences Orion in Sabatan, Orion. Amica Residences Bataan in Parang, Bagac. D’Landsource Ville in Nag-ilog, Bagac. The Joyce house model. Inner, corner and commercial lots. From Pilar, Bataan, since 2014.</p>
+      <p className="sr-only">Amica Residences Orion in Sabatan, Orion. Amica Residences Bataan in Parang, Bagac. D’Landsource Ville in Nag-ilog, Bagac. The Joyce house model. Inner, corner and commercial lots. Based in Orion, Bataan. In business since 2014.</p>
       <div className="ticker__track" aria-hidden="true"><ul>{items}</ul><ul>{items}</ul></div>
     </section>
   );

@@ -70,7 +70,7 @@ export default function Home() {
 
       <PhotoBand cls="pband--band" anchor="story" h="h2" id="band-h" eyebrow="About the company" title="In business since 2014."
         pic={{ file: 'hero-signage-1600.jpg', srcset: [['hero-signage-960.jpg', 960], ['hero-signage-1600.jpg', 1600]], alt: 'Steel letters of a sign set among planting at a Rabino development', tag: 'Actual photo' }}>
-        <p>{F.name} started in 2014 as a single proprietorship and became a corporation in 2020. Today it has 120 employees, and its office is at the Bataan Freeway Center Point Bldg. in Pilar, Bataan.</p>
+        <p>{F.name} started in 2014 as a single proprietorship and became a corporation in 2020. Today it has 120 employees, and its office is the RHBC Corporate Building in Orion, Bataan.</p>
         <p><Go to={page('about')}>About the company</Go></p>
       </PhotoBand>
 
