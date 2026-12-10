@@ -2,11 +2,12 @@
 // Without JavaScript it falls back to the browser's own mailto behaviour.
 import { useEffect, useRef, useState } from 'react';
 import { F, PROJECTS } from '../data/facts.js';
+import { MODELS } from '../data/models.js';
 import { FORM_EMAIL, FORM_ENDPOINT } from '../settings.js';
 import { cx, useLinks } from '../lib/links.jsx';
 import { Icon } from './ui.jsx';
 
-const CHOICES = ['Not sure yet', ...PROJECTS.map(x => x.name), 'Joyce house model'];
+const CHOICES = ['Not sure yet', ...PROJECTS.map(x => x.name), ...MODELS.map(m => `${m.name} house model`)];
 
 const RULES = {
   name: v => (v.trim().length >= 2 ? '' : 'Please write your name, at least 2 characters.'),

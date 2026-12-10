@@ -1,10 +1,15 @@
 import { F, FAQ } from '../data/facts.js';
+import { MODELS } from '../data/models.js';
 import { useLinks } from '../lib/links.jsx';
-import { PhotoBand, PriceTable, Steps } from '../components/sections.jsx';
+import { PhotoBand, Steps, Terms } from '../components/sections.jsx';
 import { Btn, Email, Go, R, Words } from '../components/ui.jsx';
 
+// 'Melvin and Joyce': the names of the models with that kind of financing
+const namesWith = kind => MODELS.filter(m => m.pay?.kind === kind).map(m => m.name).join(', ').replace(/, ([^,]*)$/, ' and $1');
+
 export default function HowToBuy() {
-  const { visitUrl } = useLinks();
+  const { page, visitUrl } = useLinks();
+  const joyce = MODELS.find(m => m.slug === 'joyce');
   return (
     <>
       <PhotoBand id="buy-h" crumbs={[['How to Buy', 'how-to-buy']]} title="Four steps, in order." eager
@@ -25,9 +30,10 @@ export default function HowToBuy() {
           <header className="section__head">
             <p className="eyebrow">A sample computation</p>
             <Words as="h2" id="calc-h" text="How the stages add up." />
-            <R as="p" className="lede" delay={80}>The published terms for the Joyce house model, as an example. Lot prices and terms differ per project.</R>
+            <R as="p" className="lede" delay={80}>The published terms for the Joyce house model, as an example. Each house model has its own; lot prices and terms differ per project.</R>
           </header>
-          <PriceTable />
+          <Terms m={joyce} />
+          <p className="note">See the terms of every model on its page, under <a className="link" href={page('house-models')}>House Models</a>.</p>
         </div>
       </section>
 
@@ -35,12 +41,12 @@ export default function HowToBuy() {
         <div className="container split split--even">
           <div className="split__text">
             <p className="eyebrow">Ways to pay</p>
-            <Words as="h2" id="pay-h" text="Cash, or over time." />
-            <ul className="discounts">
-              <li><strong>Spot cash:</strong> 5% less</li>
-              <li><strong>50% down payment:</strong> 2.5% less</li>
+            <Words as="h2" id="pay-h" text="In-house, or with Pag-IBIG." />
+            <ul className="pills">
+              <li><strong>In-house financing:</strong> {namesWith('in-house')}</li>
+              <li><strong>Pag-IBIG:</strong> {namesWith('pag-ibig')}</li>
             </ul>
-            <p className="note">These discounts are published for the Joyce house model. Ask the office which apply when you buy.</p>
+            <p className="note">As published for the house models. Ask the office which financing applies to the lot or house you choose, and about paying in cash.</p>
           </div>
           <R className="licence">
             {/* the owner's choice (10 December 2026): send these questions to the marketing team, not list them here */}

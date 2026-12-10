@@ -31,13 +31,15 @@ Defined once as CSS variables at the top of the stylesheet.
 
 | Variable | Value | Used for |
 |---|---|---|
-| `--green` | `#123D2B` | Coconut green. The ground of every dark band: photograph bands, the projects band on Home, the footer, the phone menu, plates and price cards |
+| `--green` | `#123D2B` | Coconut green. The ground of every dark band: photograph bands, the projects band on Home, the House Models heading and the heading of each model, the footer, the phone menu, plates |
 | `--green-2` | `#1C5A3E` | Cards on green, the back hill of the ridge, small labels and rules on white |
-| `--lime` | `#A6E22E` | Sunlight: accents on green, link underlines, the facts band on Home, the total row of the price table, placeholder boxes |
+| `--lime` | `#A6E22E` | Sunlight: accents on green, link underlines, the facts band on Home, the total of a model's terms, placeholder boxes |
 | `--red` | `#D4361C` | Buttons |
 | `--red-dark` | `#B02C15` | A button under the pointer |
 | `--ink` | `#10241B` | Text on light grounds |
 | `--soft` | `#4C6157` | Secondary text on light grounds |
+
+The walkthrough page is the one dark ground that is not green: `#08130E`, a green so deep it reads as black, so the video stands out.
 | `--soft-on-dark` | `#CFE3D6` | Secondary text on green |
 | `--white` | `#fff` | The ground of most sections, cards |
 | `--mist` | `#EEF5EF` | The ground of alternate sections, light cards |
@@ -97,12 +99,12 @@ Widths where the layout changes:
 | From | What changes |
 |---|---|
 | 560 px | Form fields pair up |
-| 600 px | Steps, galleries and tick lists go to two columns |
-| 700 px | The price table replaces the price cards |
+| 600 px | Steps, galleries, tick lists and the model tiles go to two columns; "The other models." to three |
 | 768 px | The facts sit side by side. The phone action bar goes away |
-| 900 px | Photograph bands put the panel and the card side by side, and the panel rises further into the photograph. Most two-column layouts begin: project cards and rows, the house model, the footer's form half, a subdivision's heading, legal pages |
+| 900 px | Photograph bands put the panel and the card side by side, and the panel rises further into the photograph. Most two-column layouts begin: project cards and rows, the house models on Home, a model's heading and the three stages of its terms, the footer's form half, a subdivision's heading, legal pages |
 | 960 px | The full menu replaces the Menu button |
-| 1000 px | Steps and galleries go to four columns, and the steps are joined across the top. The Contact page goes to two columns |
+| 1000 px | Steps and galleries go to four columns, and the steps are joined across the top. The model tiles go to three. The Contact page goes to two columns |
+| 1100 px | "The other models." go to five in a row |
 
 The site was designed and checked at 320, 390, 768, 960, 1024 by 768, 1280 by 720, 1366 by 768, 1440, 1536 by 864, 1920 by 1080 and 2560 by 1440 pixels.
 
@@ -132,9 +134,9 @@ Class names, grouped by where they are used. The context classes come first, bec
 | `.cta-row` | A row of buttons that wraps |
 | `.go` | A bold link with an arrow and a lime underline, used under cards and sections |
 | `.link` | A link inside text: a lime underline that rises into a highlight |
-| `.tag` | The white label on a picture that says what it is: "Actual photo", "3D render", "Site plan" |
+| `.tag` | The white label on a picture that says what it is: "Actual photo", "3D render", "Virtual walkthrough" (a still from a walkthrough video), "Site plan" |
 | `.kulang` | A visible placeholder |
-| `.frame` | A rounded box that crops a picture to a ratio: `--43`, `--34`, `--1610`. `--plan` shows a whole site plan on white. `--none` holds a placeholder in the middle while a project has no picture |
+| `.frame` | A rounded box that crops a picture to a ratio: `--43`, `--34`, `--1610`, `--169`. `--plan` shows a whole site plan on white. `--none` holds a placeholder in the middle while a project has no picture |
 | `.ridge` | The ridge line of the hills, drawn by the `Ridge` component |
 
 **Site chrome**
@@ -148,7 +150,7 @@ Built by the `PhotoBand` component in `src/components/sections.jsx`:
 ```
 .pband.on-dark          the section: its background is the green ground
 ├─ figure.pband__pic    the photograph, full width, under the header
-│  ├─ .pband__img img   moves: settles from slightly enlarged, sinks as the page scrolls
+│  ├─ .pband__img img   moves: settles from slightly enlarged, sinks as the page scrolls (not in .pband--band)
 │  ├─ .ridge            the hills at its foot
 │  └─ .pband__tag       "Actual photo"
 └─ .pband__row
@@ -160,9 +162,11 @@ Built by the `PhotoBand` component in `src/components/sections.jsx`:
 |---|---|
 | `.facade` | The Home hero: the front of the office building filling the first screen, under the clear header. No panel: the headline, sentence and buttons in white, in Plus Jakarta Sans, over a green shade rising from the picture's foot (`rgb(9 33 23)`, 86% at the foot to none two thirds up). Its own button `.btn--clear` (white outline) |
 | `.story` | The building story, after the hero ([build-story.md](build-story.md)). A stage the height of the screen under the header in the frames' background colour `#E4E4DF`, the only colour on the site that is not a token: it belongs to the frames. Panels (`.story__panel`) with no card: dark green words in Plus Jakarta Sans over an edgeless haze of that colour, in the corners the manifest names, aligned with the container on desktop, full width less 40 px on phones. Desktop layout from 768 px wide and wider than 4:5 |
-| `.pband--band` | A band further down a page: the About band on Home. Its photograph settles as it scrolls into view instead |
+| `.pband--band` | A band further down a page: the About band on Home, the close-up of the Amica Residences 2 sign. It is as tall as the whole sign needs: 70vw on a phone; from 900 px wide, the height of the letters at full width (40.625vw) plus 24 px plus the panel's rise or the ridge, whichever is higher. Its photograph keeps still, and its tag sits 8 px from the top on a phone, clear of the letters |
 | `.pband--short` | A lower photograph: Contact |
 | none | The heading of Projects, House Models, How to Buy and About |
+
+A band shows only a strip of its photograph: the panel covers the foot of that strip, and at the top of a page the menu covers its top. Choose a photograph whose subject fits in the middle of the strip: the gate of Amica Residences 2, whose sign is small, and not the close-up of the sign, whose letters fill the picture and lose their tops. `pic.pos` sets which part stays in view (the `--pos` variable, an `object-position`); the headings of Projects and About use `50% 60%` to raise the sign clear of the panel. The About band on Home does show the close-up: `.pband--band` makes it as tall as the letters need, and its `pos`, `100% 0%`, keeps the top of the picture in view and, where a phone crops the sides, crops only the left, where there is no sign.
 
 **Home sections**
 
@@ -171,8 +175,21 @@ Built by the `PhotoBand` component in `src/components/sections.jsx`:
 | `.ticker` | The moving line of names, on green |
 | `.facts`, `.fact` | The band of three large numbers, in sunlight: a photograph of palms under a lime tint |
 | `.pcards`, `.pcard` | The project cards on the green band, three to a row from 900 pixels wide. The whole card is the link |
-| `.model`, `.stats`, `.prices` | The house model feature |
+| `.model`, `.mlist` | "Six house models.": two renders, and the models as a list, each row a link with its size and price |
 | `.steps`, `.step` | The four steps in green circles, joined by a dashed path |
+
+**House models**
+
+| Class | What it is |
+|---|---|
+| `.mhead` | The House Models heading: green, running under the clear header, with no photograph. The heading and the tiles sit straight on it |
+| `.mtiles`, `.mtile` | The model tiles: the render cropped square at the point set by `pos` in `models.js`, the name, size and price straight on it, and a lime arrow. The whole tile is the link. The shade belongs to the words (`.mtile__text::before`): dark behind them and fading out above them over `--fade`, so they read as well on a small tile, where they fill half of it, as on a large one. `.mtile__new` is the lime "New" label. `.mtiles--more` makes them smaller and 3:4, for "The other models."; under 400 px those show only the name and the price |
+| `.compare` | The models side by side: a table on white that scrolls sideways on a narrow screen, with the names held in view |
+| `.mband` | A model's heading: green, with the render whole beside the text in its own shape (`--ar`), never taller than 78% of the screen. The price in lime, the four figures (`.stats`) below |
+| `.terms` | A model's price and terms: the total on a band of sunlight with the financing on a green pill, then the three stages (reservation, down payment, balance or loan), each under a green rule with its number in a green circle, side by side from 900 px |
+| `.walkin` | The way into a walkthrough: a 16:9 still with a red play circle, beside the text |
+| `.photos__top`, `.photos__lead` | A wide photograph beside the heading of a gallery. From 1000 px they share the gallery's four columns, so the edges line up |
+| `.walk` | The walkthrough page. The whole screen on `#08130E`: a bar at the top (back to the model, the title, a small "Book a site visit"), the video whole in the middle, and at the foot the progress line with a mark at each cut, the room buttons as outlined pills (the room on screen filled white) and the round controls, all 48 px tall. The video is never cropped, so its own words stay whole. A phone held upright puts the rooms three to a row; a short screen, such as a phone on its side, tightens the bars and drops the hint |
 
 **Inner pages**
 
@@ -188,9 +205,9 @@ Built by the `PhotoBand` component in `src/components/sections.jsx`:
 | `.split` | Text on one side, a picture or a list on the other. `--flip`, `--even`, `--plan`, `--faq` |
 | `.gallery` | A grid of rounded pictures, `--3` or `--4` across |
 | `.ticks` | A list with round lime markers |
-| `.price`, `.price-cards` | The price table, and the cards that replace it on narrow screens |
 | `.timeline` | The company timeline on About |
-| `.dolist` | The cards under "Land and homes." on About, one per subdivision and one for Joyce, three to a row from 1000 pixels wide |
+| `.dolist` | The cards under "Land and homes." on About, one per subdivision and one for the house models, three to a row from 1000 pixels wide |
+| `.pills` | Lime pills: the kinds of financing on How to Buy |
 | `.faq` | Questions that open and close, built on `<details>` |
 | `.legal` | The two-column legal layout |
 | `.contact-grid`, `.contact-card` | The Contact page |
@@ -228,9 +245,9 @@ Motion is calm and mostly happens once. Nothing is hidden for good if the motion
 | First photograph | Settles from 110% to its real size over 16 seconds, and sinks a little as the page scrolls away from it | Every page that opens on a photograph band |
 | Ticker | One line moving left on a 48-second loop. Pauses under the pointer and off screen | Home |
 | Reveals | See below | Every page |
-| Numbers | Count up to their value in under a second | Facts band, house model, House Models heading, About |
+| Numbers | Count up to their value in under a second | Facts band, the heading of each house model, nearby places on a subdivision page, About |
 | Step path | The dashed path between the steps draws itself | Home, How to Buy |
-| Drifting photographs | Pictures behind sections and in project rows move a few percent with the scroll. The About band's photograph on Home settles from slightly enlarged as it comes into view | Browsers that support scroll-driven animation. Others show the pictures still |
+| Drifting photographs | Pictures behind sections and in project rows move a few percent with the scroll. The About band's photograph on Home keeps still, so its sign is never cut | Browsers that support scroll-driven animation. Others show the pictures still |
 | Buttons and links | A fill slides across a button, an underline rises behind a link, an arrow moves 4 px, a card's picture grows a little | Everywhere |
 
 **Reveals.** The `R` component (`<R kind="…" delay={120}>` in `src/components/ui.jsx`) makes an element appear as it enters the screen.
@@ -242,7 +259,7 @@ Motion is calm and mostly happens once. Nothing is hidden for good if the motion
 | `cover` | A solid block slides off it: green on light grounds, lime on green | Pictures |
 | `Words` component | The heading arrives word by word | Section headings (`h2`) on every page, and the footer's |
 
-**First headings.** A page's first heading rises word by word as the page opens, as the Home hero's does: `RiseNow` in `src/components/ui.jsx`, used by the photograph bands, the project pages, Thank you and the 404 page. It is CSS only (`.rise-now`) and waits for the logo entrance when that plays. Its words are split in the HTML itself, so nothing shifts when the script arrives, and the full sentence is the heading's label, so a screen reader hears one sentence.
+**First headings.** A page's first heading rises word by word as the page opens, as the Home hero's does: `RiseNow` in `src/components/ui.jsx`, used by the photograph bands, the project pages, the House Models heading, each model's heading, Thank you and the 404 page. It is CSS only (`.rise-now`) and waits for the logo entrance when that plays. Its words are split in the HTML itself, so nothing shifts when the script arrives, and the full sentence is the heading's label, so a screen reader hears one sentence.
 
 Use `cover`, not `wipe`, for pictures. `wipe` hides the element itself, and a browser may delay loading a lazy picture that is fully hidden. `cover` hides the picture behind a separate block, so the picture loads ahead of time. The first photograph of a page is never revealed this way: it is shown at once, because it is usually the largest thing on the first screen.
 
@@ -250,9 +267,9 @@ Use `cover`, not `wipe`, for pictures. `wipe` hides the element itself, and a br
 
 ## Accessibility
 
-- A "Skip to the content" link is the first thing the keyboard reaches.
+- A "Skip to the content" link is the first thing the keyboard reaches. The walkthrough has none: it has no header to skip, and its first link leads back to the model.
 - Every control shows a clear focus ring: ink on light grounds, lime on green, a lime glow around form fields.
-- The dropdown opens on hover, on focus and from its own button, and closes with Escape. The phone menu keeps the keyboard inside it while open, and closes with Escape.
+- The dropdowns open on hover, on focus and from their own buttons, and close with Escape. The phone menu keeps the keyboard inside it while open, and closes with Escape.
 - Buttons and form fields are at least 48 px tall.
 - One `<h1>` per page, and heading levels do not skip.
 - Pictures with meaning have alt text that describes them. Decorative pictures, and the ridge line, are hidden from screen readers.

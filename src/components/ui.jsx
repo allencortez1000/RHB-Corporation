@@ -18,12 +18,15 @@ export const Icon = {
   chev: () => <Svg cls="i--chev"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.6" /></Svg>,
   pin: () => <Svg><path d="M12 2a7.5 7.5 0 0 0-7.5 7.5C4.5 15 12 22 12 22s7.5-7 7.5-12.5A7.5 7.5 0 0 0 12 2Zm0 10.2a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6Z" fill="currentColor" /></Svg>,
   mail: () => <Svg><path d="M2.5 5h19v14h-19Z" fill="none" stroke="currentColor" strokeWidth="2" /><path d="m3 6 9 7 9-7" fill="none" stroke="currentColor" strokeWidth="2" /></Svg>,
+  play: () => <Svg cls="i--play"><path d="M7 4.5v15L19.5 12Z" fill="currentColor" /></Svg>,
+  pause: () => <Svg><path d="M6.5 4.5h4v15h-4ZM13.5 4.5h4v15h-4Z" fill="currentColor" /></Svg>,
   ridge: () => <Svg cls="i--ridge" vb="0 0 24 12"><path d="M0 12C3 7 5.5 3.5 8.5 4.5c1.6.5 2.4 2 3.4 2C14 6.5 15.6 0 18.6.8 21 1.4 22.6 7 24 12Z" fill="currentColor" /></Svg>,
 };
 
 /* ---------- pictures ---------- */
 // A complete <img>: real width and height read from the file at build time, lazy unless eager.
-export function Img({ file, alt, srcset, sizes, eager, cls }) {
+// pos: which part of the picture stays in view when its frame crops it (CSS object-position), such as '70% 50%'.
+export function Img({ file, alt, srcset, sizes, eager, cls, pos }) {
   const { asset } = useLinks();
   const wh = SIZES[file];
   if (!wh) throw new Error(`No size known for ${file}. Is it in public/assets/img?`);
@@ -38,9 +41,13 @@ export function Img({ file, alt, srcset, sizes, eager, cls }) {
       loading={eager ? undefined : 'lazy'}
       decoding="async"
       className={cls}
+      style={pos ? { objectPosition: pos } : undefined}
     />
   );
 }
+
+// The srcset of a picture given as { file, small }: both widths are read from the files at build time.
+export const srcsetOf = pic => (pic.small ? [[pic.small, SIZES[pic.small][0]], [pic.file, SIZES[pic.file][0]]] : undefined);
 
 // The ridge line of the hills, drawn across the foot of a photograph. The front hill takes the colour of the ground below.
 export const Ridge = () => (
@@ -146,6 +153,7 @@ export function RiseNow({ as: Tag = 'h1', text, className, ...rest }) {
 }
 
 // A number that counts from 0 when revealed. The real value is in the HTML, and screen readers hear it once.
+// A number with decimals (51.6) counts with as many decimals.
 export function Count({ n }) {
   const [ref, state] = useReveal();
   const [v, setV] = useState(String(n));
@@ -154,10 +162,11 @@ export function Count({ n }) {
     if (state === 2) setV(String(n));
     if (state !== 1) return undefined;
     const end = Number(n), t0 = performance.now(), dur = 900;
+    const dec = (String(n).split('.')[1] || '').length;
     let raf = 0;
     const step = now => {
       const p = Math.min(1, (now - t0) / dur);
-      setV(String(Math.round(end * (1 - (1 - p) ** 3))));
+      setV((end * (1 - (1 - p) ** 3)).toFixed(dec));
       if (p < 1) raf = requestAnimationFrame(step);
     };
     raf = requestAnimationFrame(step);

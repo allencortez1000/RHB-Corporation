@@ -1,94 +1,70 @@
-// House Models: the Joyce model. Written for one model; see docs/content-guide.md before adding a second.
-import { F, JOYCE } from '../data/facts.js';
+// House Models: the six models as tiles, each leading to its own page (ModelPage.jsx); the way into the walkthrough;
+// and the models side by side. The models and their facts are in src/data/models.js.
+import { PROJECTS } from '../data/facts.js';
+import { MODELS } from '../data/models.js';
 import { useLinks } from '../lib/links.jsx';
-import { PhotoBand, PriceTable } from '../components/sections.jsx';
-import { Btn, Count, Img, K, R, Words } from '../components/ui.jsx';
+import { ModelTile, WalkIn } from '../components/sections.jsx';
+import { Btn, Crumbs, RiseNow, Words } from '../components/ui.jsx';
 
-const PHOTOS = [
-  ['joyce-front.jpg', 'The front of the Joyce house model'],
-  ['joyce-living.jpg', 'The living area and stairs of the Joyce house model'],
-  ['joyce-living-2.jpg', 'The living area of the Joyce house model, seen from the far end'],
-  ['joyce-hallway.jpg', 'The hallway beside the stairs in the Joyce house model'],
-];
-const RENDERS = [
-  ['interior-bedroom-render.jpg', '3D render of a sample bedroom'],
-  ['interior-bedroom-2-render.jpg', '3D render of a second sample bedroom'],
-  ['interior-dining-render.jpg', '3D render of a sample dining area'],
-  ['interior-bathroom-render.jpg', '3D render of a sample bathroom'],
-];
-
-const Gallery = ({ list, tag }) => (
-  <div className="gallery gallery--4">
-    {list.map(([f, alt], i) => (
-      <R as="figure" kind="cover" key={f} delay={i * 90}>
-        <div className="frame frame--34"><Img file={f} alt={alt} sizes="(min-width: 1000px) 25vw, (min-width: 600px) 50vw, 100vw" /></div>
-        <span className="tag">{tag}</span>
-      </R>
-    ))}
-  </div>
-);
+const FINANCING = { 'in-house': 'In-house', 'pag-ibig': 'Pag-IBIG' };
 
 export default function HouseModels() {
-  const { visitUrl } = useLinks();
+  const { page, visitUrl } = useLinks();
+  const walk = MODELS.find(m => m.walk);
+  const first = MODELS[0], last = MODELS[MODELS.length - 1];
   return (
     <>
-      <PhotoBand id="joyce-page-h" crumbs={[['House Models', 'house-models']]} eyebrow="House model" title="Joyce." eager
-        card={<><p className="card__h">The house in numbers</p><ul className="stats">
-          {JOYCE.stats.map(([n, u, l]) => (
-            <li key={l}><span className="stats__n"><Count n={n} />{u && <small>{u}</small>}</span><span className="stats__l">{l}</span></li>
-          ))}
-        </ul></>}
-        pic={{ file: 'hero-house-1536.jpg', srcset: [['hero-house-960.jpg', 960], ['hero-house-1536.jpg', 1536]], alt: 'The courtyard side of the Joyce house model', tag: 'Actual photo' }}>
-        <p className="lede">Joyce is a house model by {F.name} with 69 sqm of floor area on an 80 sqm lot: two bedrooms, two toilet and bath, a carport, a terrace and a fence. Buy it as house only, or as house and lot.</p>
-        <Btn to={visitUrl('Joyce house model')}>Ask about Joyce</Btn>
-      </PhotoBand>
-
-      <section className="section section--mist" aria-labelledby="in-h">
+      <section className="mhead on-dark" aria-labelledby="models-h">
         <div className="container">
-          <header className="section__head">
-            <p className="eyebrow">The finished house</p>
-            <Words as="h2" id="in-h" text="Outside and in." />
-            <R as="p" className="lede" delay={80}>Photographs of a finished Joyce house.</R>
-          </header>
-          <Gallery list={PHOTOS} tag="Actual photo" />
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="feat-h">
-        <div className="container split split--even">
-          <div className="split__text">
-            <p className="eyebrow">Features</p>
-            <Words as="h2" id="feat-h" text="What the house includes." />
-            <p><strong>Where it is built:</strong> <K what="saang project itinatayo ang Joyce" /></p>
+          <div className="mhead__top">
+            <div>
+              <Crumbs list={[['House Models', 'house-models']]} />
+              <p className="eyebrow">House models</p>
+              <RiseNow id="models-h" text="Six houses to choose from." />
+            </div>
+            <div className="mhead__side">
+              <p className="lede">From the {first.name}, {first.floor} sqm with {first.bedrooms} bedrooms, to the {last.name}, {last.floor} sqm with {last.bedrooms}. Choose one to see its rooms, its price and how to pay.</p>
+              <Btn to={visitUrl()}>Book a site visit</Btn>
+            </div>
           </div>
-          <ul className="ticks">{JOYCE.features.map(f => <li key={f}>{f}</li>)}</ul>
-        </div>
-      </section>
-
-      <section className="section section--mist" aria-labelledby="price-h">
-        <div className="container">
-          <header className="section__head">
-            <p className="eyebrow">Price and terms</p>
-            <Words as="h2" id="price-h" text="Two ways to buy." />
-            <R as="p" className="lede" delay={80}>House only, or house and lot. Reserve, spread the 20% down payment over 12 months, then pay the balance over 60 months.</R>
-          </header>
-          <PriceTable />
-          <ul className="discounts">
-            <li><strong>50% down payment:</strong> 2.5% less</li>
-            <li><strong>Spot cash:</strong> 5% less</li>
+          <ul className="mtiles">
+            {MODELS.map((m, i) => (
+              <ModelTile key={m.slug} m={m} i={i} eager={i < 3} sizes="(min-width: 1000px) 31vw, (min-width: 600px) 47vw, 100vw" />
+            ))}
           </ul>
-          <p className="note">Prices and terms can change. Ask the office for the current price list before you reserve.</p>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="ideas-h">
+      {walk && <WalkIn m={walk} place={PROJECTS.find(x => x.slug === walk.where)} />}
+
+      <section className={walk ? 'section section--mist' : 'section'} aria-labelledby="side-h">
         <div className="container">
           <header className="section__head">
-            <p className="eyebrow">Sample interiors</p>
-            <Words as="h2" id="ideas-h" text="Ideas for the rooms." />
-            <R as="p" className="lede" delay={80}>These four pictures are 3D renders from the developer, not photographs. They show one way the rooms could be furnished.</R>
+            <p className="eyebrow">Compare</p>
+            <Words as="h2" id="side-h" text="Side by side." />
           </header>
-          <Gallery list={RENDERS} tag="3D render" />
+          <div className="compare" role="region" aria-labelledby="side-h" tabIndex={0}>
+            <table>
+              <caption className="sr-only">The six house models: sizes, rooms, price and financing</caption>
+              <thead>
+                <tr><th scope="col">Model</th><th scope="col">Floor area</th><th scope="col">Lot area</th><th scope="col">Bedrooms</th><th scope="col">Bathrooms</th><th scope="col">Price</th><th scope="col">Financing</th></tr>
+              </thead>
+              <tbody>
+                {MODELS.map(m => (
+                  <tr key={m.slug}>
+                    <th scope="row"><a className="link" href={page('house-models/' + m.slug)}>{m.name}</a></th>
+                    <td>{m.floor} sqm</td>
+                    <td>{m.lot} sqm</td>
+                    <td>{m.bedrooms}</td>
+                    <td>{m.baths}</td>
+                    <td>{m.from && 'From '}<span className="peso">{m.price}</span></td>
+                    <td>{m.pay ? FINANCING[m.pay.kind] : 'Ask the office'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="note">Prices are total contract prices from the developer’s flyers of December 2026, and can change. Ask the office for the current computation before you reserve.</p>
         </div>
       </section>
     </>

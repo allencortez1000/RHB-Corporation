@@ -36,9 +36,13 @@ Set per page in `PAGES`, and for subdivisions in each `PROJECTS` entry (`title`,
 | Home | Rabino Home Builders Corporation \| Property Developer in Bataan |
 | Projects | Projects in Bagac and Orion, Bataan \| Rabino Home Builders |
 | Amica Residences Orion | Amica Residences Orion \| Lots in Sabatan, Orion, Bataan |
+| Amica Residences 2 | Amica Residences 2 \| Lots in Daang Pare, Orion, Bataan |
 | Amica Residences Bataan | Amica Residences Bataan \| Lots in Parang, Bagac, Bataan |
+| Amica North Residences | Amica North Residences \| Lots in Atilano Ricardo, Bagac, Bataan |
 | D’Landsource Ville | D’Landsource Ville \| Lots in Nag-ilog, Parang, Bagac, Bataan |
-| House Models | Joyce House Model: 69 sqm, 2 Bedrooms \| Rabino Home Builders |
+| House Models | House Models from 51.6 to 206 sqm \| Rabino Home Builders |
+| A house model, such as the Melvin | Melvin House Model: 51.6 sqm, 2 Bedrooms \| Rabino Home Builders. Made from the model's entry in `MODELS`, as is its description, which gives its areas, bedrooms, price and financing |
+| The Melvin walkthrough | Melvin House Model: Virtual Walkthrough \| Rabino Home Builders |
 | How to Buy | How to Buy a Lot or House \| Rabino Home Builders Corporation |
 | About | About Rabino Home Builders Corporation \| Orion, Bataan |
 | Contact | Book a Site Visit \| Contact Rabino Home Builders Corporation |
@@ -61,11 +65,11 @@ Each page has one JSON-LD block holding a graph of items.
 
 Keep the structured data true to the page. If a question is removed from the page, it leaves the structured data too, because both come from `FAQ`. The company facts in `schema()` (`src/lib/seo.js`) are written out by hand, so change them there when they change on the pages ([content-guide.md](content-guide.md)).
 
-There is deliberately no review or rating data and no price data for lots, because neither is confirmed.
+There is deliberately no review or rating data and no price data for lots, because neither is confirmed. The house models have no price data either: their prices come from flyers and can change, so they are given only in the page text.
 
 ## Sitemap and robots
 
-`site/sitemap.xml` lists the thirteen pages that are not `noindex`: Home, Projects, the five subdivisions, House Models, How to Buy, About, Contact, Privacy Policy and Terms of Use. Each carries the date in `TODAY` as its last change, which is a fixed text in `src/data/facts.js`.
+`site/sitemap.xml` lists the twenty pages that are not `noindex`: Home, Projects, the five subdivisions, House Models, the six house models, the Melvin walkthrough, How to Buy, About, Contact, Privacy Policy and Terms of Use. Each carries the date in `TODAY` as its last change, which is a fixed text in `src/data/facts.js`.
 
 `site/robots.txt` allows everything and points to the sitemap.
 

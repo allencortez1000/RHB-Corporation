@@ -18,12 +18,15 @@ Each of these shows on the site as a lime box reading `[KULANG: …]`. The text 
 | Lot types and lot area of Amica Residences 2 and Amica North Residences | `lot types ng`, `lot area ng` | Projects, and their pages | 4 |
 | Site development plan of Amica Residences 2 and Amica North Residences | `site development plan ng` | Their pages | 2 |
 | Real photographs of D’Landsource Ville and Amica North Residences | `totoong larawan ng` | Their pages; for Amica North Residences also its card on Home and its row on Projects | 2 |
-| Which project the Joyce model is built in | `saang project itinatayo ang Joyce` | House Models | 1 |
+| Which subdivision each house model is built in, all but the Melvin | `saang project itinatayo ang` | The pages of the Joyce, Kasandra, Karla, Athena and Hera | 5 |
+| The floor plan of each house model | `floor plan ng` | Each model's page | 6 |
+| How many months the Kasandra's down payment is paid over (see section 2) | `ilang buwan ang hulog ng down payment ng Kasandra` | The Kasandra page | 1 |
+| The payment terms and financing of the Karla, Athena and Hera | `hulog at financing ng` | Their pages | 3 |
 | DHSUD registration of the developer | `DHSUD registration ng developer` | About | 1 |
 | Legal review by the client or their lawyer | `legal review ng client` | Privacy Policy, Terms of Use | 1 |
-| | | **Total** | **28** |
+| | | **Total** | **42** |
 
-The build's summary line says 28. It rose from 15 on 10 December 2026, when Amica Residences 2 and Amica North Residences were added: their pages carry placeholders for everything the DHSUD certificates did not give.
+The build's summary line says 42. It rose from 15 to 28 on 10 December 2026, when Amica Residences 2 and Amica North Residences were added: their pages carry placeholders for everything the DHSUD certificates did not give. It rose to 42 the same day, when each of the six house models got a page of its own: the flyers give no floor plans, say where only the Melvin is built (through its video), and give no terms for three of them.
 
 Filled since, both on 10 December 2026: the SEC registration number (About), from the company profile the owner supplied that day; and the office hours, Monday to Saturday from 9 a.m. to 5 p.m. (the footer, About and Contact), which the owner gave the same day.
 
@@ -41,6 +44,14 @@ The company profile and the 2026 business permit, supplied on 10 December 2026, 
 
 Every fact on the site was taken from the company's own published material and approved by the owner. The client has not yet confirmed the pages line by line. The list of what to put in front of them is in section B of `KULANG.md`.
 
+The six house models come from the developer's flyers of December 2026, supplied on 10 December 2026 (kept in `client-photos/model-houses/`). Three figures in them were not published as printed, and were reported to the owner the same day:
+
+- **Melvin.** The flyer gives the balance as 2,300,000 and the 12 monthly down payments as 49,167. ₱2,950,000 less the ₱50,000 reservation and the ₱540,000 down payment is ₱2,360,000, which its own 60 payments of ₱39,334 also give, and ₱540,000 over 12 months is ₱45,000. The site shows ₱2,360,000 and ₱45,000.
+- **Kasandra, down payment.** The flyer gives "12 months 22,916" and "6 months 45,833". Those are ₱550,000 over 24 and over 12 months, so either the months or the amounts are wrong. The site shows the ₱550,000 and a placeholder for the months.
+- **Kasandra, Pag-IBIG.** The monthly payment over 30 years, ₱30,857.90, is higher than over 25 years, ₱30,459.55, which is unusual for a longer loan. It is shown as printed until the office checks it.
+
+The Joyce's earlier terms are gone from the site: house only ₱3,000,000, house and lot ₱3,800,000, and the discounts for spot cash (5%) and for a 50% down payment (2.5%). Its new flyer gives one total contract price, ₱3,600,000, and no discounts. Where the Melvin is built, Amica Residences 2, is taken from the title of its walkthrough video.
+
 ## 3. Temporary solutions
 
 | What | Now | Needed |
@@ -52,6 +63,7 @@ Every fact on the site was taken from the company's own published material and a
 | Privacy Policy and Terms of Use | Drafts, each carrying a placeholder | A read by the client or their lawyer, then the placeholder removed and the date set |
 | Amica Residences Bataan site plan | Out-of-date contact details in one corner are covered by a patch | A clean copy of the plan |
 | Sitemap date, "Last updated", "© 2026" | Fixed text in `src/` | Update by hand when they change ([architecture.md](architecture.md)) |
+| The Melvin walkthrough video | 18 MB, 1920 by 1080, as supplied: there is no video tool on the working computer to make it smaller | A smaller copy, such as 1280 pixels wide, so a phone downloads less ([images.md](images.md)) |
 
 Design decisions the owner may still want to revisit:
 
@@ -60,10 +72,10 @@ Design decisions the owner may still want to revisit:
 ## 4. Not on the site, because there is nothing real to put there
 
 - No testimonials and no team section. Neither will be written without real content.
-- No photographs of the office or of people, and no video.
+- No photographs of people, and no video apart from the Melvin walkthrough.
 - Amica Residences Orion and D’Landsource Ville have no photographs, only a render and site plans. Amica North Residences has no picture of any kind, and neither it nor Amica Residences 2 has a site plan on the site.
 - Amica Coast, named in the company profile, has no page: where it is, and whether it is a subdivision, is not known.
-- One house model only.
+- The floor plans of the six house models, and walkthrough videos of the other five. When the plans come, each model can have an animation like the building story on Home.
 - Five questions on How to Buy, which is all the published material could answer.
 
 More detail is in section C of `KULANG.md`.
@@ -79,6 +91,8 @@ Not urgent, and none affects a visitor.
 - The address of the Netlify site, and confirmation that it is connected to the repository.
 - The real domain.
 - The choice of form service.
+- The floor plans (blueprints) of the six house models, and the walkthrough videos of the Joyce, Kasandra, Karla, Athena and Hera.
+- Whether the corrections to the Melvin and Kasandra flyers in section 2 are right.
 
 ## Launch checklist
 

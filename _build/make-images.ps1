@@ -113,8 +113,6 @@ Make 'real-photos\27_amica-residences-2_signage.jpg'       @(0, 0, 2048, 1280)  
 Make 'real-photos\27_amica-residences-2_signage.jpg'       @(0, 0, 2048, 1280)    960 'hero-signage-960.jpg'   78
 Make 'real-photos\41_house_interior-living-stairs.jpg'     @(0, 128, 2048, 1280) 1600 'hero-interior-1600.jpg' 78
 Make 'real-photos\41_house_interior-living-stairs.jpg'     @(0, 128, 2048, 1280)  960 'hero-interior-960.jpg'  80
-Make 'real-photos\39_house_exterior-courtyard.jpg'         @(0, 330, 1536, 960) 1536 'hero-house-1536.jpg' 78
-Make 'real-photos\39_house_exterior-courtyard.jpg'         @(0, 330, 1536, 960)  960 'hero-house-960.jpg'  78
 
 # ---- Home hero: the front of the office building, 16:9, as supplied ---------------------------------
 # Supplied on 9 December 2026 as "Modern Rabino Office Building Facade.png" (client-photos\office). Already bright
@@ -148,6 +146,29 @@ Make 'flyers-and-site-plans\29_joyce-model_price-flyer.jpg' @(762, 96, 592, 980)
 Make 'real-photos\41_house_interior-living-stairs.jpg'     $null 1400 'joyce-living.jpg' 80
 Make 'real-photos\40_house_interior-stairs-a.jpg'          $null 1400 'joyce-hallway.jpg' 80
 Make 'real-photos\42_house_interior-stairs-b.jpg'          $null 1400 'joyce-living-2.jpg' 80
+# the carport side, from inside the gate (16:10): shown wide beside the heading of the Joyce page's photographs
+Make 'real-photos\39_house_exterior-courtyard.jpg'         @(0, 330, 1536, 960) 1536 'joyce-courtyard-1536.jpg' 78
+Make 'real-photos\39_house_exterior-courtyard.jpg'         @(0, 330, 1536, 960)  960 'joyce-courtyard-960.jpg'  78
+
+# ---- the six house models: the developer's 3D renders from the flyers of December 2026, whole ------
+# A tile crops its render with CSS (pos in src/data/models.js); the model's own page shows it whole.
+Make 'model-houses\melvin_render.png'                      $null 1400 'model-melvin.jpg' 80
+Make 'model-houses\melvin_render.png'                      $null  720 'model-melvin-720.jpg' 80
+Make 'model-houses\joyce_render.png'                       $null 1400 'model-joyce.jpg' 80
+Make 'model-houses\joyce_render.png'                       $null  720 'model-joyce-720.jpg' 80
+Make 'model-houses\kasandra_render.png'                    $null 1400 'model-kasandra.jpg' 80
+Make 'model-houses\kasandra_render.png'                    $null  720 'model-kasandra-720.jpg' 80
+Make 'model-houses\karla_render.png'                       $null 1400 'model-karla.jpg' 80
+Make 'model-houses\karla_render.png'                       $null  720 'model-karla-720.jpg' 80
+Make 'model-houses\athena_render.png'                      $null 1400 'model-athena.jpg' 80
+Make 'model-houses\athena_render.png'                      $null  720 'model-athena-720.jpg' 80
+Make 'model-houses\hera_render.png'                        $null 1400 'model-hera.jpg' 80
+Make 'model-houses\hera_render.png'                        $null  720 'model-hera-720.jpg' 80
+# Stills of the Melvin walkthrough video (client-photos\video\melvin_walkthrough.mp4), saved as PNG from Chrome:
+# its first frame, the logo on the blurred street, is the video's poster; the first bedroom at 21.6 s leads to it.
+Make 'model-houses\melvin_walkthrough-0s.png'              $null 1280 'walk-melvin-poster.jpg' 74
+Make 'model-houses\melvin_walkthrough-21.6s.png'           $null 1600 'walk-melvin-bedroom-1600.jpg' 78
+Make 'model-houses\melvin_walkthrough-21.6s.png'           $null  800 'walk-melvin-bedroom-800.jpg' 80
 
 # ---- sample interiors (3D renders; always labelled on the page) --------------------------------
 Make 'renders\30_interior_bedroom-a_render.jpg'            $null 1200 'interior-bedroom-render.jpg' 80

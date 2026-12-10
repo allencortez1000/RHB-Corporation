@@ -1,6 +1,6 @@
 # Pages
 
-What is on each page, in the order a visitor sees it. There are fifteen.
+What is on each page, in the order a visitor sees it. There are twenty-two.
 
 Placeholders are named where they appear. The full list is in [open-items.md](open-items.md).
 
@@ -11,9 +11,13 @@ Placeholders are named where they appear. The full list is in [open-items.md](op
 | Home | `/` | Logo | Yes |
 | Projects | `/projects/` | Yes, with a dropdown | Yes |
 | Amica Residences Orion | `/projects/amica-residences-orion/` | In the dropdown | Yes |
+| Amica Residences 2 | `/projects/amica-residences-2/` | In the dropdown | Yes |
 | Amica Residences Bataan | `/projects/amica-residences-bataan/` | In the dropdown | Yes |
+| Amica North Residences | `/projects/amica-north-residences/` | In the dropdown | Yes |
 | D’Landsource Ville | `/projects/dlandsource-ville/` | In the dropdown | Yes |
-| House Models | `/house-models/` | Yes | Yes |
+| House Models | `/house-models/` | Yes, with a dropdown | Yes |
+| Six house model pages: Melvin, Joyce, Kasandra, Karla, Athena, Hera | `/house-models/<name>/`, such as `/house-models/melvin/` | In the dropdown | Yes |
+| The Melvin walkthrough | `/house-models/melvin/walkthrough/` | No | Yes |
 | How to Buy | `/how-to-buy/` | Yes | Yes |
 | About | `/about/` | Yes | Yes |
 | Contact | `/contact/` | Through the "Book a site visit" button, and in the phone menu and the footer | Yes |
@@ -25,7 +29,7 @@ Placeholders are named where they appear. The full list is in [open-items.md](op
 ## On every page
 
 - **Logo entrance.** On the first page of a visit, the logo draws itself on a covering screen, then flies into the header. See [behaviour.md](behaviour.md).
-- **Header.** The logo, cut out with nothing behind it but a soft white glow along its outline, on the left. From 960 pixels wide: Projects (with a dropdown of the five subdivisions), House Models, How to Buy and About on a green pill, and a red "Book a site visit" button. Below 960: a green Menu button that opens a full-screen green menu, with Messenger and Call buttons at its foot. The header is clear at the top of the page, so the first photograph runs under it, and turns white once the page scrolls. It slides away while scrolling down and returns when scrolling up.
+- **Header.** The logo, cut out with nothing behind it but a soft white glow along its outline, on the left. From 960 pixels wide: Projects (with a dropdown of the five subdivisions), House Models (with a dropdown of the six models), How to Buy and About on a green pill, and a red "Book a site visit" button. Below 960: a green Menu button that opens a full-screen green menu, which lists the models under House Models, with Messenger and Call buttons at its foot. The header is clear at the top of the page, so the first photograph runs under it, and turns white once the page scrolls. It slides away while scrolling down and returns when scrolling up.
 - **Heading of most pages.** Projects, House Models, How to Buy, About and Contact open the way Home does: a photograph across the full width, the ridge line of the hills at its foot, and a green panel rising into it with the breadcrumb, the heading and the introduction. Some add a white card on the right. See [design-system.md](design-system.md).
 - **Footer.** The footer is the page's closing call to action:
   1. A photograph under a flat green tint, with the heading "Come see it for yourself." arriving word by word, the office phone and a Messenger link on the left, and a short "Book a site visit" form on a white card on the right (name, mobile number, what you would like to see, consent).
@@ -34,6 +38,8 @@ Placeholders are named where they appear. The full list is in [open-items.md](op
 
   Contact and Thank you show only parts 2 and 3, because they already hold the form or its answer.
 - **Action bar on phones.** Below 768 pixels, a bar fixed to the bottom of the screen appears after the first screen has been scrolled past: Message, Call, and a red "Site visit" button.
+
+The walkthrough page has none of these: it fills the screen ([The Melvin walkthrough](#the-melvin-walkthrough)).
 
 ## Home
 
@@ -44,15 +50,15 @@ Title: "Rabino Home Builders Corporation | Property Developer in Bataan"
 3. **Ticker.** One moving line of project names and places on green.
 4. **Facts band.** A photograph of palms under a lime tint with three numbers that count up: 2014 (started as a single proprietorship), 2020 (became a corporation), 120 (employees).
 5. **Projects, "Our communities."** On green, five cards, one per subdivision, three to a row: a picture with its label, the name, the place, the lot types and areas where known, and a link. Amica North Residences has no picture yet, so its card shows a placeholder in the picture's place. "See all projects" follows.
-6. **House model, "Meet Joyce."** Two photographs, four figures (69 sqm floor area, 80 sqm lot area, 2 bedrooms, 2 toilet and bath), the two total prices, and a link to House Models.
-7. **About band.** A full-width photograph of the Amica Residences 2 sign with a green panel rising into its lower edge: "In business since 2014.", a short paragraph, and a link to About.
+6. **House models, "Six house models."** Two 3D renders, the Athena (tall) and the Hera (wide), and the six models as a list, each a link to its page with its floor area, bedrooms and price, then "See the house models".
+7. **About band.** A full-width photograph of the Amica Residences 2 sign, the whole sign in view, with a green panel rising into its lower edge: "About the company", "In business since 2014.", a short paragraph, and a link to About.
 8. **How to buy, "Four steps, in order."** The four steps in green circles, joined by a dashed path that draws itself as they enter the screen, and a link to How to Buy.
 
 ## Projects
 
 Title: "Projects in Bagac and Orion, Bataan | Rabino Home Builders"
 
-1. **Heading.** A photograph of the Amica Residences 2 sign, "Subdivisions in Bagac and Orion." with the introduction "Three in Bagac and two in Orion, each with its own page.", and a white card with a facts list: the number of subdivisions (counted from `PROJECTS`), the towns, the developer.
+1. **Heading.** A photograph of the entrance of Amica Residences 2, its gate and sign, "Subdivisions in Bagac and Orion." with the introduction "Three in Bagac and two in Orion, each with its own page.", and a white card with a facts list: the number of subdivisions (counted from `PROJECTS`), the towns, the developer.
 2. **Five rows**, one per subdivision, alternating sides: a picture with its label, and a green plate with the name, place, lot types, lot area, and the DHSUD License to Sell number (two for Amica North Residences). Placeholders stand where these are not known: the License to Sell of Amica Residences Bataan, the lots of Amica Residences 2 and Amica North Residences, and the picture of Amica North Residences.
 
 ## A subdivision page
@@ -78,13 +84,46 @@ How the five differ today:
 
 ## House Models
 
-Title: "Joyce House Model: 69 sqm, 2 Bedrooms | Rabino Home Builders"
+Title: "House Models from 51.6 to 206 sqm | Rabino Home Builders"
 
-1. **Heading.** A photograph of the courtyard side of the house, "Joyce.", an introduction, "Ask about Joyce" (opens the form with the Joyce model chosen), and a white card with the four figures.
-2. **The finished house, "Outside and in."** Four photographs, each labelled "Actual photo".
-3. **Features.** The list of what the house includes. Where the model is being built is a placeholder.
-4. **Price and terms, "Two ways to buy."** The price table for house only and for house and lot: total price, reservation, 20% down payment, monthly down payment over 12 months, balance, monthly on the balance over 60 months. Below 700 pixels the table becomes two cards. Then the two discounts, and a note that prices can change.
-5. **Sample interiors, "Ideas for the rooms."** Four pictures, each labelled "3D render", with a sentence saying they are renders and not photographs.
+1. **Heading, "Six houses to choose from."** On green, with no photograph: the breadcrumb, a sentence from the smallest model to the largest, "Book a site visit", and six square tiles, three to a row on wide screens. Each tile is the model's 3D render with its name, floor area, bedrooms and price, and the whole tile is a link to its page. The Hera's tile says "New".
+2. **"Step inside the Melvin."** A still of a bedroom from the walkthrough, labelled "Virtual walkthrough", a sentence saying the furniture is virtual staging, and "Start the walkthrough".
+3. **Compare, "Side by side."** The six in a table: floor area, lot area, bedrooms, bathrooms, price and financing. On a narrow screen it scrolls sideways and the names stay in view. A note says the prices are total contract prices from the developer's flyers of December 2026, and can change.
+
+## A house model page
+
+One page per entry in `MODELS`, all from `src/pages/ModelPage.jsx`. Title: "<Name> House Model: <floor area> sqm, <bedrooms> Bedrooms | Rabino Home Builders".
+
+1. **Heading.** On green: the breadcrumb, "House model" ("New house model" for the Hera), the name, an introduction, the price ("Total contract price", or "Starting at" when the flyer says so), "Ask about <Name>", which opens the form with that model chosen, and, for the Melvin, "Walk through it". Beside the text, the developer's render, whole, labelled "3D render". Below, four figures that count up: floor area, lot area, bedrooms, bathrooms.
+2. **The house, "What it includes."** Where it is built (a link to the subdivision, or a placeholder), the floor plan (a placeholder until the plans come), and what the house includes, as the flyer lists it.
+3. **Melvin only, "Step inside the Melvin."** As on House Models.
+4. **Joyce only, the finished house, "Outside and in."** A wide photograph of the carport side beside the heading, then four photographs: the front, the living area twice, the hallway. All labelled "Actual photo".
+5. **Price and terms.** "Pay it in-house." (Melvin, Joyce) or "With a Pag-IBIG loan." (Kasandra): the total price and the financing, then three stages: the reservation, the down payment with its monthly amounts, and the balance or the Pag-IBIG loan with its monthly amounts for each term. Karla, Athena and Hera have no published terms: "Ask for the computation.", a placeholder, and a button that opens the form. Then a note that prices and terms can change.
+6. **Joyce only, sample interiors, "Ideas for the rooms."** Four pictures, each labelled "3D render", with a sentence saying they are renders and not photographs.
+7. **"The other models."** The other five as tiles, then "All house models".
+
+The sections after the heading alternate white and pale grey, in the order they come.
+
+How the six differ today:
+
+| | Price | Terms | Where it is built | Extra |
+|---|---|---|---|---|
+| Melvin | ₱2,950,000 | In-house | Amica Residences 2 | The walkthrough |
+| Joyce | ₱3,600,000 | In-house | Placeholder | Five photographs, four sample interiors |
+| Kasandra | ₱4,100,000 | Pag-IBIG. The months of the down payment are a placeholder | Placeholder | None |
+| Karla | From ₱5,500,000 | Not published | Placeholder | None |
+| Athena | From ₱6,800,000 | Not published | Placeholder | None |
+| Hera, new | ₱8,000,000 | Not published | Placeholder | None |
+
+Every page has a placeholder for the floor plan.
+
+## The Melvin walkthrough
+
+Title: "Melvin House Model: Virtual Walkthrough | Rabino Home Builders"
+
+The video of a finished Melvin house fills a dark screen, with no header, footer or logo entrance. At the top: a link back to the Melvin page, "Virtual walkthrough", and "Book a site visit". At the foot: a bar that shows how far the video has played, a button for each room (Exterior, Living area, Kitchen, 1st bedroom, 2nd bedroom, Bathroom) and the controls.
+
+It opens on the video's first frame, the company's logo over the street, with "Start the walkthrough". Each room plays, then holds on its last frame until the visitor moves on: a turn of the mouse wheel, a swipe, an arrow key, a click on the picture or the next button. After the bathroom: "That was the Melvin.", its size and price, "Book a site visit", "Watch again" and a link back to its page. The details are in [behaviour.md](behaviour.md).
 
 ## How to Buy
 
@@ -92,17 +131,17 @@ Title: "How to Buy a Lot or House | Rabino Home Builders Corporation"
 
 1. **Heading.** A photograph of the living area and stairs inside a finished house, "Four steps, in order.", an introduction, and "Book a site visit".
 2. **The four steps.** Visit the site, reserve, pay the down payment, pay the balance monthly.
-3. **A sample computation.** The Joyce price table again, as an example of how the stages add up.
-4. **Ways to pay.** The cash discounts, and a card, "Financing and requirements", that sends both questions to the marketing team, with the phone, email and Messenger.
+3. **A sample computation, "How the stages add up."** The Joyce's published terms, laid out as on its page, as an example, and a link to House Models for the others.
+4. **Ways to pay, "In-house, or with Pag-IBIG."** Which models come with in-house financing (Melvin, Joyce) and which with Pag-IBIG (Kasandra), worked out from `MODELS`, and a card, "Financing and requirements", that sends both questions to the marketing team, with the phone, email and Messenger.
 5. **Questions, "Asked often."** Five questions that open and close. They are also written into the page's structured data.
 
 ## About
 
 Title: "About Rabino Home Builders Corporation | Orion, Bataan"
 
-1. **Heading.** A photograph of the Amica Residences 2 sign, "In business since 2014." and an introduction.
+1. **Heading.** A photograph of the entrance of Amica Residences 2, its gate and sign, "In business since 2014." and an introduction.
 2. **The company, "From one owner to a corporation."** A three-line timeline: 2014, 2020, and 120 employees.
-3. **What we do, "Land and homes."** The five subdivisions and the Joyce model, each with a link, three to a row.
+3. **What we do, "Land and homes."** The five subdivisions and the six house models, each with a link, three to a row.
 4. **The office, "Find us in Orion."** The address of the RHBC Corporate Building, the office hours, a Google Maps link, and a box with the registrations: the SEC registration number, CS202006720, and the DHSUD registration (placeholder).
 
 ## Contact

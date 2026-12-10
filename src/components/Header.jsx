@@ -1,10 +1,19 @@
 // The skip link, the header with the menu and the "Book a site visit" button, and the phone menu (the drawer).
 import { useEffect, useRef, useState } from 'react';
 import { F, NAV, PROJECTS } from '../data/facts.js';
+import { MODELS } from '../data/models.js';
 import { cx, useLinks } from '../lib/links.jsx';
 import { Icon, Img } from './ui.jsx';
 
-function Dropdown({ label, href, current, here }) {
+// The two menu items with a panel: the page of the section, and each of its pages. [path, name, line under it]
+const PANELS = {
+  projects: { sr: 'Show the subdivisions', all: 'The subdivisions, side by side', list: PROJECTS.map(x => ['projects/' + x.slug, x.name, x.where]) },
+  'house-models': { sr: 'Show the house models', all: 'Six models, side by side', list: MODELS.map(m => ['house-models/' + m.slug, m.name, `${m.floor} sqm, ${m.bedrooms} bedrooms, ${m.from ? 'from ' : ''}${m.price}`]) },
+};
+
+function Dropdown({ slug, label, href, current, here }) {
+  const panel = PANELS[slug];
+  const id = 'dd-' + slug;
   const { page } = useLinks();
   const ref = useRef(null);
   const btnRef = useRef(null);
@@ -30,18 +39,18 @@ function Dropdown({ label, href, current, here }) {
       onFocus={e => { if (!ref.current.contains(e.relatedTarget)) setShut(false); }}
       onBlur={e => { if (!ref.current.contains(e.relatedTarget)) { setOpen(false); setShut(false); } }}
       onKeyDown={e => { if (e.key === 'Escape') { setOpen(false); setShut(true); (btnRef.current || ref.current.querySelector('a')).focus(); } }}>
-      <a className={cx('nav__link', current && 'is-current')} href={href} aria-current={here('projects')}>{label}</a>
+      <a className={cx('nav__link', current && 'is-current')} href={href} aria-current={here(slug)}>{label}</a>
       {mounted && (
-        <button ref={btnRef} type="button" className="dd__btn" aria-expanded={open} aria-controls="dd-projects"
+        <button ref={btnRef} type="button" className="dd__btn" aria-expanded={open} aria-controls={id}
           onClick={() => { setShut(open); setOpen(!open); }}>
-          <span className="sr-only">Show the subdivisions</span><Icon.chev />
+          <span className="sr-only">{panel.sr}</span><Icon.chev />
         </button>
       )}
-      <div className="dd__panel" id="dd-projects">
-        <a className="dd__all" href={page('projects')}><strong>All projects</strong><span>The subdivisions, side by side</span></a>
+      <div className="dd__panel" id={id}>
+        <a className="dd__all" href={href}><strong>All {label.toLowerCase()}</strong><span>{panel.all}</span></a>
         <ul className="dd__list">
-          {PROJECTS.map(x => (
-            <li key={x.slug}><a href={page('projects/' + x.slug)} aria-current={here('projects/' + x.slug)}><strong>{x.name}</strong><span>{x.where}</span></a></li>
+          {panel.list.map(([to, name, line]) => (
+            <li key={to}><a href={page(to)} aria-current={here(to)}><strong>{name}</strong><span>{line}</span></a></li>
           ))}
         </ul>
       </div>
@@ -113,8 +122,8 @@ export default function Header({ p }) {
           <a className="brand" href={page('')}><Img file="logo-rabino-cutout.png" alt={`${F.name}, home`} eager /></a>
           <nav className="nav" aria-label="Main">
             <ul className="nav__list">
-              {NAV.map(([slug, label]) => slug === 'projects'
-                ? <Dropdown key={slug} label={label} href={page(slug)} current={on(slug)} here={here} />
+              {NAV.map(([slug, label]) => PANELS[slug]
+                ? <Dropdown key={slug} slug={slug} label={label} href={page(slug)} current={on(slug)} here={here} />
                 : <li key={slug} className="nav__item"><a className={cx('nav__link', on(slug) && 'is-current')} href={page(slug)} aria-current={here(slug)}>{label}</a></li>)}
             </ul>
           </nav>
@@ -140,6 +149,11 @@ export default function Header({ p }) {
               </ul>
             </li>
             {drawerLink('house-models', 'House Models')}
+            <li>
+              <ul className="drawer__sub">
+                {MODELS.map(m => <li key={m.slug}><a href={page('house-models/' + m.slug)} aria-current={here('house-models/' + m.slug)}>{m.name}</a></li>)}
+              </ul>
+            </li>
             {drawerLink('how-to-buy', 'How to Buy')}
             {drawerLink('about', 'About')}
             {drawerLink('contact', 'Contact')}

@@ -69,6 +69,7 @@ To check another address, such as the hosted site, set `QA_BASE` first (`$env:QA
 | `homestates.mjs` | None | Home with motion (numbers land on the right values, nothing left hidden), under reduced motion (nothing running, nothing hidden), and with JavaScript off (nothing invisible) |
 | `footstates.mjs` | None | The footer under reduced motion, with JavaScript off, and by keyboard |
 | `story.mjs` | `[<width>x<height> …]` | The Home hero, the building story, at the six test sizes or the ones given: a picture of every chapter in `out/story/`, the frames loaded before scrolling, the frame shown against the frame asked for, hidden panels that can take focus, the last panel against the building; then a tablet turned, the still versions, the keyboard and the ↓ links. See [build-story.md](build-story.md) |
+| `cuts.mjs` | `<video.mp4> [step in seconds, default 0.1]` | Finds the cuts in a walkthrough video: steps through it, compares each frame with the one before, and prints the second at which each new shot starts, and the light at each second. Writes only `out/cuts/page.html`. Used to set a walkthrough's stops ([content-guide.md](content-guide.md)) |
 | `perf.mjs` | `[label] [runs]` | Home as a phone on a slow connection with a 4x slower processor, from a fresh start, as a mobile Lighthouse run does: the median LCP and its element, CLS, time spent in long tasks, bytes transferred and bytes of hero frames |
 
 `<page>` is a path under `site/`, for example `index.html` or `house-models/index.html`. Add `?nomotion` to see the still state.
@@ -87,6 +88,22 @@ node ../_build/qa/contrast.mjs index.html 1440x900 .facts
 1. **Links.** Every internal link, picture, stylesheet and script on every page must point at a file that exists. It also lists pictures in `assets/img` that no page uses.
 2. **Structure**, per page: exactly one `<h1>`; a title and a description, neither repeated on another page; a canonical link unless the page is `noindex`; the Open Graph tags; the language; alt text and width and height on every picture; structured data that parses; no skipped heading level. A page with a problem is marked `CHECK`, a clean page `ok`.
 3. **The form**, at phone width: arriving with `?about=` selects the right choice; sending it empty shows the three messages and moves focus to the first field; a bad email is caught; a good submission composes the email to the office.
+
+### Results on 10 December 2026, after the six house models got their own pages
+
+In Chrome on Windows, on the local server.
+
+- **Build and checks.** 22 pages, 20 addresses in the sitemap, 42 placeholders. Links: 1,673 internal references on 22 pages, none broken. Structure: all 22 pages `ok`. The form test passed in every part. The "Ask about" button on each of the six model pages opens the form with that model chosen. Every page at 320, 360, 390, 768, 1024, 1280 and 1440 wide: none wider than the screen, and no script errors.
+- **Text over the tiles.** `contrast.mjs` on the House Models tiles (`.mtiles`) at 320, 390, 600, 768, 1024, 1100, 1440 and 1920 wide, and on the smaller tiles of "The other models." (`.mtiles--more`) at 320, 375, 390, 399, 400, 600, 768, 1100 and 1440: every piece at 9 to 1 or better. The first version failed wherever a tile is under about 340 px wide, as low as 1.2 to 1 at 600, 1024 and 1100: its shade covered a fixed share of the tile, and on a small tile the words reach above it. The shade now sits behind the words and grows with them. Under 400 px the small tiles also let the "3D render" label cover the names, so there they now leave the sizes out.
+- **Other new parts.** The heading of a model page (`.mband`) at 1440 and 390, its terms (`.terms`), the House Models heading and the list on Home (`.mlist`): lowest 6 to 1. The walkthrough (`.walk`) at 1440: lowest 14 to 1. At 390 the script reports "Virtual walkthrough" at 4.35 to 1, but that heading is hidden on an upright phone: the script measured it where it is clipped to one pixel.
+- **The walkthrough**, at 1440 by 900, 1920 by 960, 390 by 844 and 844 by 390. The Kitchen button plays from 15 s and holds at 19.9 s; the button is marked as current and screen readers hear "Kitchen, 3 of 7". End plays the bathroom to 39.9 s, then the end screen appears and takes the focus. The room buttons and controls are 48 px tall at every size, and all fit on a phone on its side. `cuts.mjs` on the Melvin video finds the six cuts the stops use, at 12, 15, 20, 25, 30 and 35 s (about two minutes).
+- **The menu.** The panels of Projects and House Models, opened by their buttons at 960, 1024, 1100 and 1280 wide, stay inside the screen; at 960 the House Models panel ends 19 px from the edge. The phone menu at 390 by 844 and 360 by 640 lists the six models under House Models, marks the page that is open, and scrolls to its Messenger and Call buttons.
+- **The Joyce page's photographs** at 1440, 1024, 768 and 390: from 1000 px the wide photograph stands beside the heading and lines up with the gallery's last two columns; below that it stands above the gallery.
+- **Not checked:** Safari on macOS and iOS, Firefox, a real phone, and the walkthrough on a slow connection (the video is 18 MB).
+
+Two things that look like faults in pictures and are not:
+- A picture of one section taller than the screen (Playwright's element screenshot) can show the "Skip to the content" link and the header in the middle of the section. On a real screen the link stays 80 px above the top until it has the focus, which was measured at 390 and 768 wide.
+- A picture of the walkthrough's end taken a fixed time after pressing End can catch the bathroom still playing, because seeking takes a moment. Wait for `.walk__end` instead.
 
 ### Results on 10 December 2026, after the site went to one font
 
@@ -181,6 +198,7 @@ The hero became the front of the office building (`Facade.jsx`); the building st
 - **Home is five to six screens longer than it looks.** The hero stays pinned while the page scrolls under it, and ScrollTrigger adds that length a moment after the page loads. A script that reads the page's height once, straight after loading, stops short of the bottom.
 - **Opened from disk, a page shows no motion at all**: no logo entrance, no reveals, a plain hero. Browsers do not run module scripts from a folder. Use the local server.
 - **Pictures that drift with the scroll only do so in browsers that support scroll-driven animation**, such as current Chrome and Edge. Elsewhere the pictures simply stay still. That is intended.
+- **A test script that calls `decode()` on a picture of Home, with motion on, crashes the page in headless Chrome.** It happened every time on 10 December 2026, with the About band's photograph, with the stylesheet before and after that day's change. The site never calls it, and the page does not crash without it. To wait for a picture, wait until its `complete` is true.
 
 ## Layout sweeps
 
@@ -212,6 +230,16 @@ After financing and requirements on How to Buy were sent to the marketing team, 
 After the DHSUD numbers of Amica Residences Orion and D’Landsource Ville went in, the same day: each number read again from a close crop of its certificate before the photographs were deleted; the rows on Projects and the licence cards on the three subdivision pages looked at at 1440 and 390 wide; the build counts 15 placeholders; links and structure as before.
 
 After Amica Residences 2 and Amica North Residences were added, the same day, in Chrome on Windows, on the local server: the build writes 15 pages, 13 addresses in the sitemap and 28 placeholders; links (863 internal references on 15 pages, none broken), structure (all 15 pages `ok`) and the form test, which passed in every part; every page checked for fit at 320, 360, 390, 768, 1024, 1280 and 1440 wide, with nothing spilling; `story.mjs` at its six sizes, where the frames match the scroll, no link in a hidden panel can take focus, every panel's words pass AA (the lowest, 5.29 to 1, on the communities panel), and the five places fit at 1280 by 720 and at 360 by 740; the cards on Home, the rows on Projects, the two new pages whole, the list on About and the footer looked at at 1440 and 390 wide, and the dropdown at 1440, with no errors in the console.
+
+After the owner pointed out that the letters of the sign were cut off at the top of Projects, the same day: the headings of Projects and About, the card of Amica Residences 2 on Home, its row on Projects, and the heading and "At the entrance." of its page, looked at at 1920 by 1080, 1745 by 900, 1440 by 900, 1366 by 768, 1280 by 720, 1024 by 768, 768 by 1024, 390 by 844 and 360 by 740. The whole sign shows in every one, clear of the menu, the green panel and the plate. Links (863, none broken), structure (all 15 pages `ok`), the form test and the fit check at seven widths as before.
+
+After the owner asked for the About band on Home back as it was, with the whole sign of Amica Residences 2 in view, the same day:
+- The band was measured at 18 sizes, from 2560 by 1440 to 320 by 640. A script works out where the letters land from the picture's size and `object-position`. At every size the whole sign is inside the band: at least 22 px from its top and sides, 25 px above the green panel and 35 px above the hills, and all on screen when the band is in view.
+- It was looked at at 1920 by 1080, 1440 by 900, 1366 by 768, 1024 by 768, 768 by 1024, 600 by 900, 390 by 844 and 320 by 640. On every phone the "Actual photo" tag is clear of the letters.
+- With motion on, its photograph has no animation. The photograph headings of Projects, About and House Models still settle and sink.
+- The story's "Our story" link lands the band 104 px from the top at 1920, 1440 and 1366 wide, and 88 px at 390 and 360. The focus goes to it and the whole sign is on screen.
+- `contrast.mjs` on `#story` at five sizes: lowest 7.83 to 1.
+- Links (863, none broken), structure (all 15 pages `ok`), the form test, the fit check at seven widths and `story.mjs` as before.
 
 After the building story went into the Home hero, 9 December 2026, in Chrome on Windows, on the local server: every chapter looked at at 1920 by 1080, 1440 by 900, 1280 by 720, 768 by 1024, 390 by 844 and 360 by 740, the still versions at 1440 and 390, and a tablet turned part-way. Not checked: Safari on macOS and iOS, Android Chrome on a real phone, Firefox, and a real Lighthouse run.
 

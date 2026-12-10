@@ -31,7 +31,7 @@ export default function Facade() {
       <div className="facade__foot">
         <div className="container facade__in">
           <RiseNow id="facade-h" className="facade__h" text={TITLE} />
-          <p className="facade__lede">{F.name} develops subdivisions in Bagac and Orion, Bataan, and builds the Joyce house model.</p>
+          <p className="facade__lede">{F.name} develops subdivisions in Bagac and Orion, Bataan, and builds six house models.</p>
           <div className="cta-row facade__cta">
             <Btn to={visitUrl()}>Book a site visit</Btn>
             <Btn to={page('projects')} cls="btn--clear">View projects</Btn>

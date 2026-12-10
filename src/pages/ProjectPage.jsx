@@ -67,7 +67,7 @@ export default function ProjectPage({ x }) {
         <section className="section section--mist" aria-labelledby="more-h">
           <div className="container split split--flip">
             <R as="figure" kind="cover">
-              <div className="frame frame--43"><Img file={x.more.img} srcset={x.more.srcset} alt={x.more.alt} sizes="(min-width: 900px) 50vw, 100vw" /></div>
+              <div className="frame frame--43"><Img file={x.more.img} srcset={x.more.srcset} pos={x.more.pos} alt={x.more.alt} sizes="(min-width: 900px) 50vw, 100vw" /></div>
               <span className="tag">{x.more.tag}</span>
             </R>
             <div className="split__text">

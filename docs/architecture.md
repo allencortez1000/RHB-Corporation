@@ -42,6 +42,7 @@ Everything in `public/` is copied into `site/` unchanged. Never edit a file insi
 src/
   settings.js          the form's address and the logo entrance timings
   data/facts.js        the company and the content that repeats across pages
+  data/models.js       MODELS: the six house models, their prices, terms and walkthroughs
   data/pages.js        PAGES: which pages exist, with titles and descriptions
   lib/links.jsx        relative links, canonical addresses
   lib/reveal.js        the shared "appear on scroll" observer
@@ -64,13 +65,14 @@ _build/build.mjs       the build itself
 | `TODAY` | The date written as `lastmod` in the sitemap. A fixed text: change it by hand when the content changes |
 | `F` | The company: `name`, `tagline`, `street`, `town`, `province`, `zip`, `phone` (as shown), `tel` (as dialled), `email`, `hours` (as shown), `open` (the same hours for the structured data), `fb`, `messenger`, `maps` |
 | `PROJECTS` | One entry per subdivision. See below |
-| `JOYCE` | The Joyce house model: `stats`, `features`, and `rows` (the price table) |
 | `NUMBERS` | The company in three numbers, with their labels: the facts band on Home and the building story |
 | `STEPS` | The four buying steps |
 | `TICKER` | The words in the moving line under the building story on Home |
 | `FAQ` | Five questions and answers. They also become `FAQPage` structured data |
 | `NAV` | The four main menu items |
 | `OUTLINE` | The logo's traced outlines, read from `_build/logo-outline.json` |
+
+The house models are in their own file, `src/data/models.js`: `MODELS`, one entry per model, smallest first. The comment at the top of that file describes every field, and [content-guide.md](content-guide.md) says what each entry feeds. `walkRooms(walk)` in the same file lists a walkthrough's rooms once each, with the first stop of each.
 
 `Street`, `Address` and `Email` in `src/components/ui.jsx` write the same street and email with line-break control, so they wrap cleanly on narrow screens. Keep them in step with `F`.
 
@@ -87,7 +89,7 @@ Fields of one `PROJECTS` entry:
 | `title`, `desc`, `intro` | Browser title, search description, and the opening paragraph on its page |
 | `card` | The picture on its card on Home, on its row on Projects, and in the heading of its page: `img`, `alt`, `tag` (the label on the picture, such as "Actual photo" or "3D render"), and optionally `srcset`, a list of `[file, width]` pairs when the picture comes in more than one size. `plan: true` says the picture is a site plan and not a photograph. `null` when there is no picture yet |
 | `plan` | The site development plan: `img`, `alt`. `null` when there is none yet: the plan section is left out and the facts list gains a "Site plan" line holding a placeholder |
-| `more` | `null`, or one extra picture with text: `img`, `alt`, `tag`, `title`, `text`, and optionally `srcset` as in `card` |
+| `more` | `null`, or one extra picture with text: `img`, `alt`, `tag`, `title`, `text`, and optionally `srcset` as in `card`, and `pos`, which part of the picture stays in view when its frame crops it (CSS `object-position`, such as `75% 50%`) |
 | `near` | Optional. A list of `[place, minutes]` pairs for the "What is close by" section |
 
 `card.plan: true` changes the project's page: the heading has no photograph, the facts card stands in its place beside the heading text, and the facts list gains a "Photographs" line holding a placeholder. On Home the plan is shown whole on its card instead of cropped. `card: null` changes the page in the same way, and the card on Home and the row on Projects show a placeholder where the picture would be.
@@ -99,6 +101,7 @@ Fields of one `PROJECTS` entry:
 | `Img` | A complete `<img>` with its real width and height, lazy loading, and optional `srcset`, `sizes`, `eager`, `cls`. A picture with an empty `alt` gets `role="presentation"` |
 | `Bg` | A photograph behind a section under a flat tint. See [design-system.md](design-system.md) |
 | `Icon`, `Btn`, `Go` | The inline SVG icons, the pill button, and the arrow link |
+| `srcsetOf(pic)` | The `srcset` list for a picture given as `{ file, small }`, with the widths read from the files |
 | `Ridge` | The line of hills drawn over the foot of every heading photograph, and inside the 404 |
 | `Crumbs` | The breadcrumb trail on inner pages |
 | `K` | A visible placeholder that is also recorded. See "Placeholders" below |
@@ -112,7 +115,7 @@ Links come from `useLinks()` in `src/lib/links.jsx`: `page(p)` and `asset(p)` wo
 | Component | Writes |
 |---|---|
 | `Intro` | The logo entrance, on every page. See [behaviour.md](behaviour.md) |
-| `Header` | The skip link, the header with the menu and the "Book a site visit" button, and the phone menu (the drawer) |
+| `Header` | The skip link, the header with the menu and the "Book a site visit" button, and the phone menu (the drawer). The dropdowns of Projects and House Models are one component, `Dropdown`, filled from `PANELS` |
 | `Footer` | The footer, which also holds the closing form, and the fixed action bar for phones. On Contact and Thank-you the form half is left out (`formless`), because those pages already hold the form or its answer |
 | `schema(p)` in `lib/seo.js` | The structured data block. See [seo.md](seo.md) |
 | `documentHtml(p, …)` in `lib/seo.js` | The whole document around the page: `<head>`, the page, and the scripts |
@@ -124,14 +127,16 @@ Links come from `useLinks()` in `src/lib/links.jsx`: `page(p)` and `asset(p)` wo
 | `Home.jsx` | Home. Its hero is `components/Facade.jsx`, the front of the office building; the building story follows (`components/BuildStory.jsx`, [build-story.md](build-story.md)) |
 | `ProjectsIndex.jsx` | Projects |
 | `ProjectPage.jsx` | One subdivision. Rendered once for each entry in `PROJECTS` |
-| `HouseModels.jsx` | House Models (the Joyce model) |
+| `HouseModels.jsx` | House Models: the six models as tiles, the way into the walkthrough, and the models side by side |
+| `ModelPage.jsx` | One house model. Rendered once for each entry in `MODELS` |
+| `Walkthrough.jsx` | A model's virtual walkthrough, for each model that has `walk`. An `immersive` page (below) |
 | `HowToBuy.jsx` | How to Buy |
 | `About.jsx` | About |
 | `Contact.jsx` | Contact |
 | `Plain.jsx` | Thank you, and the 404 page |
 | `Legal.jsx` | Privacy Policy and Terms of Use |
 
-Shared pieces in `components/sections.jsx`: `PhotoBand` draws the photograph heading of Projects, House Models, How to Buy, About and Contact, and the About band on Home ([design-system.md](design-system.md)). `ProjectCard` draws one project card on Home. `ProjectRow` draws one project row on Projects. `PriceTable` draws the Joyce price table, on House Models and on How to Buy. `Steps` draws the four buying steps. `Ticker` is the moving line under the Home hero.
+Shared pieces in `components/sections.jsx`: `PhotoBand` draws the photograph heading of Projects, House Models, How to Buy, About and Contact, and the About band on Home ([design-system.md](design-system.md)). `ProjectCard` draws one project card on Home. `ProjectRow` draws one project row on Projects. `ModelTile` draws one house model as a tile, on House Models and under "The other models." on each model page. `Terms` draws a model's payment terms in three stages, on its page and, for the Joyce, on How to Buy. `WalkIn` is the "Step inside" section that leads to a walkthrough. `Steps` draws the four buying steps. `Ticker` is the moving line under the Home hero.
 
 ## The page list: `src/data/pages.js`
 
@@ -148,6 +153,7 @@ Shared pieces in `components/sections.jsx`: `PhotoBand` draws the photograph hea
 | `noindex` | Keep the page out of search engines and out of the sitemap |
 | `is404` | Marks the 404 page. See "Addresses and links" below |
 | `formless` | Leave the form half of the footer out |
+| `immersive` | Write the page as `<main>` alone: no logo entrance, header or footer. The walkthrough, which fills the screen |
 | `schema` | Extra structured data for this page |
 
 ## The build: `_build/build.mjs`
@@ -161,7 +167,7 @@ Shared pieces in `components/sections.jsx`: `PhotoBand` draws the photograph hea
 5. Warns in the terminal about a title over 65 characters or a description over 165 (`LONG …`), and about two pages sharing one (`DUPLICATE …`).
 6. Writes `KULANG.md` in the project root, and prints the summary line.
 
-The summary line reads: `wrote 15 pages, sitemap.xml (13 URLs), robots.txt, KULANG.md (28 placeholders)`. The 3D work is not part of this site.
+The summary line reads: `wrote 22 pages, sitemap.xml (20 URLs), robots.txt, KULANG.md (42 placeholders)`. The 3D work is not part of this site.
 
 The build is repeatable: run twice on the same inputs, it writes the same files.
 
@@ -203,3 +209,4 @@ A few dates and numbers are written out as plain text and will not update themse
 | "Last updated December 1, 2026" on the legal pages | `src/pages/Legal.jsx` |
 | "© 2026" in the footer | `src/components/Footer.jsx` |
 | Founding date and number of employees in the structured data | `schema()` in `src/lib/seo.js` |
+| The number of house models ("six") and the date of their flyers ("December 2026") | Several pages: see "Edit a house model" in [content-guide.md](content-guide.md) |

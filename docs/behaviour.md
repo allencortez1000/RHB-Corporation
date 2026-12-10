@@ -51,18 +51,18 @@ The outlines were traced from the logo and are stored in `_build/logo-outline.js
 
 ### Header
 
-`src/components/Header.jsx`, which also holds the dropdown and the drawer.
+`src/components/Header.jsx`, which also holds the dropdowns and the drawer.
 
 - Adds a thin line under the header once the page has scrolled.
 - Hides the header while scrolling down past 160 px, and shows it again on the way up. It also shows whenever something inside it has keyboard focus.
 
-### Projects dropdown
+### The dropdowns of Projects and House Models
 
-Opens on hover and on keyboard focus through CSS alone. The script adds the arrow button (open and close by click or Enter), closing with Escape, closing when focus or a click goes elsewhere, and closing on scroll.
+One component, `Dropdown`, for both: Projects lists the subdivisions, House Models the six models with their size and price. Each opens on hover and on keyboard focus through CSS alone. The script adds the arrow button (open and close by click or Enter), closing with Escape, closing when focus or a click goes elsewhere, and closing on scroll.
 
 ### Phone menu (the drawer)
 
-Opens from the Menu button. While open: the page behind cannot scroll, focus moves to the Close button, Tab stays inside the menu, and Escape closes it and returns focus to the Menu button. Choosing a link closes it. It also closes if the window is widened past 960 px.
+Opens from the Menu button. It lists the subdivisions under Projects and the models under House Models. While open: the page behind cannot scroll, focus moves to the Close button, Tab stays inside the menu, and Escape closes it and returns focus to the Menu button. Choosing a link closes it. It also closes if the window is widened past 960 px.
 
 ### Home hero
 
@@ -84,6 +84,7 @@ The headings of Projects, House Models, How to Buy, About and Contact, and the A
 
 - The photograph of a page's heading settles from 110% to its real size over 16 seconds after the page opens.
 - In browsers with scroll-driven animation, the photograph sinks a little as the page scrolls away from it. Other browsers show it still.
+- The photograph of the About band on Home does neither: it keeps still, so the sign in it is never cut.
 - With reduced motion, or `?nomotion`, the photographs do not move.
 
 ### Ticker
@@ -110,6 +111,21 @@ Both live in `src/components/ui.jsx` (`R` and `Count`), and share one observer i
 
 In `src/components/Footer.jsx`. Shows the fixed bar of Message, Call and Site visit after the visitor has scrolled past about 60% of the first screen.
 
+### The walkthrough
+
+`src/pages/Walkthrough.jsx`, at `house-models/<slug>/walkthrough/` for each model that has `walk` in `MODELS`: the Melvin today. The video and its bar fill the screen, and the page itself never scrolls.
+
+- The video is split into stops, one per shot, each a room ([content-guide.md](content-guide.md)). A stop plays from its start and pauses on its last frame. The video's own words name the room, so nothing is written over it. A stop that starts where the picture already is carries straight on; any other jump dims the picture while the video seeks.
+- **The next room:** one turn of the mouse wheel or one flick of a trackpad, a swipe up or left of at least 48 pixels, the Down or Right arrow or Page Down, a click or tap on the picture, or the next button. Each gesture moves one room: after a move, the wheel is ignored until it has been still for 0.2 seconds, and for at least 0.65 seconds in all. A pinch to zoom is left alone.
+- **The room before:** the opposite of each. Home and End go to the first and the last room. Space pauses and plays, unless a link or a button has the focus. A room that has played to its end plays again from its start.
+- **The room buttons** go straight to a room. A room the video shows twice (the Melvin's kitchen) has one button, for its first stop. The button of the room on screen is marked as the current one.
+- The line at the foot fills as the video plays, with a mark at each cut.
+- The outside, chosen a second time, starts after the company's logo (`again`, 3 seconds in for the Melvin).
+- After the last room: an end screen, which takes the focus, with the model's size and price, "Book a site visit", "Watch again" (from the outside) and a link back to the model.
+- Screen readers hear the room and where it is in the tour, such as "Kitchen, 3 of 7".
+- A ring turns while the video waits for data. If the video cannot load, the hint under the buttons says so.
+- The video has no sound track and plays muted, so phones let it start from the page's own buttons.
+
 ### The form
 
 `src/components/Form.jsx`. There are two forms: the short one in the footer, and the full one on the Contact page.
@@ -119,7 +135,7 @@ In `src/components/Footer.jsx`. Shows the fixed bar of Message, Call and Site vi
 | Name | Yes | Yes | At least 2 characters |
 | Mobile number | Yes | Yes | At least 10 digits |
 | Email | No | Optional | If given, must look like an email address |
-| What would you like to see? | Yes | Yes | A list: "Not sure yet", the subdivisions (one choice each, from `PROJECTS`), the Joyce house model |
+| What would you like to see? | Yes | Yes | A list: "Not sure yet", the subdivisions (one choice each, from `PROJECTS`), then the house models ("Melvin house model" and so on, from `MODELS`) |
 | Preferred date | No | Optional | None |
 | Message | No | Optional | None |
 | Consent | Yes | Yes | Must be ticked |
@@ -155,7 +171,8 @@ Sending, once `FORM_ENDPOINT` is set:
 ## Without JavaScript
 
 - All content is visible. No reveal hides anything, and there is no logo entrance.
-- The header stays in place, and the dropdown still works on hover and focus.
+- The header stays in place, and the dropdowns still work on hover and focus.
 - The Menu button on phones does nothing. The footer's link columns still reach every page.
+- The walkthrough is the video with the browser's own controls. The room buttons and the other controls are not shown.
 - The Home hero shows as it does with the script, without moving. The building story is a still picture of the finished building, with its first panel. The other five panels stay hidden: they repeat sections further down the page.
 - The form falls back to the browser's own behaviour, which opens the email app with the fields as the message. There is no checking in this case, because the forms turn off the browser's built-in checks in favour of the script's messages.

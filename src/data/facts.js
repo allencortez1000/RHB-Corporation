@@ -43,7 +43,10 @@ export const PROJECTS = [
   },
   {
     // Its DHSUD papers spell the barangay "Daan Pare"; the site uses "Daang Pare", as in the office's address.
-    // Both pictures are of its entrance: the sign reads "Amica Residences 2".
+    // Both pictures are of its entrance: the sign reads "Amica Residences 2". The close-up of the sign needs a frame of
+    // its own: in a short band, or beside the plate of its row on Projects, it loses letters. So the view with the gate
+    // is its card, and the photo of the bands at the top of Projects and About. The close-up is also the About band on
+    // Home, which is made as tall as its letters need. pos centres the sign's letters in the 4:3 frame of the close-up.
     slug: 'amica-residences-2', name: 'Amica Residences 2', place: 'Daang Pare, Orion', size: null,
     where: 'Brgy. Daang Pare, Orion, Bataan', town: 'Orion', lotTypes: null, lotArea: null,
     dhsud: { lts: '0001406', cr: '0001364' },
@@ -52,7 +55,7 @@ export const PROJECTS = [
     intro: 'A subdivision by Rabino Home Builders Corporation in Barangay Daang Pare, Orion, Bataan, the same barangay as the company’s office.',
     card: { img: 'hero-entrance-1600.jpg', srcset: [['hero-entrance-960.jpg', 960], ['hero-entrance-1600.jpg', 1600]], alt: 'The entrance of Amica Residences 2: the gate, and the steel letters of its sign among planting', tag: 'Actual photo' },
     plan: null,
-    more: { img: 'hero-signage-1600.jpg', srcset: [['hero-signage-960.jpg', 960], ['hero-signage-1600.jpg', 1600]], alt: 'The steel letters of the Amica Residences 2 sign, among planting at its entrance', tag: 'Actual photo', title: 'At the entrance.', text: 'The steel sign of Amica Residences 2, beside its gate. Like the picture at the top of this page, it is a photograph.' },
+    more: { img: 'hero-signage-1600.jpg', srcset: [['hero-signage-960.jpg', 960], ['hero-signage-1600.jpg', 1600]], pos: '75% 50%', alt: 'The steel letters of the Amica Residences 2 sign, among planting at its entrance', tag: 'Actual photo', title: 'At the entrance.', text: 'The steel sign of Amica Residences 2, beside its gate. Like the picture at the top of this page, it is a photograph.' },
   },
   {
     slug: 'amica-residences-bataan', name: 'Amica Residences Bataan', place: 'Parang, Bagac', size: '80 sqm',
@@ -93,19 +96,7 @@ export const PROJECTS = [
   },
 ];
 
-export const JOYCE = {
-  stats: [['69', 'sqm', 'Floor area'], ['80', 'sqm', 'Lot area'], ['2', '', 'Bedrooms'], ['2', '', 'Toilet and bath']],
-  features: ['2 bedrooms', 'Living area', 'Dining area', 'Kitchen', '2 toilet and bath', 'Carport', 'Terrace', 'Fence', 'Stainless steel gutter', 'Stainless steel railing', 'Stainless steel fence'],
-  // [label, house only, house and lot]. The first row also feeds the two prices on Home.
-  rows: [
-    ['Total price', '₱3,000,000', '₱3,800,000'],
-    ['Reservation', '₱50,000', '₱75,000'],
-    ['20% down payment', '₱600,000', '₱760,000'],
-    ['Monthly down payment, 12 months', '₱50,000', '₱63,334'],
-    ['Balance', '₱2,350,000', '₱2,965,000'],
-    ['Monthly on the balance, 60 months', '₱39,167', '₱49,417'],
-  ],
-};
+// The house models are in models.js.
 
 // The company in three numbers: [number, label]. Shown in the facts band on Home and in the Home hero's third chapter.
 export const NUMBERS = [[2014, 'Started as a single proprietorship'], [2020, 'Became a corporation'], [120, 'Employees']];
@@ -118,13 +109,13 @@ export const STEPS = [
 ];
 
 // The moving line under the Home hero. Odd items are drawn solid, even items in outline: keep name, place, name, place.
-export const TICKER = ['Amica Residences Orion', 'Sabatan, Orion', 'Amica Residences 2', 'Daang Pare, Orion', 'Amica Residences Bataan', 'Parang, Bagac', 'Amica North Residences', 'Atilano Ricardo, Bagac', 'D’Landsource Ville', 'Nag-ilog, Bagac', 'Joyce house model', 'Inner, corner and commercial lots', 'Orion, Bataan', 'Since 2014'];
+export const TICKER = ['Amica Residences Orion', 'Sabatan, Orion', 'Amica Residences 2', 'Daang Pare, Orion', 'Amica Residences Bataan', 'Parang, Bagac', 'Amica North Residences', 'Atilano Ricardo, Bagac', 'D’Landsource Ville', 'Nag-ilog, Bagac', 'Six house models', 'Inner, corner and commercial lots', 'Orion, Bataan', 'Since 2014'];
 
 // Shown on How to Buy and written into its FAQPage structured data. Answer only from what the company has published.
 export const FAQ = [
-  ['Do you sell lots, houses, or both?', `Both. ${F.name} sells lots in its subdivisions in Bagac and Orion, and builds the Joyce house model, which is offered as house only or as house and lot.`],
-  ['Can I pay in instalments?', 'Yes. For the Joyce house model, the published terms are a reservation fee, a 20% down payment spread over 12 months, and the balance over 60 months. Terms for lots differ per project, so ask the office for the current price list.'],
-  ['Is there a discount for paying in cash?', 'The published Joyce terms list 5% off for spot cash and 2.5% off for a 50% down payment. Ask the office to confirm the discount that applies when you buy.'],
+  ['Do you sell lots, houses, or both?', `Both. ${F.name} sells lots in its subdivisions in Bagac and Orion, and builds six house models, from the Melvin at 51.6 sqm to the Hera at 206 sqm.`],
+  ['Can I pay in instalments?', 'Yes. The Melvin and Joyce house models are offered with in-house financing: a ₱50,000 reservation, the rest of the 20% down payment over 6, 12 or 24 months, then the balance over 5 years at 0% or 10 years at 7.1%. Terms for lots differ per project, so ask the office for the current price list.'],
+  ['Can I use a Pag-IBIG housing loan?', 'The Kasandra house model is offered with Pag-IBIG financing: after the reservation and the down payment, a loan of ₱3,500,000 paid over 5 to 30 years. Ask the office which financing applies to the house or lot you choose.'],
   ['Where is your office?', `${F.street}, ${F.town}, ${F.province} ${F.zip}.`],
   ['How do I book a site visit?', `Fill in the form on the Contact page, send a message on Messenger, or call the office on ${F.phone}.`],
 ];

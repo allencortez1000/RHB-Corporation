@@ -30,7 +30,7 @@ export function Privacy() {
       <p>Only what you type into the site visit form: your name, your mobile number, and what you would like to see. On the Contact page you may also give your email address, a preferred date and a message.</p>
       <p>We do not use cookies, advertising trackers or analytics on this website. The site keeps one small note in your browser for the length of your visit, so the logo animation plays only once. It holds nothing about you.</p>
       <h2>Why we collect it</h2>
-      <p>To answer your request: to contact you, arrange a site visit, and give you the information you asked for about our projects and house model. We do not sell your information, and we do not use it for anything you did not ask for.</p>
+      <p>To answer your request: to contact you, arrange a site visit, and give you the information you asked for about our projects and house models. We do not sell your information, and we do not use it for anything you did not ask for.</p>
       <h2>How it reaches us</h2>
       <p>For now, sending the form opens your own email app with your request written out. Your request reaches us only when you press send, and travels as an ordinary email to our office address.</p>
       <p>Our website host may keep standard server records, such as the time of a visit and the address of the device that made it, to keep the site secure.</p>
@@ -51,7 +51,7 @@ export function Terms() {
     <Legal h1="Terms of Use" crumb={['Terms of Use', 'terms']}>
       <p>These terms apply to your use of the {F.name} website. By using the site, you accept them.</p>
       <h2>Information only</h2>
-      <p>This website gives general information about our projects and our house model. It is not an offer, and it does not form part of any contract. The terms of a purchase are those in the documents you sign with us.</p>
+      <p>This website gives general information about our projects and our house models. It is not an offer, and it does not form part of any contract. The terms of a purchase are those in the documents you sign with us.</p>
       <h2>Prices and availability</h2>
       <p>Prices, payment terms, discounts and the lots available can change without notice. Confirm them with our office before you reserve.</p>
       <h2>Pictures and plans</h2>

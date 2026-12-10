@@ -9,9 +9,11 @@
 //   is404     the 404 page: it reads its links from the site's root when served over the web
 //   formless  leave the form half of the footer out (the page holds the form, or its answer)
 //   bare      leave the footer out
+//   immersive the page is <main> alone, with no header, footer or logo entrance (a walkthrough)
 //   share     a different sharing picture (none set yet)
 //   schema    extra structured data for this page
 import { FAQ, PROJECTS } from './facts.js';
+import { MODELS } from './models.js';
 import { canonical } from '../lib/links.jsx';
 
 const place = x => ({
@@ -19,6 +21,10 @@ const place = x => ({
   address: { '@type': 'PostalAddress', addressLocality: x.town, addressRegion: 'Bataan', addressCountry: 'PH' },
   url: canonical(`projects/${x.slug}/index.html`),
 });
+// A house model's search description: its size, rooms and price, from its data.
+const FINANCED = { 'in-house': ' with in-house financing', 'pag-ibig': ' with Pag-IBIG financing' };
+const modelDesc = m => `The ${m.name} house model by Rabino Home Builders Corporation: ${m.floor} sqm of floor area on a lot of ${m.lot} sqm, `
+  + `${m.bedrooms} bedrooms. ${m.from ? 'From ' : ''}${m.price}${m.pay ? FINANCED[m.pay.kind] : ''}.`;
 const faqPage = {
   '@type': 'FAQPage',
   mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
@@ -28,7 +34,7 @@ export const PAGES = [
   {
     path: 'index.html', module: 'src/pages/Home.jsx', load: () => import('../pages/Home.jsx').then(m => m.default),
     title: 'Rabino Home Builders Corporation | Property Developer in Bataan',
-    desc: 'Rabino Home Builders Corporation develops subdivisions in Bagac and Orion, Bataan, and builds the Joyce house model. See the projects and book a site visit.',
+    desc: 'Rabino Home Builders Corporation develops subdivisions in Bagac and Orion, Bataan, and builds six house models. See the projects and book a site visit.',
   },
   {
     path: 'projects/index.html', module: 'src/pages/ProjectsIndex.jsx', load: () => import('../pages/ProjectsIndex.jsx').then(m => m.default),
@@ -44,9 +50,22 @@ export const PAGES = [
   {
     path: 'house-models/index.html', module: 'src/pages/HouseModels.jsx', load: () => import('../pages/HouseModels.jsx').then(m => m.default),
     section: 'house-models', crumbs: [['House Models', 'house-models']],
-    title: 'Joyce House Model: 69 sqm, 2 Bedrooms | Rabino Home Builders',
-    desc: 'The Joyce house model: 69 sqm floor area on an 80 sqm lot, 2 bedrooms and 2 toilet and bath. See the photos, the features, the prices and the payment terms.',
+    title: 'House Models from 51.6 to 206 sqm | Rabino Home Builders',
+    desc: 'Six house models by Rabino Home Builders Corporation, from the Melvin at 51.6 sqm to the Hera at 206 sqm. See each one’s rooms, price and payment terms.',
   },
+  ...MODELS.map(m => ({
+    path: `house-models/${m.slug}/index.html`, module: 'src/pages/ModelPage.jsx', load: () => import('../pages/ModelPage.jsx').then(x => x.default),
+    props: { m }, section: 'house-models', crumbs: [['House Models', 'house-models'], [m.name, `house-models/${m.slug}`]],
+    title: `${m.name} House Model: ${m.floor} sqm, ${m.bedrooms} Bedrooms | Rabino Home Builders`,
+    desc: modelDesc(m),
+  })),
+  ...MODELS.filter(m => m.walk).map(m => ({
+    path: `house-models/${m.slug}/walkthrough/index.html`, module: 'src/pages/Walkthrough.jsx', load: () => import('../pages/Walkthrough.jsx').then(x => x.default),
+    props: { m }, section: 'house-models', immersive: true,
+    crumbs: [['House Models', 'house-models'], [m.name, `house-models/${m.slug}`], ['Virtual walkthrough', `house-models/${m.slug}/walkthrough`]],
+    title: `${m.name} House Model: Virtual Walkthrough | Rabino Home Builders`,
+    desc: `Walk through a finished ${m.name} house by Rabino Home Builders Corporation, room by room: the outside, the living area, the kitchen, the bedrooms and the bathroom.`,
+  })),
   {
     path: 'how-to-buy/index.html', module: 'src/pages/HowToBuy.jsx', load: () => import('../pages/HowToBuy.jsx').then(m => m.default),
     section: 'how-to-buy', crumbs: [['How to Buy', 'how-to-buy']], schema: [faqPage],
@@ -87,6 +106,6 @@ export const PAGES = [
     path: '404.html', module: 'src/pages/Plain.jsx', load: () => import('../pages/Plain.jsx').then(m => m.NotFound),
     noindex: true, is404: true,
     title: 'Page Not Found | Rabino Home Builders Corporation',
-    desc: 'This page does not exist on the Rabino Home Builders Corporation website. Find the projects, the house model and how to buy from here.',
+    desc: 'This page does not exist on the Rabino Home Builders Corporation website. Find the projects, the house models and how to buy from here.',
   },
 ];

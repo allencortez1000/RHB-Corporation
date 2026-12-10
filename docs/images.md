@@ -22,7 +22,7 @@ To run it (Windows PowerShell, from the project folder):
 powershell -File _build\make-images.ps1
 ```
 
-It uses only what Windows already has (.NET's `System.Drawing`), so nothing needs installing. It does need the `client-photos/` folder and the logo JPG in the project root, which exist only on the working computer. In this folder `client-photos/` holds only `office/RHB-BG.jpg` so far; the other originals are still in the earlier project folder.
+It uses only what Windows already has (.NET's `System.Drawing`), so nothing needs installing. It does need the `client-photos/` folder and the logo JPG in the project root, which exist only on the working computer. In this folder `client-photos/` holds `office/` (the office picture), `model-houses/` (the six flyers of December 2026, their 3D renders, and two stills from the Melvin walkthrough) and `video/`; the other originals (`real-photos/`, `renders/`, `flyers-and-site-plans/`) are still in the earlier project folder, so their lines can only be run once those are copied over.
 
 To make only some pictures, name them: `-Only 'hero-facade-*'` makes the files whose names match and skips the logo, favicons and sharing picture. On another computer the script cannot run until those are copied over; the site itself is unaffected, because the finished pictures are in git.
 
@@ -71,7 +71,7 @@ Writing the alt text: say what the picture shows, in a sentence, as you would to
 ## Rules for pictures
 
 - **Real photographs and the developer's own renders and plans only.** No cartoon illustration.
-- **Label what kind of picture it is.** Every content picture carries a `.tag`: "Actual photo", "3D render" or "Site plan". A render must never pass for a photograph.
+- **Label what kind of picture it is.** Every content picture carries a `.tag`: "Actual photo", "3D render", "Virtual walkthrough" (a still from a walkthrough video, whose furniture is virtual staging) or "Site plan". A render must never pass for a photograph.
 - **No other company's logo.** Two of the client's interior renders show streaming-service logos on a television and are not used for that reason.
 - **Stock photography** was allowed by the owner (from Unsplash) but none is used. Every picture on the site comes from the client.
 
@@ -82,26 +82,34 @@ Photographs:
 | File | Shows | Used |
 |---|---|---|
 | `hero-facade-1672.jpg`, `-960.jpg`, `-phone.jpg` | The front of the company's office, the RHBC Corporate Building in Orion: three storeys, glass balconies, the company's sign above the entrance, no cars. From `client-photos/office/Modern Rabino Office Building Facade.png`, supplied 9 December 2026, as supplied (no tone). `-phone` is its middle 784 pixels, centred on the sign and the entrance, for screens taller than 4:5, which show only the middle (139 KB instead of 272). Not confirmed to be a photograph rather than a render; shown with no label at the owner's request | The Home hero |
-| `hero-entrance-1600.jpg`, `-960.jpg` | The entrance of Amica Residences 2: its gate, and its sign, which reads "Amica Residences 2" | Amica Residences 2: its card on Home, its row on Projects and the heading of its page |
-| `hero-house-1536.jpg`, `-960.jpg` | A finished two-storey house from its courtyard | House Models heading |
+| `hero-entrance-1600.jpg`, `-960.jpg` | The entrance of Amica Residences 2: its gate, and its sign, which reads "Amica Residences 2" | Amica Residences 2: its card on Home, its row on Projects and the heading of its page. Also the headings of Projects and of About, where its whole sign fits between the menu and the green panel |
 | `hero-interior-1600.jpg`, `-960.jpg` | Living area and stairs | How to Buy heading |
-| `hero-signage-1600.jpg`, `-960.jpg` | The steel letters of the Amica Residences 2 sign, with planting | Home, the About band. About heading. Projects heading. "At the entrance." on the page of Amica Residences 2. Also the photograph in the sharing picture |
+| `hero-signage-1600.jpg`, `-960.jpg` | The steel letters of the Amica Residences 2 sign, with planting. The letters run from 10% to 65% of its height and from 19% to 94% of its width | Home, the About band, which is made as tall as the letters need (`.pband--band`), with `pos` `100% 0%`. "At the entrance." on the page of Amica Residences 2, with `pos` centring its letters in the 4:3 frame. Also the photograph in the sharing picture. Not for the heading of a page or a row on Projects: its letters fill the picture, so a heading band cuts off their tops and hides the rest behind the panel, and a row hides some behind its plate |
 | `facts-palms.jpg` | Palm crowns from above | Home, behind the facts band, under a lime tint |
 | `footer-aerial.jpg` | Land from the air (the same crop as `amica-bataan-aerial.jpg`, more compressed) | Behind the footer, under a green tint. Contact heading |
 | `bagac-land-aerial.jpg` | Tree-covered land in Bagac with hills behind | Home, behind the steps, under a mist tint. Thank you. Behind the footer on phones |
 | `amica-bataan-aerial.jpg` | Coconut trees and a mountain at the site | Amica Residences Bataan: its card, its row and its page |
-| `joyce-front.jpg` | Front of the Joyce house | Home, house model. House Models gallery |
-| `joyce-living-2.jpg` | Living area from the far end | Home, house model. House Models gallery |
-| `joyce-living.jpg` | Living area and stairs | House Models gallery |
-| `joyce-hallway.jpg` | Hallway beside the stairs | House Models gallery |
+| `joyce-courtyard-1536.jpg`, `-960.jpg` | A finished Joyce house from inside the gate: the carport under the three upper windows, and the balcony over the front door (16:10). Until 10 December 2026 the House Models heading, as `hero-house-*` | The Joyce page, "Outside and in.", beside the heading |
+| `joyce-front.jpg` | Front of the Joyce house | The Joyce page, "Outside and in." |
+| `joyce-living-2.jpg` | Living area from the far end | The Joyce page, "Outside and in." |
+| `joyce-living.jpg` | Living area and stairs | The Joyce page, "Outside and in." |
+| `joyce-hallway.jpg` | Hallway beside the stairs | The Joyce page, "Outside and in." |
 
 Renders, always labelled "3D render":
 
 | File | Used |
 |---|---|
+| `model-melvin.jpg`, `model-joyce.jpg`, `model-kasandra.jpg`, `model-karla.jpg`, `model-athena.jpg`, `model-hera.jpg`, each with a `-720` version | The developer's render of each house model, from its flyer of December 2026, whole (up to 1400 pixels wide). Its tile on House Models and under "The other models." on the other model pages, cropped square or 3:4 by CSS at the point set by `pos` in `src/data/models.js`. The heading of its own page, whole. Athena (3:4) and Hera (4:3) also on Home, "Six house models." |
 | `amica-orion-entrance-render.jpg` | Amica Residences Orion: its card, its row and its page |
 | `amica-bataan-entrance-render.jpg` | Amica Residences Bataan page, "The planned entrance." |
-| `interior-bedroom-render.jpg`, `interior-bedroom-2-render.jpg`, `interior-dining-render.jpg`, `interior-bathroom-render.jpg` | House Models, "Ideas for the rooms." |
+| `interior-bedroom-render.jpg`, `interior-bedroom-2-render.jpg`, `interior-dining-render.jpg`, `interior-bathroom-render.jpg` | The Joyce page, "Ideas for the rooms." |
+
+Stills from the Melvin walkthrough video, labelled "Virtual walkthrough" where they show as pictures:
+
+| File | Shows | Used |
+|---|---|---|
+| `walk-melvin-poster.jpg` | The video's first frame (0 s): the company's logo over the street | The walkthrough page, until the video can play |
+| `walk-melvin-bedroom-1600.jpg`, `-800.jpg` | The first bedroom (21.6 s), 16:9 | "Step inside the Melvin." on House Models and on the Melvin page |
 
 Site plans:
 
@@ -131,6 +139,10 @@ There is no vector original yet. The logo comes from the JPG on the company's Fa
 - `logo-outline.json` holds outlines traced from the same crop. They are used only for the drawing effect in the logo entrance.
 
 When the client supplies a vector file or a clean transparent PNG, replace `logo-rabino.png` (keeping its name, or updating `schema()` and the sharing picture), remake the cutout from it (used by `Header.jsx` and `Intro.jsx`), and make the favicons and the sharing picture again.
+
+## Video
+
+`public/assets/video/melvin-walkthrough.mp4` is the Melvin walkthrough exactly as supplied on 10 December 2026 (the original is `client-photos/video/melvin_walkthrough.mp4`): H.264, 1920 by 1080, 40 seconds, no sound track, 18 MB. It was not made smaller, because this computer has no video tool (ffmpeg); a smaller copy for phones is listed in [open-items.md](open-items.md). Only the walkthrough page loads it, when it is opened. Its rooms and the seconds where each starts are in `src/data/models.js` ([content-guide.md](content-guide.md) says how to find them for a new video).
 
 ## Fonts
 

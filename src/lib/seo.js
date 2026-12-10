@@ -12,7 +12,7 @@ export function schema(p) {
     name: F.name, url: `${SITE_URL}/`,
     logo: `${SITE_URL}/assets/img/logo-rabino.png`, image: `${SITE_URL}/assets/img/share-rabino.jpg`,
     slogan: F.tagline,
-    description: 'Property developer in Bataan, Philippines, with subdivisions in Bagac and Orion and the Joyce house model.',
+    description: 'Property developer in Bataan, Philippines, with subdivisions in Bagac and Orion and six house models.',
     foundingDate: '2014',
     numberOfEmployees: { '@type': 'QuantitativeValue', value: 120 },
     telephone: F.tel, email: F.email,

@@ -7,9 +7,10 @@ export default function About() {
   const { page } = useLinks();
   return (
     <>
+      {/* the gate of Amica Residences 2: in a short band its whole sign fits, which the close-up's letters do not */}
       <PhotoBand id="about-h" crumbs={[['About', 'about']]} title="In business since 2014." eager
-        pic={{ file: 'hero-signage-1600.jpg', srcset: [['hero-signage-960.jpg', 960], ['hero-signage-1600.jpg', 1600]], alt: 'The steel letters of the Amica Residences 2 sign, among planting at its entrance', tag: 'Actual photo' }}>
-        <p className="lede">{F.name} is a property developer in Bataan, with its office in Orion. It sells lots in its subdivisions in Bagac and Orion and builds the Joyce house model.</p>
+        pic={{ file: 'hero-entrance-1600.jpg', srcset: [['hero-entrance-960.jpg', 960], ['hero-entrance-1600.jpg', 1600]], pos: '50% 60%', alt: 'The entrance of Amica Residences 2: the gate, and the steel letters of its sign among planting', tag: 'Actual photo' }}>
+        <p className="lede">{F.name} is a property developer in Bataan, with its office in Orion. It sells lots in its subdivisions in Bagac and Orion and builds six house models.</p>
       </PhotoBand>
 
       <section className="section section--mist" aria-labelledby="co-h">
@@ -31,7 +32,7 @@ export default function About() {
           <header className="section__head lead-right">
             <p className="eyebrow">What we do</p>
             <Words as="h2" id="do-h" text="Land and homes." />
-            <R as="p" className="lede" delay={80}>Lots in Bagac and Orion, and one house model.</R>
+            <R as="p" className="lede" delay={80}>Lots in Bagac and Orion, and six house models.</R>
           </header>
           <ul className="dolist">
             {PROJECTS.map((x, i) => (
@@ -43,10 +44,10 @@ export default function About() {
               </R>
             ))}
             <R as="li" delay={240}>
-              <span className="dolist__k">House model</span>
-              <h3>Joyce</h3>
-              <p>69 sqm floor area on an 80 sqm lot, 2 bedrooms, 2 toilet and bath.</p>
-              <Go to={page('house-models')}>See the Joyce model</Go>
+              <span className="dolist__k">House models</span>
+              <h3>Six models</h3>
+              <p>From the Melvin, 51.6 sqm with 2 bedrooms, to the Hera, 206 sqm with 4, on lots of 80 to 120 sqm.</p>
+              <Go to={page('house-models')}>See the house models</Go>
             </R>
           </ul>
         </div>

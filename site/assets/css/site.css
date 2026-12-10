@@ -156,6 +156,7 @@ main:focus{outline:none}
 .frame--43{aspect-ratio:4/3}
 .frame--34{aspect-ratio:3/4}
 .frame--1610{aspect-ratio:16/10}
+.frame--169{aspect-ratio:16/9}
 .frame--plan{background:#fff;border:1px solid var(--line)}
 .frame--plan img{object-fit:contain;padding:4%}
 /* no picture yet: the placeholder in the middle of the empty frame */
@@ -309,13 +310,20 @@ main:focus{outline:none}
 .pband__panel .lede{margin-bottom:24px;color:#e2efe7}
 .pband__panel>p:not(.lede):not(.eyebrow){max-width:40rem;color:#e2efe7}
 .pband__card{margin:24px var(--gutter) 0;padding:20px 24px;border-radius:var(--r)}
-.pband--band{margin-top:0}
-.pband--band .pband__tag{top:16px}
+/* The About band on Home shows the whole sign of Amica Residences 2, whose letters fill the photograph from 10% to 65%
+   of its height (y 100 to 650 of 1600 x 1000). Its top edge stays at the top of the band (pos in Home.jsx). On a phone
+   the band is 70vw tall, so the photograph fits its height and loses a strip of its left side, and the letters end well
+   above the panel. From 900 px it keeps its whole width, so the letters end 40.625vw down. The band is that tall, plus
+   room for the panel or the ridge, whichever rises higher, plus 24 px. */
+.pband--band{--pic-h:70vw;margin-top:0}
+/* on a phone the tops of the letters are only about 18% of the band down: the tag sits closer to the top to clear them */
+.pband--band .pband__tag{top:8px}
 .pband--short{--pic-h:clamp(220px, 32svh, 300px)}
 @media (min-width:900px){
   .pband{--pic-h:clamp(380px, 58vh, 620px);--rise:clamp(96px, 15vh, 170px)}
   .pband--short{--pic-h:clamp(320px, 44vh, 440px);--rise:clamp(80px, 12vh, 130px)}
-  .pband--band{--pic-h:clamp(420px, 74vh, 760px)}
+  .pband--band{--pic-h:calc(40.625vw + 24px + max(var(--rise), clamp(64px, 10vw, 170px)))}
+  .pband--band .pband__tag{top:16px}
   .pband__row{display:flex;align-items:flex-start;gap:clamp(24px,3vw,48px)}
   .pband__panel{flex:none;width:calc(var(--edge) + var(--content) * .6);padding:clamp(32px,3.6vw,52px) clamp(28px,4vw,56px) 8px var(--edge)}
   .pband__card{flex:1;max-width:min(420px, calc(var(--content) * .36));margin:0 var(--edge) 0 auto;padding:22px 26px}
@@ -556,7 +564,7 @@ main:focus{outline:none}
 .pband__card .spec>div{grid-template-columns:1fr;gap:2px;padding:10px 0}
 .card__h{margin-bottom:6px;font:700 var(--fs-small)/1.3 var(--display);letter-spacing:0;color:var(--soft)}
 
-/* ---------- Home: the house model ---------- */
+/* ---------- Home: the house models ---------- */
 .model__grid{display:grid;gap:clamp(48px,6vw,88px);align-items:center}
 @media (min-width:900px){.model__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .model__pics{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:end;padding-bottom:8%}
@@ -571,11 +579,18 @@ main:focus{outline:none}
 .stats__n small{font:600 .875rem var(--text);letter-spacing:0}
 .stats__l{display:block;margin-top:6px;font-size:var(--fs-small);font-weight:500;color:var(--soft)}
 .on-light .stats li{border-color:var(--green-2)}
-.pband__card .stats{margin:4px 0 0;gap:16px 20px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:12px;margin-bottom:24px}
-.prices>div{padding:16px 20px;border-radius:16px;background:var(--green);color:#fff}
-.prices__l{display:block;margin-bottom:6px;font:600 var(--fs-label)/1.3 var(--text);color:var(--soft-on-dark)}
-.prices__n{font-size:clamp(1.5rem,1.2rem + 1vw,2rem);white-space:nowrap}
+.on-dark .stats li{border-color:var(--lime)}
+.on-dark .stats__l{color:var(--soft-on-dark)}
+/* the six models as a list beside the two renders: name and size on the left, price on the right */
+.mlist{margin:28px 0;border-top:3px solid var(--green)}
+.mlist a{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;column-gap:16px;padding:14px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;transition:background .2s,padding .25s var(--ease)}
+.mlist a:hover{padding-inline:14px;background:#fff}
+.mlist__name{font:800 clamp(1.375rem,1.2rem + .6vw,1.75rem)/1.1 var(--display);letter-spacing:-.03em}
+.mlist__facts{grid-row:2;font-size:var(--fs-small);color:var(--soft)}
+.mlist__price{grid-column:2;grid-row:1 / span 2;font:800 1.125rem/1.2 var(--display);white-space:nowrap}
+.mlist__price small{font:600 .8125rem var(--text);color:var(--soft)}
+.mlist .i--arrow{grid-column:3;grid-row:1 / span 2;width:20px;height:20px;color:var(--green);transition:transform .25s var(--ease)}
+.mlist a:hover .i--arrow{transform:translateX(4px)}
 
 /* ---------- the four steps, joined by a path ---------- */
 .steps{display:grid;gap:32px}
@@ -642,38 +657,25 @@ main:focus{outline:none}
 .section--mist .licence{background:#fff}
 .licence h3{margin-bottom:12px}
 .licence h3:not(:first-child){margin-top:28px}
-.discounts{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
-.discounts li{padding:10px 18px;border-radius:999px;background:var(--lime);font-weight:500}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+.pills li{padding:10px 18px;border-radius:999px;background:var(--lime);font-weight:500}
 .gallery{display:grid;gap:clamp(12px,1.6vw,20px)}
 @media (min-width:600px){.gallery--4,.gallery--3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1000px){.gallery--4{grid-template-columns:repeat(4,minmax(0,1fr))}.gallery--3{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.gallery figure{overflow:hidden;border-radius:var(--r)}
-.gallery img{transition:transform .8s var(--ease)}
-.gallery figure:hover img{transform:scale(1.04)}
+.gallery figure,.photos__lead{overflow:hidden;border-radius:var(--r)}
+.gallery img,.photos__lead img{transition:transform .8s var(--ease)}
+.gallery figure:hover img,.photos__lead:hover img{transform:scale(1.04)}
+/* a wide photograph beside the heading of a gallery; from 1000 px both share the gallery's four columns, so the edges line up */
+.photos__lead{margin-bottom:clamp(12px,1.6vw,20px)}
+@media (min-width:1000px){
+  .photos__top{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);align-items:center;margin-bottom:clamp(12px,1.6vw,20px)}
+  .photos__top>*{grid-column:span 2}
+  .photos__top .section__head,.photos__lead{margin-bottom:0}
+}
 .ticks{display:grid}
 @media (min-width:600px){.ticks{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}}
 .ticks li{position:relative;padding:12px 0 12px 30px;border-bottom:1px solid var(--line);font-weight:500}
 .ticks li::before{content:"";position:absolute;left:2px;top:calc(12px + .45em);width:14px;height:14px;border-radius:50%;background:var(--lime);box-shadow:inset 0 0 0 4px var(--green-2)}
-
-/* the price table, and the cards that replace it on narrow screens */
-.price__table{display:none;width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--r);background:#fff}
-.price__table th,.price__table td{padding:16px 22px;border-bottom:1px solid var(--line);text-align:left}
-.price__table tr:last-child>*{border-bottom:0}
-.price__table thead th{background:var(--green);color:#fff;font:700 var(--fs-small)/1.2 var(--display)}
-.price__table thead th+th,.price__table td{text-align:right}
-.price__table tbody th{font-weight:500}
-.price__table td{font-size:1.125rem;white-space:nowrap}
-.price__table .price__total th,.price__table .price__total td{background:var(--lime);font-weight:600}
-.price__table .price__total td{font-size:1.5rem}
-.price-cards{display:grid;gap:16px}
-.price-card{overflow:hidden;padding:20px;border:1px solid var(--line);border-radius:var(--r);background:#fff}
-.price-card h3{margin-bottom:10px}
-.price-card dl>div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
-.price-card dt{font-size:var(--fs-small)}
-.price-card dd{font-size:1.125rem;white-space:nowrap}
-.price-card .price__total{margin-inline:-20px;padding-inline:20px;background:var(--lime)}
-@media (min-width:560px){.price-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:700px){.price__table{display:table}.price-cards{display:none}}
 
 .timeline{display:grid;padding-left:clamp(26px,3vw,36px);border-left:3px solid var(--green)}
 .timeline li{position:relative;padding-bottom:32px}
@@ -693,6 +695,105 @@ main:focus{outline:none}
 .dolist .go{margin-top:auto}
 .dolist__k{font:600 var(--fs-label)/1.3 var(--text);color:var(--green-2)}
 .office{margin-bottom:16px;font-size:1.125rem;font-weight:500}
+
+/* ---------- House Models: the heading and the six models as tiles ---------- */
+/* The green ground runs under the clear header, and the heading and the tiles sit straight on it: no card. */
+.mhead{margin-top:calc(-1 * var(--header-h));padding:calc(var(--header-h) + clamp(20px,4vw,56px)) 0 var(--section)}
+.mhead__top{display:grid;gap:8px clamp(32px,5vw,80px);align-items:end;margin-bottom:clamp(32px,5vw,56px)}
+.mhead h1{font-size:var(--fs-display)}
+.mhead .lede{margin-bottom:24px;color:#e2efe7}
+@media (min-width:900px){.mhead__top{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+/* a tile: the render square, cropped at pos (models.js), the words straight on it over a shade rising from its foot.
+   The shade belongs to the words (.mtile__text::before): dark behind them and fading out --fade above them, so on a
+   small tile, where the words fill half of it, they are as readable as on a large one. */
+.mtiles{display:grid;gap:clamp(12px,1.6vw,20px)}
+@media (min-width:600px){.mtiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1000px){.mtiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mtile__a{position:relative;isolation:isolate;display:block;overflow:hidden;aspect-ratio:1;border-radius:var(--r);background:var(--green-2);color:#fff;text-decoration:none}
+.mtile__a:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.mtile__pic{position:absolute;inset:0;z-index:-2}
+.mtile__pic img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.mtile__a:hover .mtile__pic img{transform:scale(1.05)}
+.mtile__text{--fade:88px;position:absolute;left:0;right:0;bottom:0;padding:clamp(18px,2.2vw,28px) 76px clamp(18px,2.2vw,28px) clamp(18px,2.2vw,28px)}
+.mtile__text::before{content:"";position:absolute;inset:calc(-1 * var(--fade)) 0 0;z-index:-1;background:linear-gradient(to top,rgb(7 26 18 / .9),rgb(7 26 18 / .78) calc(100% - var(--fade)),rgb(7 26 18 / 0));pointer-events:none}
+.mtile__name{font-size:clamp(2.25rem,1.6rem + 2vw,3.5rem);font-weight:800;line-height:.95;letter-spacing:-.045em}
+.mtile__facts{margin:12px 0 0;font-weight:500;color:#e2efe7}
+.mtile__price{margin:2px 0 0;font:800 1.25rem/1.3 var(--display)}
+.mtile__price span{font:600 var(--fs-small) var(--text);color:#e2efe7}
+.mtile__new{display:inline-block;margin-bottom:10px;padding:4px 10px;border-radius:999px;background:var(--lime);color:var(--ink);font:700 .8125rem/1.2 var(--text)}
+.mtile .i--arrow{position:absolute;right:clamp(18px,2.2vw,28px);bottom:clamp(18px,2.2vw,28px);width:44px;height:44px;padding:12px;border-radius:50%;background:var(--lime);color:var(--ink);transition:transform .25s var(--ease)}
+.mtile__a:hover .i--arrow{transform:translateX(4px)}
+/* the other five, under a model's page: smaller, taller tiles, five in a row on a wide screen */
+.mtiles--more{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:600px){.mtiles--more{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1100px){.mtiles--more{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.mtiles--more .mtile__a{aspect-ratio:3/4}
+.mtiles--more .mtile__text{--fade:48px;padding:16px}
+.mtiles--more .mtile__name{font-size:clamp(1.5rem,1.2rem + 1vw,2rem)}
+.mtiles--more .mtile__facts{margin-top:8px;font-size:var(--fs-label)}
+.mtiles--more .mtile__price{font-size:1.0625rem}
+.mtiles--more .i--arrow{display:none}
+/* under 400 px a tile is under 165 px wide: the sizes would wrap to three lines and push the name under the label */
+@media (max-width:399px){.mtiles--more .mtile__facts{display:none}}
+/* the models side by side: the table scrolls sideways on a phone, with the names held in view */
+.compare{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+.compare:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.compare table{width:100%;min-width:760px;border-collapse:collapse}
+.compare th,.compare td{padding:16px 20px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.compare thead th{background:var(--green);color:#fff;font:700 var(--fs-small)/1.2 var(--display)}
+.compare tbody tr:last-child>*{border-bottom:0}
+.compare tbody th{position:sticky;left:0;z-index:1;background:#fff;font:800 1.25rem/1.2 var(--display);letter-spacing:-.02em}
+.compare thead th:first-child{position:sticky;left:0;z-index:1}
+.compare td{font-weight:500}
+
+/* ---------- a house model's page: the heading ---------- */
+/* Green, with the render whole beside the text: its own shape (--ar from Img's size), never taller than 78% of the
+   screen; then the four numbers. */
+.mband{margin-top:calc(-1 * var(--header-h));padding:calc(var(--header-h) + clamp(20px,4vw,56px)) 0 clamp(40px,6vw,80px)}
+.mband__grid{display:grid;gap:clamp(32px,5vw,64px);align-items:center}
+@media (min-width:900px){.mband__grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.mband h1{margin-bottom:18px;font-size:var(--fs-display)}
+.mband .lede{margin-bottom:24px;color:#e2efe7}
+.mband__price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 28px}
+.mband__price span{font:600 var(--fs-small)/1.3 var(--text);color:var(--soft-on-dark)}
+.mband__price strong{font:800 clamp(1.75rem,1.3rem + 1.6vw,2.75rem)/1 var(--display);letter-spacing:-.03em;color:var(--lime)}
+.mband__cta{display:flex;flex-wrap:wrap;gap:12px}
+.mband__pic{position:relative;justify-self:center;width:min(100%,calc(min(78svh,760px) * (var(--ar))));aspect-ratio:var(--ar);overflow:hidden;border-radius:var(--r-lg)}
+.mband__pic img{width:100%;height:100%;object-fit:cover}
+.mband__pic .tag{top:auto;bottom:12px}
+.mband__stats{margin:clamp(36px,5vw,64px) 0 0}
+
+/* ---------- a house model's price and terms (Terms in sections.jsx) ---------- */
+/* The total on a band of sunlight, then the three stages side by side from 900 px, each under a green rule. */
+.terms__total{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin:0 0 clamp(36px,4vw,52px);padding:clamp(20px,2.6vw,32px);border-radius:var(--r);background:var(--lime);color:var(--ink)}
+.terms__l{font:600 var(--fs-small)/1.3 var(--text)}
+.terms__total strong{font:800 clamp(2rem,1.4rem + 2.2vw,3.5rem)/1 var(--display);letter-spacing:-.035em}
+.terms__fin{margin-left:auto;padding:6px 14px;border-radius:999px;background:var(--green);color:#fff;font:600 var(--fs-small)/1.3 var(--text)}
+.terms__steps{display:grid;gap:44px clamp(28px,3vw,44px)}
+@media (min-width:900px){.terms__steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.terms__stage{position:relative;padding-top:24px;border-top:3px solid var(--green)}
+.terms__n{position:absolute;top:-17px;left:0;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;font:800 1rem/1 var(--display)}
+.terms__stage h3{margin-bottom:6px}
+.terms__amt{margin:0;font:800 clamp(1.75rem,1.4rem + 1.2vw,2.5rem)/1.1 var(--display);letter-spacing:-.03em;color:var(--green)}
+.terms__text{margin:10px 0 0;color:var(--soft)}
+.terms__opts{margin-top:12px}
+.terms__opts>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.terms__opts>div:first-child{border-top:1px solid var(--line)}
+.terms__opts dt{font-weight:500}
+.terms__opts dd{white-space:nowrap;color:var(--soft)}
+.terms__opts .peso{color:var(--ink)}
+.terms__none{max-width:46rem;font-size:1.125rem}
+.terms__ask{margin-top:24px}
+
+/* ---------- the way into a walkthrough (WalkIn in sections.jsx) ---------- */
+.walkin__pic{position:relative}
+.walkin__pic a{display:block;overflow:hidden;border-radius:var(--r)}
+.walkin__pic .frame{border-radius:0}
+.walkin__pic img{transition:transform .8s var(--ease)}
+.walkin__pic a:hover img{transform:scale(1.04)}
+.walkin__play{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:clamp(64px,7vw,88px);height:clamp(64px,7vw,88px);border-radius:50%;background:var(--red);color:#fff;box-shadow:0 10px 30px rgb(0 0 0 / .3);transform:translate(-50%,-50%);transition:transform .3s var(--ease)}
+.walkin__pic a:hover .walkin__play{transform:translate(-50%,-50%) scale(1.08)}
+.walkin__play .i{width:40%;height:40%;margin-left:6%}
 
 /* questions that open and close */
 .faq{border-top:3px solid var(--green)}
@@ -813,6 +914,66 @@ main:focus{outline:none}
 .drawer-open .actionbar{visibility:hidden}
 @media (min-width:768px){.actionbar{display:none}}
 
+/* ---------- a house model's virtual walkthrough (Walkthrough.jsx) ---------- */
+/* The whole screen, with no site header or footer: the bar at the top, the video, then the rooms and the controls.
+   The video is never cropped (contain): its own words, the room names and the note on virtual staging, stay whole. */
+html:has(.walk){overflow:hidden;overscroll-behavior:none;background:#08130E}
+body:has(.walk){padding-top:0}
+.walk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"back h book" "stage stage stage" "foot foot foot";align-items:center;column-gap:16px;height:100vh;height:100svh;padding:10px var(--gutter) 0;background:#08130E;color:#fff}
+.walk :focus-visible{outline-color:var(--lime)}
+.walk__back{grid-area:back;display:inline-flex;align-items:center;gap:10px;min-height:48px;color:#fff;font:800 1.25rem/1 var(--display);letter-spacing:-.02em;text-decoration:none}
+.walk__back .i{width:20px;height:20px;transform:rotate(180deg);transition:transform .25s var(--ease)}
+.walk__back:hover .i{transform:rotate(180deg) translateX(4px)}
+.walk__h{grid-area:h;justify-self:start;padding-left:16px;border-left:1px solid var(--line-on-dark);font:600 var(--fs-small)/1.3 var(--text);letter-spacing:0;color:var(--soft-on-dark)}
+.walk__book{grid-area:book}
+.walk__stage{position:relative;grid-area:stage;align-self:stretch;min-height:0;margin:10px calc(-1 * var(--gutter)) 0;cursor:pointer}
+.walk__video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .25s}
+.is-jumping .walk__video{opacity:.2}
+.walk__spin{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border:3px solid rgb(255 255 255 / .25);border-top-color:#fff;border-radius:50%;opacity:0;pointer-events:none;transition:opacity .2s}
+.is-waiting .walk__spin{opacity:1;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.walk__foot{grid-area:foot;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"track track" "rooms ctrl" "hint hint";align-items:center;gap:12px 24px;padding:14px 0 16px}
+.walk__track{position:relative;grid-area:track;height:3px;border-radius:2px;background:rgb(255 255 255 / .18)}
+.walk__fill{position:absolute;inset:0;border-radius:inherit;background:var(--lime);transform:scaleX(0);transform-origin:left}
+.walk__tick{position:absolute;top:-3px;width:2px;height:9px;margin-left:-1px;background:rgb(255 255 255 / .45)}
+.walk__rooms{grid-area:rooms;display:flex;flex-wrap:wrap;gap:6px}
+.walk__room{min-height:48px;padding:8px 16px;border:1px solid var(--line-on-dark);border-radius:999px;background:transparent;color:#fff;font:600 .9375rem/1.2 var(--text);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.walk__room:hover{border-color:#fff}
+.walk__room[aria-current]{border-color:#fff;background:#fff;color:var(--green)}
+.walk__ctrl{grid-area:ctrl;display:flex;gap:8px}
+.walk__btn{display:grid;place-items:center;width:48px;height:48px;padding:0;border:1px solid rgb(255 255 255 / .6);border-radius:50%;background:transparent;color:#fff;cursor:pointer;transition:background .2s,color .2s}
+.walk__btn:hover:not(:disabled){background:#fff;color:var(--green)}
+.walk__btn:disabled{opacity:.35;cursor:default}
+.walk__btn .i{width:20px;height:20px}
+.walk__btn--prev .i{transform:rotate(180deg)}
+.walk__hint{grid-area:hint;margin:0;font-size:var(--fs-label);color:var(--soft-on-dark)}
+.walk__hint--touch{display:none}
+@media (hover:none) and (pointer:coarse){.walk__hint--wheel{display:none}.walk__hint--touch{display:inline}}
+/* the end: over the last frame, the way to a visit, to watch again, or back to the model */
+.walk__end{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;background:rgb(8 19 14 / .74);text-align:center;cursor:default;animation:fade-in .4s var(--ease) both}
+.walk__end h2{font-size:var(--fs-h2)}
+.walk__end h2:focus{outline:none}
+.walk__end p{margin:0;color:#e2efe7}
+.walk__end-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:8px 0}
+@keyframes fade-in{from{opacity:0}}
+/* a phone held upright: the rooms three to a row under the video, the controls under them */
+@media (max-aspect-ratio:1/1) and (max-width:899px){
+  .walk{grid-template-areas:"back . book" "stage stage stage" "foot foot foot"}
+  .walk__h{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .walk__foot{grid-template-columns:minmax(0,1fr);grid-template-areas:"track" "rooms" "ctrl" "hint"}
+  .walk__rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .walk__room{width:100%;padding:8px 4px;font-size:.875rem}
+  .walk__ctrl{justify-content:center}
+  .walk__hint{text-align:center}
+}
+/* a short screen, such as a phone on its side: tighter bars and narrower room buttons (still 48 px tall), no hint */
+@media (max-height:500px){
+  .walk{padding-top:6px}
+  .walk__foot{gap:8px 16px;padding:8px 0 10px}
+  .walk__room{padding:6px 12px;font-size:.8125rem}
+  .walk__hint{display:none}
+}
+
 /* ---------- motion that runs by itself ---------- */
 @media (prefers-reduced-motion:no-preference){
   /* the first photograph of a page settles slowly from slightly enlarged */
@@ -824,15 +985,14 @@ main:focus{outline:none}
 @supports (animation-timeline:view()){
   @media (prefers-reduced-motion:no-preference){
     html:not(.nomotion) .bg__layer{animation:drift linear both;animation-timeline:view()}
-    html:not(.nomotion) .pband__img{animation:sink linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
-    html:not(.nomotion) .pband--band .pband__img img{animation:settle linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
+    /* the About band on Home keeps still: enlarged or sunk, its sign would be cut */
+    html:not(.nomotion) .pband:not(.pband--band) .pband__img{animation:sink linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
     html:not(.nomotion) .prow__media img{animation:drift-img linear both;animation-timeline:view()}
   }
 }
 @keyframes drift{from{transform:translateY(-6%)}to{transform:translateY(6%)}}
 @keyframes sink{from{transform:none}to{transform:translateY(30%)}}
 @keyframes drift-img{from{transform:scale(1.1) translateY(-3.5%)}to{transform:scale(1.1) translateY(3.5%)}}
-@keyframes settle{from{transform:scale(1.14)}to{transform:none}}
 
 /* ---------- when motion is switched off: reduced motion, or ?nomotion ---------- */
 @media (prefers-reduced-motion:reduce){

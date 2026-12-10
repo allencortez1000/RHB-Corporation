@@ -60,23 +60,46 @@ Change its entry in `PROJECTS`. The fields are described in [architecture.md](ar
 
 If licence numbers, prices or status are not known, leave the placeholders that `ProjectPage.jsx` already writes.
 
-## Change the Joyce prices
+## Edit a house model
 
-`JOYCE.rows` holds the price table. Each row is `[label, house only, house and lot]`. It feeds:
+Change its entry in `MODELS` (`src/data/models.js`). The comment at the top of that file describes every field, and records the mistakes in the developer's flyers that the entries correct. One entry feeds:
 
-- the table on House Models and on How to Buy (through `PriceTable` in `sections.jsx`)
-- the two prices on Home (`Home.jsx`), which read the first row
+- its tile and its row in "Side by side." on House Models
+- its own page, `house-models/<slug>/` (`ModelPage.jsx`), and the title and description of that page in `PAGES`, which are made from its numbers
+- its line in the House Models panel of the menu, and in the phone menu
+- its row on Home, under "Six house models."
+- the form's list of choices, as "<Name> house model"
+- its walkthrough page, when it has `walk`
+- How to Buy, where the in-house and Pag-IBIG lists name every model with that kind of `pay`, and the Joyce's terms are the worked example
 
-Written out separately, to change by hand:
+Payment terms: `pay.kind` is `'in-house'` or `'pag-ibig'`; the page's heading and first paragraph follow it. When the flyer gives no terms, set `pay: null`, and the page asks for the computation instead. When a figure on a flyer does not add up, do not publish it: set that part to `null` (it shows a placeholder), add a line to the comment at the top of the file, and tell the owner.
 
-- the discounts ("50% down payment: 2.5% less", "Spot cash: 5% less") in `HouseModels.jsx`, in `HowToBuy.jsx` and in two `FAQ` answers
-- the floor and lot areas: `JOYCE.stats`, the opening paragraph of `HouseModels.jsx`, and the title and description of the House Models page in `PAGES`
+Written out by hand, to change when the facts change:
+
+- the number of models ("six"): the House Models heading and table caption (`HouseModels.jsx`), "Six house models." on Home, the menu panel's "Six models, side by side" (`Header.jsx`), `TICKER` and the hidden sentence in `Ticker` (`sections.jsx`), the Home hero paragraph (`Facade.jsx`), About (three places), the first `FAQ` answer, the Hera's `intro`, the descriptions of Home and House Models in `PAGES`, and `description` in `schema()`
+- the smallest and largest ("from the Melvin at 51.6 sqm to the Hera at 206 sqm"): the title and description of House Models in `PAGES`, the first `FAQ` answer, and the "Six models" line on About, which also gives the lot sizes (80 to 120 sqm). The House Models heading and the sizes on Home are worked out from `MODELS`, but "with two to four bedrooms" on Home is written out
+- which models are financed how: two `FAQ` answers
+- the two renders beside the list on Home, chosen by slug in `Home.jsx` (one tall, one wide)
+- the date of the flyers ("December 2026"), in the note under "Side by side."
 
 Peso amounts must include the `₱` sign. The stylesheet sets them in the display typeface, because the text typeface does not contain that sign ([design-system.md](design-system.md)).
 
-## Add a second house model
+## Add a house model
 
-The House Models page is written for one model. Adding another means restructuring `HouseModels.jsx`: move the model's content into data like `JOYCE`, and loop over the models. Decide with the owner first whether each model gets its own page.
+1. Put the developer's render in `client-photos/model-houses/`, add two `Make` lines (1400 and 720 pixels wide, like the others) and run the script with `-Only 'model-<slug>*'` ([images.md](images.md)).
+2. Add an entry to `MODELS`, in order of floor area. Set `pos` to the part of the render a square tile should keep, and look at the tile on House Models and under "The other models." on another model's page.
+3. Change the places written out by hand (above).
+4. Rebuild and check House Models (the tiles are three to a row on wide screens, so a seventh starts a row of its own), the new page, Home, the menu panel at 1024 and 1440 pixels, and the phone menu.
+
+## Add a walkthrough video
+
+The page at `house-models/<slug>/walkthrough/` plays the video room by room: each room is a stop, which plays from one second to another and then holds on that frame. The Melvin's is the example.
+
+1. Keep the original in `client-photos/video/`. Copy it to `public/assets/video/<slug>-walkthrough.mp4`. It must be MP4 (H.264); it plays muted, so a sound track is never heard.
+2. Find the cuts: `node _build/qa/cuts.mjs public/assets/video/<slug>-walkthrough.mp4` (about two minutes for 40 seconds of video; remove `out/` afterwards). It prints the second at which each new shot starts, and the light at each second, so a logo or a title fading out shows too. Watch the video once to name the room in each shot.
+3. Make two stills, saved as PNG in `client-photos/model-houses/` and made with `Make` lines: the first frame, 1280 wide, for the poster the page shows before the video can play, and a frame of a good room, 1600 and 800 wide, for "Step inside" on the model's page.
+4. Add `walk` to the model's entry: `video`, `poster`, `length` (the video's seconds), `still` (`file`, `small`, `alt`), `stops` and `again`. Each stop is `[room, from, to]`: it plays from `from` and holds at `to`, set just before the next cut (14.9 for a cut at 15), so the next shot never flashes in. The same room may come twice, as the Melvin's kitchen does: the room buttons show it once and jump to its first stop. `again` is where the outside starts when it is chosen a second time, after any logo has gone.
+5. Rebuild. The walkthrough page, the "Walk through it" button on the model's page and the "Step inside" section appear by themselves. House Models shows "Step inside" for the first model that has a walkthrough. Check the page at 1440 by 900, 390 by 844 and 844 by 390 (a phone on its side): the room buttons must all show and the picture must not be covered.
 
 ## Change the buying steps, the questions, or the ticker
 
@@ -107,7 +130,7 @@ For a large design change, make one change at a time and save a copy first. The 
 
 ## Replace or add a picture
 
-See [images.md](images.md). In short: put the original in `client-photos/`, add or change a `Make` line in `_build/make-images.ps1`, run the script, then use the new file name in the page with `<Img file="…" alt="…" />`, real alt text and the right label ("Actual photo", "3D render" or "Site plan").
+See [images.md](images.md). In short: put the original in `client-photos/`, add or change a `Make` line in `_build/make-images.ps1`, run the script, then use the new file name in the page with `<Img file="…" alt="…" />`, real alt text and the right label ("Actual photo", "3D render", "Virtual walkthrough" or "Site plan").
 
 ## Edit the legal pages
 

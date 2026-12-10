@@ -14,7 +14,7 @@ export function ThankYou() {
           <p className="lede">Your request has reached our office, and we will get in touch to arrange your visit. If it is urgent, call <a className="link nowrap" href={`tel:${F.tel}`}>{F.phone}</a>.</p>
           <div className="plain__links">
             <Btn to={page('projects')}>View projects</Btn>
-            <Btn to={page('house-models')} cls="btn--ghost">See the house model</Btn>
+            <Btn to={page('house-models')} cls="btn--ghost">See the house models</Btn>
           </div>
         </div>
         <R as="figure" kind="cover" className="plain__pic">

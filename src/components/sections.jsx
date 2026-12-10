@@ -1,9 +1,9 @@
-// Pieces shared between pages: the photograph band, the ticker, the project cards and rows,
-// the Joyce price table, the four steps.
+// Pieces shared between pages: the photograph band, the ticker, the project cards and rows, the house model tiles,
+// a house model's payment terms, the way into a walkthrough, the four steps.
 import { useEffect, useRef, useState } from 'react';
-import { JOYCE, STEPS, TICKER } from '../data/facts.js';
+import { STEPS, TICKER } from '../data/facts.js';
 import { cx, useLinks } from '../lib/links.jsx';
-import { Crumbs, Go, Icon, Img, K, R, Ridge, RiseNow, Words, nos } from './ui.jsx';
+import { Btn, Crumbs, Go, Icon, Img, K, R, Ridge, RiseNow, Words, nos, srcsetOf } from './ui.jsx';
 
 // A photograph band: the photograph full bleed with the ridge line at its foot, and a green panel with the heading
 // rising out of the ground into it. Used for the Home hero, the heading of most inner pages, and a band on Home.
@@ -45,7 +45,7 @@ export function Ticker() {
   const items = TICKER.map((t, i) => <li key={i} className={i % 2 ? 'is-outline' : undefined}><Icon.ridge /><span>{t}</span></li>);
   return (
     <section ref={ref} className={cx('ticker on-dark', paused && 'is-paused')} aria-label="Projects and places">
-      <p className="sr-only">Amica Residences Orion in Sabatan, Orion. Amica Residences 2 in Daang Pare, Orion. Amica Residences Bataan in Parang, Bagac. Amica North Residences in Atilano Ricardo, Bagac. D’Landsource Ville in Nag-ilog, Bagac. The Joyce house model. Inner, corner and commercial lots. Based in Orion, Bataan. In business since 2014.</p>
+      <p className="sr-only">Amica Residences Orion in Sabatan, Orion. Amica Residences 2 in Daang Pare, Orion. Amica Residences Bataan in Parang, Bagac. Amica North Residences in Atilano Ricardo, Bagac. D’Landsource Ville in Nag-ilog, Bagac. Six house models. Inner, corner and commercial lots. Based in Orion, Bataan. In business since 2014.</p>
       {/* --n sets the time of one pass, so the line keeps its speed when words are added */}
       <div className="ticker__track" aria-hidden="true" style={{ '--n': TICKER.length }}><ul>{items}</ul><ul>{items}</ul></div>
     </section>
@@ -102,29 +102,99 @@ export function ProjectRow({ x, i }) {
   );
 }
 
-// The Joyce price table. Below 700 px it becomes two cards.
-export function PriceTable() {
-  const heads = ['House only', 'House and lot'];
+// A house model's tile: its render cropped square (m.render.pos keeps the house in it), with the name, the size and
+// the price straight on the picture, over a shade that rises from its foot. The whole tile is one link.
+// h is the level of the name: h2 on House Models, h3 where the tiles sit under a section heading.
+export function ModelTile({ m, i = 0, sizes, eager, h: H = 'h2' }) {
+  const { page } = useLinks();
   return (
-    <div className="price">
-      <table className="price__table">
-        <caption className="sr-only">Joyce house model: price and payment terms</caption>
-        <thead><tr><th scope="col">Stage</th>{heads.map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
-        <tbody>
-          {JOYCE.rows.map(([l, a, b], i) => (
-            <tr key={l} className={i === 0 ? 'price__total' : undefined}><th scope="row">{l}</th><td className="peso">{a}</td><td className="peso">{b}</td></tr>
-          ))}
-        </tbody>
-      </table>
-      <div className="price-cards">
-        {heads.map((h, c) => (
-          <div key={h} className="price-card">
-            <h3>{h}</h3>
-            <dl>{JOYCE.rows.map((row, i) => <div key={row[0]} className={i === 0 ? 'price__total' : undefined}><dt>{row[0]}</dt><dd className="peso">{row[c + 1]}</dd></div>)}</dl>
-          </div>
-        ))}
-      </div>
+    <R as="li" className="mtile" delay={i * 90}>
+      <a className="mtile__a" href={page('house-models/' + m.slug)}>
+        <div className="mtile__pic"><Img file={m.render.file} srcset={srcsetOf(m.render)} sizes={sizes} alt="" pos={m.render.pos} eager={eager} /></div>
+        <span className="tag" aria-hidden="true">3D render</span>
+        <div className="mtile__text">
+          {m.isNew && <span className="mtile__new">New</span>}
+          <H className="mtile__name">{m.name}</H>
+          <p className="mtile__facts">
+            {m.floor} sqm<span aria-hidden="true"> · </span>{m.bedrooms} bedrooms<span aria-hidden="true"> · </span>{m.baths} {m.baths > 1 ? 'baths' : 'bath'}
+          </p>
+          <p className="mtile__price">{m.from && <span>From </span>}<strong className="peso">{m.price}</strong></p>
+        </div>
+        <Icon.arrow />
+      </a>
+    </R>
+  );
+}
+
+// A house model's payment terms, as its flyer gives them: the total contract price, then reservation, down payment and
+// balance (or the Pag-IBIG loan), each with its monthly amounts. Without published terms: the price and a placeholder.
+const num = s => Number(String(s).replace(/[^\d.]/g, ''));
+export function Terms({ m }) {
+  const p = m.pay;
+  const ibig = p?.kind === 'pag-ibig';
+  // the share of the price paid before the balance, named only when it is a whole percentage (20 for Melvin and Joyce)
+  const share = p && ((num(p.reservation) + num(p.down)) * 100) / num(m.price);
+  return (
+    <div className="terms">
+      <p className="terms__total">
+        <span className="terms__l">{m.from ? 'Starting at' : 'Total contract price'}</span>
+        <strong className="peso">{m.price}</strong>
+        {p && <span className="terms__fin">{ibig ? 'Pag-IBIG financing' : 'In-house financing'}</span>}
+      </p>
+      {p ? (
+        <ol className="terms__steps">
+          <Stage n={1} name="Reservation" amount={p.reservation} text="Holds the house you have chosen." />
+          <Stage n={2} name="Down payment" amount={p.down}
+            text={Number.isInteger(share) ? `With the reservation, ${share}% of the price. Pay it monthly over:` : 'Paid in monthly instalments.'}
+            list={p.downMonths} missing={<p><K what={`ilang buwan ang hulog ng down payment ng ${m.name}`} /></p>} />
+          <Stage n={3} name={ibig ? 'Pag-IBIG loan' : 'Balance'} amount={p.balance}
+            text={ibig ? 'The loan, paid monthly to Pag-IBIG over:' : 'Paid monthly over:'} list={p.balanceTerms} />
+        </ol>
+      ) : (
+        <p className="terms__none">The payment terms for {m.name} are not published yet. <K what={`hulog at financing ng ${m.name}`} /></p>
+      )}
     </div>
+  );
+}
+function Stage({ n, name, amount, text, list, missing }) {
+  return (
+    <R as="li" className="terms__stage" delay={(n - 1) * 110}>
+      <span className="terms__n" aria-hidden="true">{n}</span>
+      <h3>{name}</h3>
+      <p className="terms__amt peso">{amount}</p>
+      <p className="terms__text">{text}</p>
+      {list ? (
+        <dl className="terms__opts">
+          {list.map(([t, a]) => <div key={t}><dt>{t}</dt><dd><span className="peso">{a}</span> a month</dd></div>)}
+        </dl>
+      ) : missing}
+    </R>
+  );
+}
+
+// The way into a model's virtual walkthrough: a still from the video, and the button. The still is a second link to
+// the same page, so it is left out of the tab order and of what a screen reader lists.
+export function WalkIn({ m, place, cls }) {
+  const { page } = useLinks();
+  const url = page(`house-models/${m.slug}/walkthrough`);
+  return (
+    <section className={cx('section walkin', cls)} aria-labelledby="walk-h">
+      <div className="container split split--flip">
+        <R as="figure" kind="cover" className="walkin__pic">
+          <a href={url} tabIndex={-1} aria-hidden="true">
+            <div className="frame frame--169"><Img file={m.walk.still.file} srcset={srcsetOf(m.walk.still)} alt="" sizes="(min-width: 900px) 56vw, 100vw" /></div>
+            <span className="walkin__play"><Icon.play /></span>
+          </a>
+          <span className="tag">Virtual walkthrough</span>
+        </R>
+        <div className="split__text">
+          <p className="eyebrow">Virtual walkthrough</p>
+          <Words as="h2" id="walk-h" text={`Step inside the ${m.name}.`} />
+          <p>Go room by room through a finished {m.name} house{place && ` in ${place.name}`}, from the street to the bathroom. The furniture is virtual staging, added to show how the rooms can be used.</p>
+          <Btn to={url}>Start the walkthrough</Btn>
+        </div>
+      </div>
+    </section>
   );
 }
 
