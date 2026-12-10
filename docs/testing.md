@@ -209,6 +209,8 @@ After the office hours were filled in, 10 December 2026, in Chrome on Windows, o
 
 After financing and requirements on How to Buy were sent to the marketing team, the same day: the card looked at at 1440, 390 and 320 wide, where it fits; the build counts 19 placeholders; links, structure and the form test as before.
 
+After the DHSUD numbers of Amica Residences Orion and D’Landsource Ville went in, the same day: each number read again from a close crop of its certificate before the photographs were deleted; the rows on Projects and the licence cards on the three subdivision pages looked at at 1440 and 390 wide; the build counts 15 placeholders; links and structure as before.
+
 After the building story went into the Home hero, 9 December 2026, in Chrome on Windows, on the local server: every chapter looked at at 1920 by 1080, 1440 by 900, 1280 by 720, 768 by 1024, 390 by 844 and 360 by 740, the still versions at 1440 and 390, and a tablet turned part-way. Not checked: Safari on macOS and iOS, Android Chrome on a real phone, Firefox, and a real Lighthouse run.
 
 Before that, on the React build in the earlier design, 9 December 2026, in Chrome on Windows, on the local server:

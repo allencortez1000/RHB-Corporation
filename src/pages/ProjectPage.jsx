@@ -104,10 +104,10 @@ export default function ProjectPage({ x }) {
           <R className="licence">
             <h3>Licences and registration</h3>
             <dl className="spec">
-              <div><dt>DHSUD License to Sell</dt><dd><K what={`DHSUD License to Sell No. ng ${x.name}`} /></dd></div>
-              <div><dt>Certificate of Registration</dt><dd><K what={`Certificate of Registration No. ng ${x.name}`} /></dd></div>
+              <div><dt>DHSUD License to Sell</dt><dd>{x.dhsud ? `No. ${x.dhsud.lts}` : <K what={`DHSUD License to Sell No. ng ${x.name}`} />}</dd></div>
+              <div><dt>Certificate of Registration</dt><dd>{x.dhsud ? `No. ${x.dhsud.cr}` : <K what={`Certificate of Registration No. ng ${x.name}`} />}</dd></div>
             </dl>
-            <p className="note">Shown here once confirmed. Ask the office to see the documents.</p>
+            <p className="note">{x.dhsud ? 'Both issued by DHSUD Region 3.' : 'Shown here once confirmed.'} Ask the office to see the documents.</p>
           </R>
         </div>
       </section>

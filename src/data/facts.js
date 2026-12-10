@@ -23,10 +23,14 @@ export const F = {
 };
 
 // place and size are the short forms on the Home hero's card. size is the lot area, shortened.
+// dhsud: the License to Sell and Certificate of Registration numbers, both issued by DHSUD Region 3, read from the
+// certificates the owner showed on 10 December 2026. Only the numbers go on the site: the certificates also carry
+// tax numbers, receipts and the landowners' names, which stay off it. A project without dhsud shows placeholders.
 export const PROJECTS = [
   {
     slug: 'amica-residences-orion', name: 'Amica Residences Orion', place: 'Sabatan, Orion', size: '100 sqm',
     where: 'Brgy. Sabatan, Orion, Bataan', town: 'Orion', lotTypes: 'Inner, corner and commercial lots', lotArea: '100 sqm',
+    dhsud: { lts: '0001407', cr: '0001365' },
     title: 'Amica Residences Orion | Lots in Sabatan, Orion, Bataan',
     desc: 'Amica Residences Orion is a subdivision by Rabino Home Builders Corporation in Brgy. Sabatan, Orion, Bataan. See the site development plan and book a site visit.',
     intro: 'A subdivision by Rabino Home Builders Corporation in Barangay Sabatan, Orion, Bataan, laid out in inner, corner and commercial lots.',
@@ -51,6 +55,7 @@ export const PROJECTS = [
   {
     slug: 'dlandsource-ville', name: 'D’Landsource Ville', place: 'Nag-ilog, Bagac', size: '80 and 160 sqm',
     where: 'Nag-ilog, Brgy. Parang, Bagac, Bataan', town: 'Bagac', lotTypes: 'Inner, corner and commercial lots', lotArea: '80 sqm inner and corner, 160 sqm commercial',
+    dhsud: { lts: '0001408', cr: '0001367' },
     title: 'D’Landsource Ville | Lots in Nag-ilog, Parang, Bagac, Bataan',
     desc: 'D’Landsource Ville is a subdivision by Rabino Home Builders Corporation in Nag-ilog, Brgy. Parang, Bagac, Bataan. See the site plan and book a visit.',
     intro: 'A subdivision by Rabino Home Builders Corporation in Nag-ilog, Barangay Parang, Bagac, Bataan, laid out in inner, corner and commercial lots.',

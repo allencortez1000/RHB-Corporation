@@ -53,7 +53,7 @@ Title: "Rabino Home Builders Corporation | Property Developer in Bataan"
 Title: "Projects in Bagac and Orion, Bataan | Rabino Home Builders"
 
 1. **Heading.** A photograph of an entrance gate at a Rabino development, "Three subdivisions in Bataan." with an introduction, and a white card with a facts list: 3 subdivisions, the towns, the lot types, the developer.
-2. **Three rows**, one per subdivision, alternating sides: a picture with its label, and a green plate with the name, place, lot types, lot area, and the License to Sell number, which is a placeholder for all three.
+2. **Three rows**, one per subdivision, alternating sides: a picture with its label, and a green plate with the name, place, lot types, lot area, and the DHSUD License to Sell number, still a placeholder for Amica Residences Bataan.
 
 ## A subdivision page
 
@@ -64,7 +64,7 @@ One page per entry in `PROJECTS`, all from `src/pages/ProjectPage.jsx`.
 3. **Site development plan, "Where the lots are."** The plan as published by the developer, with a link to open it at full size.
 4. **Pictures.** Only when the project has an extra picture with text.
 5. **Nearby, "What is close by."** Only when travel times are known.
-6. **Paying for a lot, "Reserve, then pay monthly."** How lots are paid for in general, the current price list (placeholder), and a box with the DHSUD License to Sell and Certificate of Registration numbers (placeholders).
+6. **Paying for a lot, "Reserve, then pay monthly."** How lots are paid for in general, the current price list (placeholder), and a box with the DHSUD License to Sell and Certificate of Registration numbers and a note that both come from DHSUD Region 3. Amica Residences Bataan's box still holds placeholders.
 
 How the three differ today:
 

@@ -83,6 +83,7 @@ Fields of one `PROJECTS` entry:
 | `place`, `size` | Short forms for the communities panel of the building story on Home: the barangay and town, and the lot area (`Sabatan, Orion`, `100 sqm`) |
 | `where`, `town` | Full location line, and the town alone (used in structured data) |
 | `lotTypes`, `lotArea` | Shown in the facts list |
+| `dhsud` | Optional. `lts` and `cr`, the DHSUD License to Sell and Certificate of Registration numbers, shown on its row on Projects and on its page. Without it both show placeholders |
 | `title`, `desc`, `intro` | Browser title, search description, and the opening paragraph on its page |
 | `card` | The picture on its card on Home, on its row on Projects, and in the heading of its page: `img`, `alt`, `tag` (the label on the picture, such as "Actual photo" or "3D render"). `plan: true` says the picture is a site plan and not a photograph |
 | `plan` | The site development plan: `img`, `alt` |

@@ -89,7 +89,7 @@ export function ProjectRow({ x, i }) {
         <dl className="spec">
           <div><dt>Lot types</dt><dd>{x.lotTypes}</dd></div>
           <div><dt>Lot area</dt><dd>{x.lotArea}</dd></div>
-          <div><dt>DHSUD License to Sell</dt><dd><K what={`DHSUD License to Sell No. ng ${x.name}`} /></dd></div>
+          <div><dt>DHSUD License to Sell</dt><dd>{x.dhsud ? `No. ${x.dhsud.lts}` : <K what={`DHSUD License to Sell No. ng ${x.name}`} />}</dd></div>
         </dl>
         <Go to={page('projects/' + x.slug)}>See {x.name}</Go>
       </R>

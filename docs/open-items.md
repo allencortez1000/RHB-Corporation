@@ -10,8 +10,8 @@ Each of these shows on the site as a lime box reading `[KULANG: …]`. The text 
 
 | Missing | Search for | Shows on | Count |
 |---|---|---|---|
-| DHSUD License to Sell number of each subdivision | `DHSUD License to Sell No. ng` | Projects, and each subdivision page | 3 |
-| Certificate of Registration number of each subdivision | `Certificate of Registration No. ng` | Each subdivision page | 3 |
+| DHSUD License to Sell number of Amica Residences Bataan | `DHSUD License to Sell No. ng` | Projects, and its page | 1 |
+| Certificate of Registration number of Amica Residences Bataan | `Certificate of Registration No. ng` | Its page | 1 |
 | Current price and payment terms of each subdivision | `kasalukuyang presyo at hulog ng` | Each subdivision page | 3 |
 | Development status of each subdivision | `status ng development ng` | Each subdivision page | 3 |
 | Current price list of each subdivision | `price list ng` | Each subdivision page | 3 |
@@ -19,11 +19,13 @@ Each of these shows on the site as a lime box reading `[KULANG: …]`. The text 
 | Which project the Joyce model is built in | `saang project itinatayo ang Joyce` | House Models | 1 |
 | DHSUD registration of the developer | `DHSUD registration ng developer` | About | 1 |
 | Legal review by the client or their lawyer | `legal review ng client` | Privacy Policy, Terms of Use | 1 |
-| | | **Total** | **19** |
+| | | **Total** | **15** |
 
-The build's summary line says 19.
+The build's summary line says 15.
 
 Filled since, both on 10 December 2026: the SEC registration number (About), from the company profile the owner supplied that day; and the office hours, Monday to Saturday from 9 a.m. to 5 p.m. (the footer, About and Contact), which the owner gave the same day.
+
+Also filled on 10 December 2026: the DHSUD License to Sell and Certificate of Registration numbers of Amica Residences Orion (0001407 and 0001365) and D’Landsource Ville (0001408 and 0001367), from photographs of the certificates the owner supplied that day. Only the numbers were taken. The photographs also show tax numbers, receipts and the landowners' names, so at the owner's request they were deleted once the numbers were on the site.
 
 Taken off the same day, at the owner's word: the accepted financing and the list of requirements on How to Buy. The page now tells the visitor to ask the marketing team about both, with the phone, email and Messenger.
 
@@ -33,7 +35,7 @@ How to fill one in is in [content-guide.md](content-guide.md). If a line turns o
 
 ## 2. Shown on the site, still to be confirmed by the client
 
-The company profile and the 2026 business permit, supplied on 10 December 2026, give the office as the RHBC Corporate Building in Orion. The owner confirmed the same day that the office is now there, and that it is the building in the Home hero, so the site gives that address instead of the earlier office in Pilar. The two documents also give different phone numbers and a different email from the ones on the site. The site keeps its number and email until the owner says which to show; the places to change are listed in [content-guide.md](content-guide.md). The profile also lists six projects where the site has three: Amica Residences 1 and 2, Amica Residences Parang, Amica North Residences, D Landsource Ville and Amica Coast. How they match the site's three is a question for the client.
+The company profile and the 2026 business permit, supplied on 10 December 2026, give the office as the RHBC Corporate Building in Orion. The owner confirmed the same day that the office is now there, and that it is the building in the Home hero, so the site gives that address instead of the earlier office in Pilar. The two documents also give different phone numbers and a different email from the ones on the site. The site keeps its number and email until the owner says which to show; the places to change are listed in [content-guide.md](content-guide.md). The profile also lists six projects where the site has three: Amica Residences 1 and 2, Amica Residences Parang, Amica North Residences, D Landsource Ville and Amica Coast. How they match the site's three is a question for the client. The DHSUD certificates shown the same day place Amica North Residences in Brgy. Atilano Ricardo, Bagac, and Amica Residences 2 in Brgy. Daan Pare, Orion; neither has a page. None of them is for a project in Brgy. Parang under the name Amica Residences Bataan, so that project's numbers are still missing.
 
 Every fact on the site was taken from the company's own published material and approved by the owner. The client has not yet confirmed the pages line by line. The list of what to put in front of them is in section B of `KULANG.md`.
 

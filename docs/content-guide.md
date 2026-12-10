@@ -20,6 +20,8 @@ Do not invent a fact. If a price, size, licence number, address, figure or name 
 2. Replace the whole `<K what="…" />` with the real value.
 3. Rebuild. The summary line should count one placeholder fewer, and `KULANG.md` loses that row.
 
+A subdivision's DHSUD numbers are the exception: one line in `ProjectPage.jsx` serves every subdivision. Add `dhsud: { lts: '…', cr: '…' }` to its entry in `PROJECTS` instead. Put only the numbers on the site, never a picture of the certificate: it also shows tax numbers, receipts and owners' names.
+
 ## Change the company's contact details
 
 Most of it is in `F` in `src/data/facts.js`. A few copies are written out elsewhere and must be changed by hand.
