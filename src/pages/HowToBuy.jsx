@@ -1,7 +1,7 @@
 import { F, FAQ } from '../data/facts.js';
 import { useLinks } from '../lib/links.jsx';
 import { PhotoBand, PriceTable, Steps } from '../components/sections.jsx';
-import { Btn, Go, K, R, Words } from '../components/ui.jsx';
+import { Btn, Email, Go, R, Words } from '../components/ui.jsx';
 
 export default function HowToBuy() {
   const { visitUrl } = useLinks();
@@ -43,10 +43,14 @@ export default function HowToBuy() {
             <p className="note">These discounts are published for the Joyce house model. Ask the office which apply when you buy.</p>
           </div>
           <R className="licence">
-            <h3>Financing</h3>
-            <p><K what="financing na tinatanggap: Pag-IBIG, bank, in-house" /></p>
-            <h3>What to bring</h3>
-            <p><K what="listahan ng requirements sa pagbili" /></p>
+            {/* the owner's choice (10 December 2026): send these questions to the marketing team, not list them here */}
+            <h3>Financing and requirements</h3>
+            <p>Ask our marketing team which financing applies to the lot or house you choose, and what to bring when you buy.</p>
+            <dl className="spec">
+              <div><dt>Phone</dt><dd><a className="link" href={`tel:${F.tel}`}>{F.phone}</a></dd></div>
+              <div><dt>Email</dt><dd><a className="link" href={`mailto:${F.email}`}><Email /></a></dd></div>
+              <div><dt>Messenger</dt><dd><a className="link" href={F.messenger} rel="noopener">Send a message</a></dd></div>
+            </dl>
           </R>
         </div>
       </section>

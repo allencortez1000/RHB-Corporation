@@ -91,7 +91,7 @@ Title: "How to Buy a Lot or House | Rabino Home Builders Corporation"
 1. **Heading.** A photograph of the living area and stairs inside a finished house, "Four steps, in order.", an introduction, and "Book a site visit".
 2. **The four steps.** Visit the site, reserve, pay the down payment, pay the balance monthly.
 3. **A sample computation.** The Joyce price table again, as an example of how the stages add up.
-4. **Ways to pay.** The cash discounts. Accepted financing is a placeholder, and so is the list of requirements under "What to bring".
+4. **Ways to pay.** The cash discounts, and a card, "Financing and requirements", that sends both questions to the marketing team, with the phone, email and Messenger.
 5. **Questions, "Asked often."** Five questions that open and close. They are also written into the page's structured data.
 
 ## About

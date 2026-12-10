@@ -184,7 +184,7 @@ Built by the `PhotoBand` component in `src/components/sections.jsx`:
 | `.spec` | A list of label and value pairs |
 | `.plan` | The site development plan |
 | `.near` | The list of nearby places with travel times |
-| `.licence` | A mist card for licences, registrations and requirements |
+| `.licence` | A white card beside the text: the registrations on About, the licences on each subdivision page, financing and requirements on How to Buy |
 | `.split` | Text on one side, a picture or a list on the other. `--flip`, `--even`, `--plan`, `--faq` |
 | `.gallery` | A grid of rounded pictures, `--3` or `--4` across |
 | `.ticks` | A list with round lime markers |

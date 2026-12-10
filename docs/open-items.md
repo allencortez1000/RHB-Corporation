@@ -17,15 +17,15 @@ Each of these shows on the site as a lime box reading `[KULANG: …]`. The text 
 | Current price list of each subdivision | `price list ng` | Each subdivision page | 3 |
 | Real photographs of D’Landsource Ville | `totoong larawan ng` | Its page | 1 |
 | Which project the Joyce model is built in | `saang project itinatayo ang Joyce` | House Models | 1 |
-| Financing accepted: Pag-IBIG, bank, in-house | `financing na tinatanggap` | How to Buy | 1 |
-| List of requirements for buying | `listahan ng requirements sa pagbili` | How to Buy | 1 |
 | DHSUD registration of the developer | `DHSUD registration ng developer` | About | 1 |
 | Legal review by the client or their lawyer | `legal review ng client` | Privacy Policy, Terms of Use | 1 |
-| | | **Total** | **21** |
+| | | **Total** | **19** |
 
-The build's summary line says 21.
+The build's summary line says 19.
 
 Filled since, both on 10 December 2026: the SEC registration number (About), from the company profile the owner supplied that day; and the office hours, Monday to Saturday from 9 a.m. to 5 p.m. (the footer, About and Contact), which the owner gave the same day.
+
+Taken off the same day, at the owner's word: the accepted financing and the list of requirements on How to Buy. The page now tells the visitor to ask the marketing team about both, with the phone, email and Messenger.
 
 The Home hero is the front of the company's office, the RHBC Corporate Building in Orion, which the owner confirmed on 10 December 2026 (`hero-facade`, supplied 9 December 2026 as "Modern Rabino Office Building Facade.png"). Whether it is a photograph of the real building or a render is not confirmed. It carried a placeholder asking that, which the owner had taken off the same day, so the picture now shows with no label; the question stays open. The 3D animation of the same building follows it ([build-story.md](build-story.md)), labelled "3D animation". One thing to ask the client about the animation: the sign on the animated building shows a red square with a white mark, as the old picture did, not the three roofs and leaf of the logo in the header. If the real sign carries the logo, the animation should too.
 
