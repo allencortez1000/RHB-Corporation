@@ -1,6 +1,6 @@
 # Pages
 
-What is on each page, in the order a visitor sees it. There are thirteen.
+What is on each page, in the order a visitor sees it. There are fifteen.
 
 Placeholders are named where they appear. The full list is in [open-items.md](open-items.md).
 
@@ -25,7 +25,7 @@ Placeholders are named where they appear. The full list is in [open-items.md](op
 ## On every page
 
 - **Logo entrance.** On the first page of a visit, the logo draws itself on a covering screen, then flies into the header. See [behaviour.md](behaviour.md).
-- **Header.** The logo, cut out with nothing behind it but a soft white glow along its outline, on the left. From 960 pixels wide: Projects (with a dropdown of the three subdivisions), House Models, How to Buy and About on a green pill, and a red "Book a site visit" button. Below 960: a green Menu button that opens a full-screen green menu, with Messenger and Call buttons at its foot. The header is clear at the top of the page, so the first photograph runs under it, and turns white once the page scrolls. It slides away while scrolling down and returns when scrolling up.
+- **Header.** The logo, cut out with nothing behind it but a soft white glow along its outline, on the left. From 960 pixels wide: Projects (with a dropdown of the five subdivisions), House Models, How to Buy and About on a green pill, and a red "Book a site visit" button. Below 960: a green Menu button that opens a full-screen green menu, with Messenger and Call buttons at its foot. The header is clear at the top of the page, so the first photograph runs under it, and turns white once the page scrolls. It slides away while scrolling down and returns when scrolling up.
 - **Heading of most pages.** Projects, House Models, How to Buy, About and Contact open the way Home does: a photograph across the full width, the ridge line of the hills at its foot, and a green panel rising into it with the breadcrumb, the heading and the introduction. Some add a white card on the right. See [design-system.md](design-system.md).
 - **Footer.** The footer is the page's closing call to action:
   1. A photograph under a flat green tint, with the heading "Come see it for yourself." arriving word by word, the office phone and a Messenger link on the left, and a short "Book a site visit" form on a white card on the right (name, mobile number, what you would like to see, consent).
@@ -40,39 +40,41 @@ Placeholders are named where they appear. The full list is in [open-items.md](op
 Title: "Rabino Home Builders Corporation | Property Developer in Bataan"
 
 1. **Hero.** The front of the office building fills the first screen, under the clear header. On it, in white at the lower left: the headline "Turning dreams into possibilities.", a one-sentence introduction, and the buttons "Book a site visit" and "View projects"; on desktop, "From plan to building ↓" at the lower right leads to the story.
-2. **The building story.** A 3D animation of the same building, labelled "3D animation", that plays as the page scrolls: the floor plan, walls only, draws itself, the walls rise, the materials appear, and it ends on the front of the building ([build-story.md](build-story.md)). Six panels on the way, words straight on the animation: (1) "From plan to building. Every building starts as a plan."; (2) "Since 2014. Built on solid ground." with a link down to the About band; (3) the three numbers 2014, 2020 and 120, counting up; (4) "Our communities": the three subdivisions with their place and lot size, each a link to its page, and a link down to the projects; (5) "Four steps, in order." with the four step titles; (6) "Come see it for yourself." with a button down to the form in the footer. Still versions show the finished building with panel 1 only.
+2. **The building story.** A 3D animation of the same building, labelled "3D animation", that plays as the page scrolls: the floor plan, walls only, draws itself, the walls rise, the materials appear, and it ends on the front of the building ([build-story.md](build-story.md)). Six panels on the way, words straight on the animation: (1) "From plan to building. Every building starts as a plan."; (2) "Since 2014. Built on solid ground." with a link down to the About band; (3) the three numbers 2014, 2020 and 120, counting up; (4) "Our communities": the five subdivisions with their place and, where known, lot size, each a link to its page, and a link down to the projects; (5) "Four steps, in order." with the four step titles; (6) "Come see it for yourself." with a button down to the form in the footer. Still versions show the finished building with panel 1 only.
 3. **Ticker.** One moving line of project names and places on green.
 4. **Facts band.** A photograph of palms under a lime tint with three numbers that count up: 2014 (started as a single proprietorship), 2020 (became a corporation), 120 (employees).
-5. **Projects, "Our communities."** On green, three cards, one per subdivision: a picture with its label, the name, the place, the lot types and areas, and a link. "See all projects" follows.
+5. **Projects, "Our communities."** On green, five cards, one per subdivision, three to a row: a picture with its label, the name, the place, the lot types and areas where known, and a link. Amica North Residences has no picture yet, so its card shows a placeholder in the picture's place. "See all projects" follows.
 6. **House model, "Meet Joyce."** Two photographs, four figures (69 sqm floor area, 80 sqm lot area, 2 bedrooms, 2 toilet and bath), the two total prices, and a link to House Models.
-7. **About band.** A full-width photograph of the Amica Residences sign with a green panel rising into its lower edge: "In business since 2014.", a short paragraph, and a link to About.
+7. **About band.** A full-width photograph of the Amica Residences 2 sign with a green panel rising into its lower edge: "In business since 2014.", a short paragraph, and a link to About.
 8. **How to buy, "Four steps, in order."** The four steps in green circles, joined by a dashed path that draws itself as they enter the screen, and a link to How to Buy.
 
 ## Projects
 
 Title: "Projects in Bagac and Orion, Bataan | Rabino Home Builders"
 
-1. **Heading.** A photograph of an entrance gate at a Rabino development, "Three subdivisions in Bataan." with an introduction, and a white card with a facts list: 3 subdivisions, the towns, the lot types, the developer.
-2. **Three rows**, one per subdivision, alternating sides: a picture with its label, and a green plate with the name, place, lot types, lot area, and the DHSUD License to Sell number, still a placeholder for Amica Residences Bataan.
+1. **Heading.** A photograph of the Amica Residences 2 sign, "Subdivisions in Bagac and Orion." with the introduction "Three in Bagac and two in Orion, each with its own page.", and a white card with a facts list: the number of subdivisions (counted from `PROJECTS`), the towns, the developer.
+2. **Five rows**, one per subdivision, alternating sides: a picture with its label, and a green plate with the name, place, lot types, lot area, and the DHSUD License to Sell number (two for Amica North Residences). Placeholders stand where these are not known: the License to Sell of Amica Residences Bataan, the lots of Amica Residences 2 and Amica North Residences, and the picture of Amica North Residences.
 
 ## A subdivision page
 
 One page per entry in `PROJECTS`, all from `src/pages/ProjectPage.jsx`.
 
 1. **Heading.** On green: place, name, an introduction, and "Book a site visit". The button opens the Contact form with this subdivision already chosen. Beside the text, the project's picture with its label.
-2. **The project at a glance.** A white card over the heading's lower edge: location, lot types, lot area, price and terms (placeholder), status (placeholder). When the project's only picture is its site plan, this card stands beside the text in the picture's place instead, so the plan is shown once, further down.
-3. **Site development plan, "Where the lots are."** The plan as published by the developer, with a link to open it at full size.
+2. **The project at a glance.** A white card over the heading's lower edge: location, lot types, lot area, price and terms (placeholder), status (placeholder), and a placeholder line for the site plan or the photographs when the project has none. When the project has no photograph (its only picture is its site plan, or it has no picture yet), this card stands beside the text in the picture's place instead.
+3. **Site development plan, "Where the lots are."** Only when there is a plan: the plan as published by the developer, with a link to open it at full size.
 4. **Pictures.** Only when the project has an extra picture with text.
 5. **Nearby, "What is close by."** Only when travel times are known.
-6. **Paying for a lot, "Reserve, then pay monthly."** How lots are paid for in general, the current price list (placeholder), and a box with the DHSUD License to Sell and Certificate of Registration numbers and a note that both come from DHSUD Region 3. Amica Residences Bataan's box still holds placeholders.
+6. **Paying for a lot, "Reserve, then pay monthly."** How lots are paid for in general, the current price list (placeholder), and a box with the DHSUD License to Sell and Certificate of Registration numbers and the note "Issued by DHSUD Region 3." Amica Residences Bataan's box still holds placeholders.
 
-How the three differ today:
+How the five differ today:
 
-| | Picture in the heading | Extra picture | Nearby |
-|---|---|---|---|
-| Amica Residences Orion | The entrance, labelled "3D render" | None | None |
-| Amica Residences Bataan | Aerial photograph of the land, labelled "Actual photo" | "The planned entrance.", a 3D render | Six places, 12 to 25 minutes |
-| D’Landsource Ville | None. Its only picture is the site plan, so the facts card stands in its place and carries a "Photographs" placeholder | None | None |
+| | Picture in the heading | Site plan | Extra picture | Nearby |
+|---|---|---|---|---|
+| Amica Residences Orion | The entrance, labelled "3D render" | Yes | None | None |
+| Amica Residences 2 | Its gate and sign, labelled "Actual photo" | Placeholder | "At the entrance.", a photograph of its sign | None |
+| Amica Residences Bataan | Aerial photograph of the land, labelled "Actual photo" | Yes | "The planned entrance.", a 3D render | Six places, 12 to 25 minutes |
+| Amica North Residences | None, so the facts card stands in its place and carries "Photographs" and "Site plan" placeholders | Placeholder | None | None |
+| D’Landsource Ville | None. Its only picture is the site plan, so the facts card stands in its place and carries a "Photographs" placeholder | Yes | None | None |
 
 ## House Models
 
@@ -98,9 +100,9 @@ Title: "How to Buy a Lot or House | Rabino Home Builders Corporation"
 
 Title: "About Rabino Home Builders Corporation | Orion, Bataan"
 
-1. **Heading.** A photograph of the Amica Residences sign, "In business since 2014." and an introduction.
+1. **Heading.** A photograph of the Amica Residences 2 sign, "In business since 2014." and an introduction.
 2. **The company, "From one owner to a corporation."** A three-line timeline: 2014, 2020, and 120 employees.
-3. **What we do, "Land and homes."** The three subdivisions and the Joyce model, each with a link.
+3. **What we do, "Land and homes."** The five subdivisions and the Joyce model, each with a link, three to a row.
 4. **The office, "Find us in Orion."** The address of the RHBC Corporate Building, the office hours, a Google Maps link, and a box with the registrations: the SEC registration number, CS202006720, and the DHSUD registration (placeholder).
 
 ## Contact

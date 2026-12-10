@@ -80,17 +80,17 @@ Fields of one `PROJECTS` entry:
 |---|---|
 | `slug` | Folder name and address: `projects/<slug>/` |
 | `name` | Display name |
-| `place`, `size` | Short forms for the communities panel of the building story on Home: the barangay and town, and the lot area (`Sabatan, Orion`, `100 sqm`) |
+| `place`, `size` | Short forms for the communities panel of the building story on Home: the barangay and town, and the lot area (`Sabatan, Orion`, `100 sqm`). `size` is `null` when the lot area is not known, and the panel leaves it out |
 | `where`, `town` | Full location line, and the town alone (used in structured data) |
-| `lotTypes`, `lotArea` | Shown in the facts list |
-| `dhsud` | Optional. `lts` and `cr`, the DHSUD License to Sell and Certificate of Registration numbers, shown on its row on Projects and on its page. Without it both show placeholders |
+| `lotTypes`, `lotArea` | Shown in the facts list. `null` when not known: the facts list and the row on Projects show a placeholder, and the card on Home and the list on About leave the lots out |
+| `dhsud` | Optional. `lts` and `cr`, the DHSUD License to Sell and Certificate of Registration numbers, shown on its row on Projects and on its page. `lts` is a list when there is more than one License to Sell: the label then reads "Licenses to Sell" and the numbers are joined by "and". Without `dhsud` both show placeholders |
 | `title`, `desc`, `intro` | Browser title, search description, and the opening paragraph on its page |
-| `card` | The picture on its card on Home, on its row on Projects, and in the heading of its page: `img`, `alt`, `tag` (the label on the picture, such as "Actual photo" or "3D render"). `plan: true` says the picture is a site plan and not a photograph |
-| `plan` | The site development plan: `img`, `alt` |
-| `more` | `null`, or one extra picture with text: `img`, `alt`, `tag`, `title`, `text` |
+| `card` | The picture on its card on Home, on its row on Projects, and in the heading of its page: `img`, `alt`, `tag` (the label on the picture, such as "Actual photo" or "3D render"), and optionally `srcset`, a list of `[file, width]` pairs when the picture comes in more than one size. `plan: true` says the picture is a site plan and not a photograph. `null` when there is no picture yet |
+| `plan` | The site development plan: `img`, `alt`. `null` when there is none yet: the plan section is left out and the facts list gains a "Site plan" line holding a placeholder |
+| `more` | `null`, or one extra picture with text: `img`, `alt`, `tag`, `title`, `text`, and optionally `srcset` as in `card` |
 | `near` | Optional. A list of `[place, minutes]` pairs for the "What is close by" section |
 
-`card.plan: true` changes the project's page: the heading has no photograph, the facts card stands in its place beside the heading text, and the facts list gains a "Photographs" line holding a placeholder. On Home the plan is shown whole on its card instead of cropped.
+`card.plan: true` changes the project's page: the heading has no photograph, the facts card stands in its place beside the heading text, and the facts list gains a "Photographs" line holding a placeholder. On Home the plan is shown whole on its card instead of cropped. `card: null` changes the page in the same way, and the card on Home and the row on Projects show a placeholder where the picture would be.
 
 ## Small parts: `src/components/ui.jsx`
 
@@ -161,7 +161,7 @@ Shared pieces in `components/sections.jsx`: `PhotoBand` draws the photograph hea
 5. Warns in the terminal about a title over 65 characters or a description over 165 (`LONG …`), and about two pages sharing one (`DUPLICATE …`).
 6. Writes `KULANG.md` in the project root, and prints the summary line.
 
-The summary line reads: `wrote 13 pages, sitemap.xml (11 URLs), robots.txt, KULANG.md (23 placeholders)`. The 3D work is not part of this site.
+The summary line reads: `wrote 15 pages, sitemap.xml (13 URLs), robots.txt, KULANG.md (28 placeholders)`. The 3D work is not part of this site.
 
 The build is repeatable: run twice on the same inputs, it writes the same files.
 

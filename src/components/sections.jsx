@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { JOYCE, STEPS, TICKER } from '../data/facts.js';
 import { cx, useLinks } from '../lib/links.jsx';
-import { Crumbs, Go, Icon, Img, K, R, Ridge, RiseNow, Words } from './ui.jsx';
+import { Crumbs, Go, Icon, Img, K, R, Ridge, RiseNow, Words, nos } from './ui.jsx';
 
 // A photograph band: the photograph full bleed with the ridge line at its foot, and a green panel with the heading
 // rising out of the ground into it. Used for the Home hero, the heading of most inner pages, and a band on Home.
@@ -45,27 +45,37 @@ export function Ticker() {
   const items = TICKER.map((t, i) => <li key={i} className={i % 2 ? 'is-outline' : undefined}><Icon.ridge /><span>{t}</span></li>);
   return (
     <section ref={ref} className={cx('ticker on-dark', paused && 'is-paused')} aria-label="Projects and places">
-      <p className="sr-only">Amica Residences Orion in Sabatan, Orion. Amica Residences Bataan in Parang, Bagac. D’Landsource Ville in Nag-ilog, Bagac. The Joyce house model. Inner, corner and commercial lots. Based in Orion, Bataan. In business since 2014.</p>
-      <div className="ticker__track" aria-hidden="true"><ul>{items}</ul><ul>{items}</ul></div>
+      <p className="sr-only">Amica Residences Orion in Sabatan, Orion. Amica Residences 2 in Daang Pare, Orion. Amica Residences Bataan in Parang, Bagac. Amica North Residences in Atilano Ricardo, Bagac. D’Landsource Ville in Nag-ilog, Bagac. The Joyce house model. Inner, corner and commercial lots. Based in Orion, Bataan. In business since 2014.</p>
+      {/* --n sets the time of one pass, so the line keeps its speed when words are added */}
+      <div className="ticker__track" aria-hidden="true" style={{ '--n': TICKER.length }}><ul>{items}</ul><ul>{items}</ul></div>
     </section>
   );
 }
 
+// A project's picture on its card and its row, with its label. A project with no picture yet shows a placeholder.
+function ProjectPic({ x, sizes }) {
+  if (!x.card) return <div className="frame frame--43 frame--none"><K what={`totoong larawan ng ${x.name}`} /></div>;
+  return (
+    <>
+      <div className={cx('frame frame--43', x.card.plan && 'frame--plan')}>
+        <Img file={x.card.img} srcset={x.card.srcset} alt={x.card.alt} sizes={sizes} />
+      </div>
+      <span className="tag">{x.card.tag}</span>
+    </>
+  );
+}
+
 // A project card on Home: the picture, the name and the facts. The whole card is the link.
+// While its lots are not known the card leaves that line out; its own page shows the placeholders.
 export function ProjectCard({ x, i }) {
   const { page } = useLinks();
   return (
     <R as="li" className="pcard" delay={i * 100}>
-      <figure className="pcard__media">
-        <div className={cx('frame frame--43', x.card.plan && 'frame--plan')}>
-          <Img file={x.card.img} alt={x.card.alt} sizes="(min-width: 900px) 30vw, 100vw" />
-        </div>
-        <span className="tag">{x.card.tag}</span>
-      </figure>
+      <figure className="pcard__media"><ProjectPic x={x} sizes="(min-width: 900px) 30vw, 100vw" /></figure>
       <div className="pcard__body">
         <h3 className="pcard__name">{x.name}</h3>
         <p className="pcard__where"><Icon.pin />{x.where}</p>
-        <p className="pcard__lots">{x.lotTypes}: {x.lotArea}.</p>
+        {x.lotTypes && <p className="pcard__lots">{x.lotTypes}: {x.lotArea}.</p>}
         <Go to={page('projects/' + x.slug)}>See {x.name}</Go>
       </div>
     </R>
@@ -77,19 +87,14 @@ export function ProjectRow({ x, i }) {
   const { page } = useLinks();
   return (
     <article className={cx('prow', i % 2 && 'prow--flip')}>
-      <R as="figure" kind="cover" className="prow__media">
-        <div className={cx('frame frame--43', x.card.plan && 'frame--plan')}>
-          <Img file={x.card.img} alt={x.card.alt} sizes="(min-width: 900px) 56vw, 100vw" />
-        </div>
-        <span className="tag">{x.card.tag}</span>
-      </R>
+      <R as="figure" kind="cover" className="prow__media"><ProjectPic x={x} sizes="(min-width: 900px) 56vw, 100vw" /></R>
       <R className="prow__plate on-dark" delay={120}>
         <h2 className="prow__name">{x.name}</h2>
         <p className="prow__where"><Icon.pin />{x.where}</p>
         <dl className="spec">
-          <div><dt>Lot types</dt><dd>{x.lotTypes}</dd></div>
-          <div><dt>Lot area</dt><dd>{x.lotArea}</dd></div>
-          <div><dt>DHSUD License to Sell</dt><dd>{x.dhsud ? `No. ${x.dhsud.lts}` : <K what={`DHSUD License to Sell No. ng ${x.name}`} />}</dd></div>
+          <div><dt>Lot types</dt><dd>{x.lotTypes || <K what={`lot types ng ${x.name}`} />}</dd></div>
+          <div><dt>Lot area</dt><dd>{x.lotArea || <K what={`lot area ng ${x.name}`} />}</dd></div>
+          <div><dt>DHSUD {Array.isArray(x.dhsud?.lts) ? 'Licenses' : 'License'} to Sell</dt><dd>{x.dhsud ? nos(x.dhsud.lts) : <K what={`DHSUD License to Sell No. ng ${x.name}`} />}</dd></div>
         </dl>
         <Go to={page('projects/' + x.slug)}>See {x.name}</Go>
       </R>

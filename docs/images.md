@@ -82,10 +82,10 @@ Photographs:
 | File | Shows | Used |
 |---|---|---|
 | `hero-facade-1672.jpg`, `-960.jpg`, `-phone.jpg` | The front of the company's office, the RHBC Corporate Building in Orion: three storeys, glass balconies, the company's sign above the entrance, no cars. From `client-photos/office/Modern Rabino Office Building Facade.png`, supplied 9 December 2026, as supplied (no tone). `-phone` is its middle 784 pixels, centred on the sign and the entrance, for screens taller than 4:5, which show only the middle (139 KB instead of 272). Not confirmed to be a photograph rather than a render; shown with no label at the owner's request | The Home hero |
-| `hero-entrance-1600.jpg`, `-960.jpg` | An entrance gate and steel sign | Projects heading |
+| `hero-entrance-1600.jpg`, `-960.jpg` | The entrance of Amica Residences 2: its gate, and its sign, which reads "Amica Residences 2" | Amica Residences 2: its card on Home, its row on Projects and the heading of its page |
 | `hero-house-1536.jpg`, `-960.jpg` | A finished two-storey house from its courtyard | House Models heading |
 | `hero-interior-1600.jpg`, `-960.jpg` | Living area and stairs | How to Buy heading |
-| `hero-signage-1600.jpg`, `-960.jpg` | A steel-letter sign with planting | Home, the About band. About heading. Also the photograph in the sharing picture |
+| `hero-signage-1600.jpg`, `-960.jpg` | The steel letters of the Amica Residences 2 sign, with planting | Home, the About band. About heading. Projects heading. "At the entrance." on the page of Amica Residences 2. Also the photograph in the sharing picture |
 | `facts-palms.jpg` | Palm crowns from above | Home, behind the facts band, under a lime tint |
 | `footer-aerial.jpg` | Land from the air (the same crop as `amica-bataan-aerial.jpg`, more compressed) | Behind the footer, under a green tint. Contact heading |
 | `bagac-land-aerial.jpg` | Tree-covered land in Bagac with hills behind | Home, behind the steps, under a mist tint. Thank you. Behind the footer on phones |

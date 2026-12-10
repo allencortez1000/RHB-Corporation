@@ -38,7 +38,7 @@ function Dropdown({ label, href, current, here }) {
         </button>
       )}
       <div className="dd__panel" id="dd-projects">
-        <a className="dd__all" href={page('projects')}><strong>All projects</strong><span>The three subdivisions, side by side</span></a>
+        <a className="dd__all" href={page('projects')}><strong>All projects</strong><span>The subdivisions, side by side</span></a>
         <ul className="dd__list">
           {PROJECTS.map(x => (
             <li key={x.slug}><a href={page('projects/' + x.slug)} aria-current={here('projects/' + x.slug)}><strong>{x.name}</strong><span>{x.where}</span></a></li>

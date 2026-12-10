@@ -8,8 +8,8 @@ export default function About() {
   return (
     <>
       <PhotoBand id="about-h" crumbs={[['About', 'about']]} title="In business since 2014." eager
-        pic={{ file: 'hero-signage-1600.jpg', srcset: [['hero-signage-960.jpg', 960], ['hero-signage-1600.jpg', 1600]], alt: 'Steel letters of a sign set among planting at a Rabino development', tag: 'Actual photo' }}>
-        <p className="lede">{F.name} is a property developer in Bataan, with its office in Orion. It sells lots in three subdivisions in Bagac and Orion and builds the Joyce house model.</p>
+        pic={{ file: 'hero-signage-1600.jpg', srcset: [['hero-signage-960.jpg', 960], ['hero-signage-1600.jpg', 1600]], alt: 'The steel letters of the Amica Residences 2 sign, among planting at its entrance', tag: 'Actual photo' }}>
+        <p className="lede">{F.name} is a property developer in Bataan, with its office in Orion. It sells lots in its subdivisions in Bagac and Orion and builds the Joyce house model.</p>
       </PhotoBand>
 
       <section className="section section--mist" aria-labelledby="co-h">
@@ -31,14 +31,14 @@ export default function About() {
           <header className="section__head lead-right">
             <p className="eyebrow">What we do</p>
             <Words as="h2" id="do-h" text="Land and homes." />
-            <R as="p" className="lede" delay={80}>Lots in three subdivisions, and one house model.</R>
+            <R as="p" className="lede" delay={80}>Lots in Bagac and Orion, and one house model.</R>
           </header>
           <ul className="dolist">
             {PROJECTS.map((x, i) => (
               <R as="li" key={x.slug} delay={i * 80}>
                 <span className="dolist__k">Subdivision</span>
                 <h3>{x.name}</h3>
-                <p>{x.where}. {x.lotTypes}.</p>
+                <p>{x.where}.{x.lotTypes && ` ${x.lotTypes}.`}</p>
                 <Go to={page('projects/' + x.slug)}>See {x.name}</Go>
               </R>
             ))}

@@ -93,6 +93,9 @@ export const Street = () => (
 export const Address = () => <><Street />,<br />{F.town}, {F.province} {F.zip}</>;
 export const Email = () => <>rabinobuildersmrktng.<wbr />bataan<wbr />@gmail.com</>;
 
+// A licence number, or a list of them: "No. 0001404 and No. 0001405".   keeps each number with its "No.".
+export const nos = v => [].concat(v).map(n => 'No. ' + n).join(' and ');
+
 /* ---------- placeholders ---------- */
 // A fact that is not known is never guessed: it shows as a visible box, and the build lists it in KULANG.md.
 // One list for the whole build, even when the server bundle splits this module into several chunks.

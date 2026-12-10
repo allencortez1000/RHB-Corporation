@@ -1,6 +1,6 @@
 # Rabino Home Builders Corporation: website
 
-The website of Rabino Home Builders Corporation, a property developer in Orion, Bataan, Philippines: its three subdivisions in Bagac and Orion, the Joyce house model, how to buy, and a form to book a site visit.
+The website of Rabino Home Builders Corporation, a property developer in Orion, Bataan, Philippines: its subdivisions in Bagac and Orion, the Joyce house model, how to buy, and a form to book a site visit.
 
 Written in React and built with Vite into a static site. Every page is rendered to finished HTML at build time, so search engines, link previews and visitors without JavaScript all get the full content; React then takes over in the browser for the animations, the menus and the form.
 

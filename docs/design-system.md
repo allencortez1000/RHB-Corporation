@@ -134,7 +134,7 @@ Class names, grouped by where they are used. The context classes come first, bec
 | `.link` | A link inside text: a lime underline that rises into a highlight |
 | `.tag` | The white label on a picture that says what it is: "Actual photo", "3D render", "Site plan" |
 | `.kulang` | A visible placeholder |
-| `.frame` | A rounded box that crops a picture to a ratio: `--43`, `--34`, `--1610`. `--plan` shows a whole site plan on white |
+| `.frame` | A rounded box that crops a picture to a ratio: `--43`, `--34`, `--1610`. `--plan` shows a whole site plan on white. `--none` holds a placeholder in the middle while a project has no picture |
 | `.ridge` | The ridge line of the hills, drawn by the `Ridge` component |
 
 **Site chrome**
@@ -170,7 +170,7 @@ Built by the `PhotoBand` component in `src/components/sections.jsx`:
 |---|---|
 | `.ticker` | The moving line of names, on green |
 | `.facts`, `.fact` | The band of three large numbers, in sunlight: a photograph of palms under a lime tint |
-| `.pcards`, `.pcard` | The three project cards on the green band. The whole card is the link |
+| `.pcards`, `.pcard` | The project cards on the green band, three to a row from 900 pixels wide. The whole card is the link |
 | `.model`, `.stats`, `.prices` | The house model feature |
 | `.steps`, `.step` | The four steps in green circles, joined by a dashed path |
 
@@ -190,7 +190,7 @@ Built by the `PhotoBand` component in `src/components/sections.jsx`:
 | `.ticks` | A list with round lime markers |
 | `.price`, `.price-cards` | The price table, and the cards that replace it on narrow screens |
 | `.timeline` | The company timeline on About |
-| `.dolist` | The four cards under "Land and homes." on About |
+| `.dolist` | The cards under "Land and homes." on About, one per subdivision and one for Joyce, three to a row from 1000 pixels wide |
 | `.faq` | Questions that open and close, built on `<details>` |
 | `.legal` | The two-column legal layout |
 | `.contact-grid`, `.contact-card` | The Contact page |

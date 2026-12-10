@@ -65,7 +65,7 @@ There is deliberately no review or rating data and no price data for lots, becau
 
 ## Sitemap and robots
 
-`site/sitemap.xml` lists the eleven pages that are not `noindex`: Home, Projects, the three subdivisions, House Models, How to Buy, About, Contact, Privacy Policy and Terms of Use. Each carries the date in `TODAY` as its last change, which is a fixed text in `src/data/facts.js`.
+`site/sitemap.xml` lists the thirteen pages that are not `noindex`: Home, Projects, the five subdivisions, House Models, How to Buy, About, Contact, Privacy Policy and Terms of Use. Each carries the date in `TODAY` as its last change, which is a fixed text in `src/data/facts.js`.
 
 `site/robots.txt` allows everything and points to the sitemap.
 

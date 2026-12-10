@@ -119,7 +119,7 @@ In `src/components/Footer.jsx`. Shows the fixed bar of Message, Call and Site vi
 | Name | Yes | Yes | At least 2 characters |
 | Mobile number | Yes | Yes | At least 10 digits |
 | Email | No | Optional | If given, must look like an email address |
-| What would you like to see? | Yes | Yes | A list: "Not sure yet", the three subdivisions, the Joyce house model |
+| What would you like to see? | Yes | Yes | A list: "Not sure yet", the subdivisions (one choice each, from `PROJECTS`), the Joyce house model |
 | Preferred date | No | Optional | None |
 | Message | No | Optional | None |
 | Consent | Yes | Yes | Must be ticked |

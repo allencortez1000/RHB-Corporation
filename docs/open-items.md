@@ -12,16 +12,18 @@ Each of these shows on the site as a lime box reading `[KULANG: …]`. The text 
 |---|---|---|---|
 | DHSUD License to Sell number of Amica Residences Bataan | `DHSUD License to Sell No. ng` | Projects, and its page | 1 |
 | Certificate of Registration number of Amica Residences Bataan | `Certificate of Registration No. ng` | Its page | 1 |
-| Current price and payment terms of each subdivision | `kasalukuyang presyo at hulog ng` | Each subdivision page | 3 |
-| Development status of each subdivision | `status ng development ng` | Each subdivision page | 3 |
-| Current price list of each subdivision | `price list ng` | Each subdivision page | 3 |
-| Real photographs of D’Landsource Ville | `totoong larawan ng` | Its page | 1 |
+| Current price and payment terms of each subdivision | `kasalukuyang presyo at hulog ng` | Each subdivision page | 5 |
+| Development status of each subdivision | `status ng development ng` | Each subdivision page | 5 |
+| Current price list of each subdivision | `price list ng` | Each subdivision page | 5 |
+| Lot types and lot area of Amica Residences 2 and Amica North Residences | `lot types ng`, `lot area ng` | Projects, and their pages | 4 |
+| Site development plan of Amica Residences 2 and Amica North Residences | `site development plan ng` | Their pages | 2 |
+| Real photographs of D’Landsource Ville and Amica North Residences | `totoong larawan ng` | Their pages; for Amica North Residences also its card on Home and its row on Projects | 2 |
 | Which project the Joyce model is built in | `saang project itinatayo ang Joyce` | House Models | 1 |
 | DHSUD registration of the developer | `DHSUD registration ng developer` | About | 1 |
 | Legal review by the client or their lawyer | `legal review ng client` | Privacy Policy, Terms of Use | 1 |
-| | | **Total** | **15** |
+| | | **Total** | **28** |
 
-The build's summary line says 15.
+The build's summary line says 28. It rose from 15 on 10 December 2026, when Amica Residences 2 and Amica North Residences were added: their pages carry placeholders for everything the DHSUD certificates did not give.
 
 Filled since, both on 10 December 2026: the SEC registration number (About), from the company profile the owner supplied that day; and the office hours, Monday to Saturday from 9 a.m. to 5 p.m. (the footer, About and Contact), which the owner gave the same day.
 
@@ -35,7 +37,7 @@ How to fill one in is in [content-guide.md](content-guide.md). If a line turns o
 
 ## 2. Shown on the site, still to be confirmed by the client
 
-The company profile and the 2026 business permit, supplied on 10 December 2026, give the office as the RHBC Corporate Building in Orion. The owner confirmed the same day that the office is now there, and that it is the building in the Home hero, so the site gives that address instead of the earlier office in Pilar. The two documents also give different phone numbers and a different email from the ones on the site. The site keeps its number and email until the owner says which to show; the places to change are listed in [content-guide.md](content-guide.md). The profile also lists six projects where the site has three: Amica Residences 1 and 2, Amica Residences Parang, Amica North Residences, D Landsource Ville and Amica Coast. How they match the site's three is a question for the client. The DHSUD certificates shown the same day place Amica North Residences in Brgy. Atilano Ricardo, Bagac, and Amica Residences 2 in Brgy. Daan Pare, Orion; neither has a page. None of them is for a project in Brgy. Parang under the name Amica Residences Bataan, so that project's numbers are still missing.
+The company profile and the 2026 business permit, supplied on 10 December 2026, give the office as the RHBC Corporate Building in Orion. The owner confirmed the same day that the office is now there, and that it is the building in the Home hero, so the site gives that address instead of the earlier office in Pilar. The two documents also give different phone numbers and a different email from the ones on the site. The site keeps its number and email until the owner says which to show; the places to change are listed in [content-guide.md](content-guide.md). The profile also lists six projects: Amica Residences 1 and 2, Amica Residences Parang, Amica North Residences, D Landsource Ville and Amica Coast. The DHSUD certificates shown the same day place Amica Residences 2 in Brgy. Daan Pare, Orion, and Amica North Residences in Brgy. Atilano Ricardo, Bagac. At the owner's word both were added the same day, so the site now shows five subdivisions. Their pages give only the location and the DHSUD numbers; the rest is placeholders. The certificates spell the barangay "Daan Pare"; the site writes "Daang Pare", as in the office's address. Still to ask the client: whether "Amica Residences 1" is Amica Residences Orion and "Amica Residences Parang" is the site's Amica Residences Bataan, as seems likely; and what Amica Coast is. None of the certificates is for a project in Brgy. Parang under the name Amica Residences Bataan, so that project's numbers are still missing.
 
 Every fact on the site was taken from the company's own published material and approved by the owner. The client has not yet confirmed the pages line by line. The list of what to put in front of them is in section B of `KULANG.md`.
 
@@ -59,10 +61,10 @@ Design decisions the owner may still want to revisit:
 
 - No testimonials and no team section. Neither will be written without real content.
 - No photographs of the office or of people, and no video.
-- Amica Residences Orion and D’Landsource Ville have no photographs, only a render and site plans.
+- Amica Residences Orion and D’Landsource Ville have no photographs, only a render and site plans. Amica North Residences has no picture of any kind, and neither it nor Amica Residences 2 has a site plan on the site.
+- Amica Coast, named in the company profile, has no page: where it is, and whether it is a subdivision, is not known.
 - One house model only.
 - Five questions on How to Buy, which is all the published material could answer.
-- The photographs of the entrance gate and the steel-letter sign (the Projects heading, the About band on Home and the About heading) show a development that has no page of its own. Whether it should have one is a question for the client.
 
 More detail is in section C of `KULANG.md`.
 

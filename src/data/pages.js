@@ -34,7 +34,7 @@ export const PAGES = [
     path: 'projects/index.html', module: 'src/pages/ProjectsIndex.jsx', load: () => import('../pages/ProjectsIndex.jsx').then(m => m.default),
     section: 'projects', crumbs: [['Projects', 'projects']],
     title: 'Projects in Bagac and Orion, Bataan | Rabino Home Builders',
-    desc: 'Three subdivisions by Rabino Home Builders Corporation: Amica Residences Orion, Amica Residences Bataan and D’Landsource Ville, in Bagac and Orion, Bataan.',
+    desc: 'The subdivisions of Rabino Home Builders Corporation in Bagac and Orion, Bataan: where each one is, its lots and licences, and how to book a site visit.',
   },
   ...PROJECTS.map(x => ({
     path: `projects/${x.slug}/index.html`, module: 'src/pages/ProjectPage.jsx', load: () => import('../pages/ProjectPage.jsx').then(m => m.default),

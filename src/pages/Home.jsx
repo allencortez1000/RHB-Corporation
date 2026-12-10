@@ -31,7 +31,7 @@ export default function Home() {
           <header className="section__head">
             <p className="eyebrow">Projects</p>
             <Words as="h2" id="comm-h" text="Our communities." />
-            <R as="p" className="lede" delay={80}>Three subdivisions in Bagac and Orion, Bataan.</R>
+            <R as="p" className="lede" delay={80}>In Bagac and Orion, Bataan.</R>
           </header>
           <ul className="pcards">{PROJECTS.map((x, i) => <ProjectCard key={x.slug} x={x} i={i} />)}</ul>
           <p className="section__more"><Go to={page('projects')}>See all projects</Go></p>
@@ -69,7 +69,7 @@ export default function Home() {
       </section>
 
       <PhotoBand cls="pband--band" anchor="story" h="h2" id="band-h" eyebrow="About the company" title="In business since 2014."
-        pic={{ file: 'hero-signage-1600.jpg', srcset: [['hero-signage-960.jpg', 960], ['hero-signage-1600.jpg', 1600]], alt: 'Steel letters of a sign set among planting at a Rabino development', tag: 'Actual photo' }}>
+        pic={{ file: 'hero-signage-1600.jpg', srcset: [['hero-signage-960.jpg', 960], ['hero-signage-1600.jpg', 1600]], alt: 'The steel letters of the Amica Residences 2 sign, among planting at its entrance', tag: 'Actual photo' }}>
         <p>{F.name} started in 2014 as a single proprietorship and became a corporation in 2020. Today it has 120 employees, and its office is the RHBC Corporate Building in Orion, Bataan.</p>
         <p><Go to={page('about')}>About the company</Go></p>
       </PhotoBand>

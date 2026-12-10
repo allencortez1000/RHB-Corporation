@@ -51,18 +51,12 @@ Change its entry in `PROJECTS`. The fields are described in [architecture.md](ar
 
 ## Add a subdivision
 
-1. Make its pictures: add lines to `_build/make-images.ps1` and run it ([images.md](images.md)). It needs a card picture and a site plan at least.
-2. Add an entry to `PROJECTS`, including the short `place` and `size` for the communities panel of the building story on Home. The panel is laid out for three places: with a fourth, check that panel at 1440 by 900, 1280 by 720 and phone width (`_build/qa/story.mjs`).
-3. Change the wording that states the count. These are plain text:
-   - "Three subdivisions in Bagac and Orion, Bataan." in `Home.jsx`
-   - "Three subdivisions in Bataan.", "Two in Bagac and one in Orion." and the "Subdivisions: 3" line in `ProjectsIndex.jsx`
-   - "The three subdivisions, side by side" in the menu, in `Header.jsx`
-   - "Lots in three subdivisions" in `About.jsx`
-   - "its three subdivisions" in the first `FAQ` answer
-   - the description of the Projects page in `PAGES`
-4. Add its name and place to `TICKER`, and to the hidden sentence in `Ticker` (`src/components/sections.jsx`) that screen readers hear in its place.
-5. If it is in a town other than Bagac or Orion, also change the places where the towns are named: the Home hero paragraph in `Facade.jsx`, the opening of `About.jsx`, the titles and descriptions in `PAGES`, and `description` and `areaServed` in `schema()`.
-6. Rebuild and check Home, Projects, the new page, the menu at desktop and phone widths, and the footer.
+1. If it has pictures, add lines to `_build/make-images.ps1` and run it ([images.md](images.md)). Pictures are not required: set `card` and `plan` to `null` and the pages show placeholders in their place.
+2. Add an entry to `PROJECTS`, including the short `place` and `size` for the communities panel of the building story on Home. Set any field that is not known yet to `null`, as the fields table in [architecture.md](architecture.md) describes. The panel holds five places at 1280 by 720 and at 360 by 740: with a sixth, check that panel at 1440 by 900, 1280 by 720 and phone width (`_build/qa/story.mjs`).
+3. Change the one sentence that states the count by town: "Three in Bagac and two in Orion, each with its own page." in `ProjectsIndex.jsx`. The "Subdivisions" line beside it counts `PROJECTS` by itself. Home, About, the first `FAQ` answer, the menu and the description of the Projects page in `PAGES` name the towns but no number, so they need no change.
+4. Add its name and place to `TICKER`, and to the hidden sentence in `Ticker` (`src/components/sections.jsx`) that screen readers hear in its place. The ticker's speed follows the number of items by itself.
+5. If it is in a town other than Bagac or Orion, also change the places where the towns are named: the Home hero paragraph in `Facade.jsx`, the lede of the projects section in `Home.jsx`, the opening of `About.jsx` and the lede above its list, the title and "Towns" line in `ProjectsIndex.jsx`, the first `FAQ` answer, the titles and descriptions in `PAGES`, and `description` and `areaServed` in `schema()`.
+6. Rebuild and check Home, Projects, the new page, About, the menu at desktop and phone widths, and the footer. The cards on Home and the list on About are three to a row on wide screens.
 
 If licence numbers, prices or status are not known, leave the placeholders that `ProjectPage.jsx` already writes.
 
