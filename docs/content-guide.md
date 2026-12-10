@@ -35,11 +35,12 @@ Most of it is in `F` in `src/data/facts.js`. A few copies are written out elsewh
 | Facebook, Messenger | `F.fb`, `F.messenger` | None |
 | Tagline | `F.tagline` | The Home headline is written separately in `Facade.jsx` |
 
-## Change the company facts (2014, 2020, 120 employees)
+## Change the company facts (2014, 2020, 158 employees)
 
 These are repeated, because each place words them differently. Search `src/` for the number and change every hit:
 
-- the facts band and the About band in `Home.jsx`
+- `NUMBERS` in `facts.js`, which feeds the facts band on Home and the numbers chapter of the building story
+- the About band in `Home.jsx`
 - the heading and the timeline in `About.jsx`
 - the description of the About page in `PAGES`
 - `foundingDate` and `numberOfEmployees` in `schema()` in `src/lib/seo.js`

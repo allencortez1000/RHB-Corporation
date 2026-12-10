@@ -48,7 +48,7 @@ Title: "Rabino Home Builders Corporation | Property Developer in Bataan"
 1. **Hero.** The front of the office building fills the first screen, under the clear header. On it, in white at the lower left: the headline "Turning dreams into possibilities.", a one-sentence introduction, and the buttons "Book a site visit" and "View projects"; on desktop, "From plan to building ↓" at the lower right leads to the story.
 2. **The building story.** A 3D animation of the same building, labelled "3D animation", that plays as the page scrolls: the floor plan, walls only, draws itself, the walls rise, the materials appear, and it ends on the front of the building ([build-story.md](build-story.md)). Six panels on the way, words straight on the animation: (1) "From plan to building. Every building starts as a plan."; (2) "Since 2014. Built on solid ground." with a link down to the About band; (3) the three numbers 2014, 2020 and 120, counting up; (4) "Our communities": the five subdivisions with their place and, where known, lot size, each a link to its page, and a link down to the projects; (5) "Four steps, in order." with the four step titles; (6) "Come see it for yourself." with a button down to the form in the footer. Still versions show the finished building with panel 1 only.
 3. **Ticker.** One moving line of project names and places on green.
-4. **Facts band.** A photograph of palms under a lime tint with three numbers that count up: 2014 (started as a single proprietorship), 2020 (became a corporation), 120 (employees).
+4. **Facts band.** A photograph of palms under a lime tint with three numbers that count up: 2014 (started as a single proprietorship), 2020 (became a corporation), 158 (employees).
 5. **Projects, "Our communities."** On green, five cards, one per subdivision, three to a row: a picture with its label, the name, the place, the lot types and areas where known, and a link. Amica North Residences has no picture yet, so its card shows a placeholder in the picture's place. "See all projects" follows.
 6. **House models, "Six house models."** Two 3D renders, the Athena (tall) and the Hera (wide), and the six models as a list, each a link to its page with its floor area, bedrooms and price, then "See the house models".
 7. **About band.** A full-width photograph of the Amica Residences 2 sign, the whole sign in view, with a green panel rising into its lower edge: "About the company", "In business since 2014.", a short paragraph, and a link to About.
@@ -140,7 +140,7 @@ Title: "How to Buy a Lot or House | Rabino Home Builders Corporation"
 Title: "About Rabino Home Builders Corporation | Orion, Bataan"
 
 1. **Heading.** A photograph of the entrance of Amica Residences 2, its gate and sign, "In business since 2014." and an introduction.
-2. **The company, "From one owner to a corporation."** A three-line timeline: 2014, 2020, and 120 employees.
+2. **The company, "From one owner to a corporation."** A three-line timeline: 2014, 2020, and 158 employees.
 3. **What we do, "Land and homes."** The five subdivisions and the six house models, each with a link, three to a row.
 4. **The office, "Find us in Orion."** The address of the RHBC Corporate Building, the office hours, a Google Maps link, and a box with the registrations: the SEC registration number, CS202006720, and the DHSUD registration (placeholder).
 

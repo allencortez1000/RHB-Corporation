@@ -103,7 +103,7 @@ Both live in `src/components/ui.jsx` (`R` and `Count`), and share one observer i
 
 - Anything wrapped in `R` (marked `data-reveal` in the page) gets the class `is-in` when it enters the screen, which plays its effect once.
 - Anything already on screen when the page loads is shown at once, without the effect.
-- `<Count n={120} />` counts from 0 to that number when it is revealed. The real number is in the page, and screen readers hear it once.
+- `<Count n={158} />` counts from 0 to that number when it is revealed. The real number is in the page, and screen readers hear it once.
 - A sweep on scroll, resize and load catches anything the observer missed, so nothing can stay hidden.
 - Under reduced motion, everything is marked as shown straight away.
 

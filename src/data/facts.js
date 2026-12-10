@@ -99,7 +99,7 @@ export const PROJECTS = [
 // The house models are in models.js.
 
 // The company in three numbers: [number, label]. Shown in the facts band on Home and in the Home hero's third chapter.
-export const NUMBERS = [[2014, 'Started as a single proprietorship'], [2020, 'Became a corporation'], [120, 'Employees']];
+export const NUMBERS = [[2014, 'Started as a single proprietorship'], [2020, 'Became a corporation'], [158, 'Employees']];
 
 export const STEPS = [
   ['Visit the site', 'See the lot or the house in person before you decide. Book a visit and we will arrange a time.'],
