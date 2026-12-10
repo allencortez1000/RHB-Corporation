@@ -1,7 +1,7 @@
 // The two simple pages: Thank you, and Page not found.
 import { F } from '../data/facts.js';
 import { useLinks } from '../lib/links.jsx';
-import { Btn, Go, Img, R, Ridge } from '../components/ui.jsx';
+import { Btn, Go, Img, R, Ridge, RiseNow } from '../components/ui.jsx';
 
 export function ThankYou() {
   const { page } = useLinks();
@@ -10,7 +10,7 @@ export function ThankYou() {
       <div className="container plain__grid">
         <div className="plain__text">
           <p className="eyebrow">Request sent</p>
-          <h1>Thank you.</h1>
+          <RiseNow text="Thank you." />
           <p className="lede">Your request has reached our office, and we will get in touch to arrange your visit. If it is urgent, call <a className="link nowrap" href={`tel:${F.tel}`}>{F.phone}</a>.</p>
           <div className="plain__links">
             <Btn to={page('projects')}>View projects</Btn>
@@ -33,7 +33,7 @@ export function NotFound() {
       <div className="container plain__grid">
         <div className="plain__text">
           <p className="eyebrow">Page not found</p>
-          <h1>This page is not here.</h1>
+          <RiseNow text="This page is not here." />
           <p className="lede">The address may be mistyped, or the page may have moved. These will get you back on track.</p>
           <div className="plain__links">
             <Btn to={page('projects')}>View projects</Btn>

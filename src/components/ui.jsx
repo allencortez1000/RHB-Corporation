@@ -121,10 +121,23 @@ export function Words({ as: Tag = 'h2', text, className, ...rest }) {
   const [split, setSplit] = useState(false);
   useEffect(() => { if (!still()) setSplit(true); }, []);
   return (
-    <Tag ref={ref} data-reveal="words" className={cx(className, revealClass(state))} aria-label={split ? text : undefined} {...rest}>
+    <Tag ref={ref} data-reveal="words" className={cx(className, revealClass(state)) || undefined} aria-label={split ? text : undefined} {...rest}>
       {split ? text.split(' ').map((w, i) => (
         <Fragment key={i}>{i > 0 && ' '}<span className="w" aria-hidden="true"><span style={{ '--i': i }}>{w}</span></span></Fragment>
       )) : text}
+    </Tag>
+  );
+}
+
+// A first-screen heading whose words rise one by one as the page opens, like the Home hero's: CSS only (.rise-now),
+// after the logo entrance when it plays. The words are split in the HTML itself, so nothing shifts when the script
+// arrives; the full sentence stays the heading's label, so a screen reader hears one sentence.
+export function RiseNow({ as: Tag = 'h1', text, className, ...rest }) {
+  return (
+    <Tag className={cx('rise-now', className)} aria-label={text} {...rest}>
+      {text.split(' ').map((w, i) => (
+        <Fragment key={i}>{i > 0 && ' '}<span className="w" aria-hidden="true"><span style={{ '--i': i }}>{w}</span></span></Fragment>
+      ))}
     </Tag>
   );
 }

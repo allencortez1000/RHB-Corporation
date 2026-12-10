@@ -1,6 +1,6 @@
 # Open items
 
-What is still missing or temporary, as of 9 December 2026, and what has to happen before launch.
+What is still missing or temporary, as of 10 December 2026, and what has to happen before launch.
 
 The working list is `KULANG.md` in the project root. It is rebuilt by every build and stays on the working computer. This page is the publishable summary of it.
 
@@ -66,9 +66,6 @@ More detail is in section C of `KULANG.md`.
 
 Not urgent, and none affects a visitor.
 
-- `noCta` is set on six entries in `PAGES` and read nowhere.
-- The check script flags the logo entrance's image on every page. Adding `role="presentation"` to it in `intro()` would quiet that ([testing.md](testing.md)).
-- The check scripts have the path to the site written into them, and expect a server on port 8765.
 - The notes under both forms say that sending opens the email app. They must change when a form service is connected.
 
 ## 6. Waiting on the owner
@@ -76,7 +73,6 @@ Not urgent, and none affects a visitor.
 - The address of the Netlify site, and confirmation that it is connected to the repository.
 - The real domain.
 - The choice of form service.
-- Whether this documentation is committed to the public repository.
 
 ## Launch checklist
 

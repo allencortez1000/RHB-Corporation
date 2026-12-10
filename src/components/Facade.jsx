@@ -1,14 +1,13 @@
 // The Home hero: the front of the office building (hero-facade, made by _build/make-images.ps1) filling the first
 // screen under the header, with the heading, a line about the company and the two main buttons in white over a
 // soft green shade at its foot (.facade__foot: it wraps the words, so it always reaches above the heading). No card.
-// The heading's words rise one by one as the page opens (CSS only, after the logo entrance if it plays); the picture
+// The heading's words rise one by one as the page opens (RiseNow: CSS only, after the logo entrance if it plays); the picture
 // settles from slightly enlarged. The building story follows (BuildStory.jsx).
 // It carries no label: the owner had the placeholder asking whether it is a photograph or a render taken off.
-import { Fragment } from 'react';
 import { F } from '../data/facts.js';
 import SIZES from '../data/img-sizes.json';
 import { useLinks } from '../lib/links.jsx';
-import { Btn, Icon, Img } from './ui.jsx';
+import { Btn, Icon, Img, RiseNow } from './ui.jsx';
 
 const TITLE = 'Turning dreams into possibilities.';
 
@@ -30,11 +29,7 @@ export default function Facade() {
       </div>
       <div className="facade__foot">
         <div className="container facade__in">
-          <h1 id="facade-h" className="facade__h" aria-label={TITLE}>
-            {TITLE.split(' ').map((w, k) => (
-              <Fragment key={k}>{k > 0 && ' '}<span className="w" aria-hidden="true"><span style={{ '--i': k }}>{w}</span></span></Fragment>
-            ))}
-          </h1>
+          <RiseNow id="facade-h" className="facade__h" text={TITLE} />
           <p className="facade__lede">{F.name} develops subdivisions in Bagac and Orion, Bataan, and builds the Joyce house model.</p>
           <div className="cta-row facade__cta">
             <Btn to={visitUrl()}>Book a site visit</Btn>

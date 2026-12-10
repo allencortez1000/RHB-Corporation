@@ -4,18 +4,11 @@ Where the code lives, what must never be put there, and how the site is hosted.
 
 ## The repository
 
-- GitHub: <https://github.com/allencortez1000/rabino-home-builders>
+- GitHub: <https://github.com/allencortez1000/RHB-Corporation>
 - Visibility: **public**
 - Branch: `main`. There are no other branches.
 
-History so far:
-
-| Date | Commit |
-|---|---|
-| 4 December 2026 | Rabino Home Builders website: first build |
-| 4 December 2026 | Add Netlify configuration |
-| 5 December 2026 | Add the logo entrance and version the CSS and JS links |
-| 5 December 2026 | Add the 3D site map page and the 3D site tour on Home |
+The history in this repository starts on 9 December 2026, with the site as it stood that day. An earlier repository, `rabino-home-builders`, held the work of 4 and 5 December; the 3D site map page and the 3D site tour on Home that it added are no longer part of the site.
 
 ## What is public and what stays on the working computer
 

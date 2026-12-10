@@ -3,7 +3,7 @@ import { useLinks } from '../lib/links.jsx';
 import BuildStory from '../components/BuildStory.jsx';
 import Facade from '../components/Facade.jsx';
 import { PhotoBand, ProjectCard, Steps, Ticker } from '../components/sections.jsx';
-import { Bg, Count, Go, Img, R } from '../components/ui.jsx';
+import { Bg, Count, Go, Img, R, Words } from '../components/ui.jsx';
 
 export default function Home() {
   const { page } = useLinks();
@@ -30,7 +30,7 @@ export default function Home() {
         <div className="container">
           <header className="section__head">
             <p className="eyebrow">Projects</p>
-            <R as="h2" id="comm-h">Our communities.</R>
+            <Words as="h2" id="comm-h" text="Our communities." />
             <R as="p" className="lede" delay={80}>Three subdivisions in Bagac and Orion, Bataan.</R>
           </header>
           <ul className="pcards">{PROJECTS.map((x, i) => <ProjectCard key={x.slug} x={x} i={i} />)}</ul>
@@ -52,7 +52,7 @@ export default function Home() {
           </div>
           <div className="model__text">
             <p className="eyebrow">House model</p>
-            <R as="h2" id="joyce-h">Meet Joyce.</R>
+            <Words as="h2" id="joyce-h" text="Meet Joyce." />
             <R as="p" className="lede" delay={80}>Two bedrooms and two toilet and bath, with a carport, a terrace and a fence. Buy it as house only, or as house and lot.</R>
             <ul className="stats">
               {JOYCE.stats.map(([n, u, l], i) => (
@@ -79,7 +79,7 @@ export default function Home() {
         <div className="container">
           <header className="section__head">
             <p className="eyebrow">How to buy</p>
-            <R as="h2" id="steps-h">Four steps, in order.</R>
+            <Words as="h2" id="steps-h" text="Four steps, in order." />
             <R as="p" className="lede" delay={80}>The same path for a lot or a house, from your first visit to the last monthly payment.</R>
           </header>
           <Steps />

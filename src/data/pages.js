@@ -27,7 +27,6 @@ const faqPage = {
 export const PAGES = [
   {
     path: 'index.html', module: 'src/pages/Home.jsx', load: () => import('../pages/Home.jsx').then(m => m.default),
-    fonts: ['plusjakartasans-var-latin.woff2'],   // the hero's words: loaded early so the headline does not change shape
     title: 'Rabino Home Builders Corporation | Property Developer in Bataan',
     desc: 'Rabino Home Builders Corporation develops subdivisions in Bagac and Orion, Bataan, and builds the Joyce house model. See the projects and book a site visit.',
   },

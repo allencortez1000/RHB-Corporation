@@ -127,7 +127,7 @@ The frames are still pictures cut from a video. To use a new render:
 6. If the final view changed, update `BUILDING` in `_build/qa/story.mjs`: where the building stands in the last frame, so the check can tell whether the last panel covers it.
 7. Rebuild, run the checks below, and look at every chapter at 1440 by 900 and 390 by 844.
 
-About `public/assets/vid/Rabino Building - hero loop 16x9.mp4`: it is a different, shorter render of the same building, 16 seconds at 1920 by 1080. It builds the building at a three-quarter angle, turns a little, and takes it apart again so it can loop. It never reaches the front view and has no phone version, so the story does not use it. It is in `public/`, so it is published with the site (4.4 MB) although no page links it. To scroll it instead, cut only its first half (about 0 to 13 seconds, before it starts to come apart), and make a phone version some other way.
+About `client-photos/video/Rabino Building - hero loop 16x9.mp4`, kept on the working computer only: it is a different, shorter render of the same building, 16 seconds at 1920 by 1080. It builds the building at a three-quarter angle, turns a little, and takes it apart again so it can loop. It never reaches the front view and has no phone version, so the story does not use it. Until 10 December 2026 it sat in `public/assets/vid/`, so it was published with the site (4.4 MB) although no page linked it; it was moved out then. To scroll it instead, cut only its first half (about 0 to 13 seconds, before it starts to come apart), and make a phone version some other way.
 
 ## Checking
 

@@ -1,7 +1,7 @@
 import { F, PROJECTS } from '../data/facts.js';
 import { useLinks } from '../lib/links.jsx';
 import { PhotoBand } from '../components/sections.jsx';
-import { Address, Count, Go, K, R } from '../components/ui.jsx';
+import { Address, Count, Go, K, R, Words } from '../components/ui.jsx';
 
 export default function About() {
   const { page } = useLinks();
@@ -16,7 +16,7 @@ export default function About() {
         <div className="container split split--even">
           <div className="split__text">
             <p className="eyebrow">The company</p>
-            <R as="h2" id="co-h">From one owner to a corporation.</R>
+            <Words as="h2" id="co-h" text="From one owner to a corporation." />
           </div>
           <ol className="timeline">
             <R as="li"><span className="timeline__n"><Count n={2014} /></span><p>Started as a single proprietorship.</p></R>
@@ -30,7 +30,7 @@ export default function About() {
         <div className="container">
           <header className="section__head lead-right">
             <p className="eyebrow">What we do</p>
-            <R as="h2" id="do-h">Land and homes.</R>
+            <Words as="h2" id="do-h" text="Land and homes." />
             <R as="p" className="lede" delay={80}>Lots in three subdivisions, and one house model.</R>
           </header>
           <ul className="dolist">
@@ -56,7 +56,7 @@ export default function About() {
         <div className="container split split--even">
           <div className="split__text">
             <p className="eyebrow">The office</p>
-            <R as="h2" id="office-h">Find us in Pilar.</R>
+            <Words as="h2" id="office-h" text="Find us in Pilar." />
             <address className="office"><Address /></address>
             <p><strong>Office hours:</strong> <K what="oras ng opisina" /></p>
             <p><Go to={F.maps} rel="noopener">Open in Google Maps</Go></p>

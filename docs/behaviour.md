@@ -92,7 +92,9 @@ The headings of Projects, House Models, How to Buy, About and Contact, and the A
 
 ### Word-by-word heading
 
-The `Words` component in `src/components/ui.jsx`. Once the page is live, it splits the heading into words so each can rise in turn. The full sentence is kept as the heading's label, so a screen reader hears one sentence and not separate words. Skipped under reduced motion.
+The `Words` component in `src/components/ui.jsx`. Once the page is live, it splits the heading into words so each can rise in turn. The full sentence is kept as the heading's label, so a screen reader hears one sentence and not separate words. Skipped under reduced motion. Every section heading (`h2`) on every page uses it, as does the footer's, so each rises as it enters the screen.
+
+A page's first heading is different, because it is already on the screen when the page opens: `RiseNow`, also in `ui.jsx`, used by the Home hero, the photograph bands at the top of the inner pages, the project pages, Thank you and the 404 page. Its words are split in the HTML itself, and a CSS animation (`.rise-now`) raises them as the page opens, after the logo entrance when that plays. It needs no script, so it also plays with JavaScript off, and it is still under reduced motion and with `?nomotion`.
 
 ### Reveals and counting numbers
 

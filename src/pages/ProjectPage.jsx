@@ -2,7 +2,7 @@
 // The heading is a green band with the project's picture beside the text, and its facts on a white card.
 // A project whose only picture is its site plan shows the card in the picture's place, and the plan once, further down.
 import { cx, useLinks } from '../lib/links.jsx';
-import { Btn, Count, Crumbs, Go, Img, K, R } from '../components/ui.jsx';
+import { Btn, Count, Crumbs, Go, Img, K, R, RiseNow, Words } from '../components/ui.jsx';
 
 export default function ProjectPage({ x }) {
   const { asset, visitUrl } = useLinks();
@@ -28,7 +28,7 @@ export default function ProjectPage({ x }) {
           <div className="sband__text">
             <Crumbs list={[['Projects', 'projects'], [x.name, 'projects/' + x.slug]]} />
             <p className="eyebrow">{x.where}</p>
-            <h1 id="p-h">{x.name}</h1>
+            <RiseNow id="p-h" text={x.name} />
             <p className="lede">{x.intro}</p>
             <Btn to={visitUrl(x.name)}>Book a site visit</Btn>
           </div>
@@ -46,7 +46,7 @@ export default function ProjectPage({ x }) {
         <div className="container split split--plan">
           <header className="split__text">
             <p className="eyebrow">Site development plan</p>
-            <R as="h2" id="plan-h">Where the lots are.</R>
+            <Words as="h2" id="plan-h" text="Where the lots are." />
             <p>The plan as published by the developer. It shows the inner, corner and commercial lots, the roads and the open spaces.</p>
             <p><Go to={planUrl}>Open the plan at full size</Go></p>
           </header>
@@ -68,7 +68,7 @@ export default function ProjectPage({ x }) {
             </R>
             <div className="split__text">
               <p className="eyebrow">Pictures</p>
-              <R as="h2" id="more-h">{x.more.title}</R>
+              <Words as="h2" id="more-h" text={x.more.title} />
               <p>{x.more.text}</p>
             </div>
           </div>
@@ -80,7 +80,7 @@ export default function ProjectPage({ x }) {
           <div className="container split split--even">
             <div className="split__text">
               <p className="eyebrow">Nearby</p>
-              <R as="h2" id="near-h">What is close by.</R>
+              <Words as="h2" id="near-h" text="What is close by." />
               <p>Travel times from {x.name} to places around {x.town}, in minutes.</p>
             </div>
             <ol className="near">
@@ -96,7 +96,7 @@ export default function ProjectPage({ x }) {
         <div className="container split split--even">
           <div className="split__text">
             <p className="eyebrow">Paying for a lot</p>
-            <R as="h2" id="pay-h">Reserve, then pay monthly.</R>
+            <Words as="h2" id="pay-h" text="Reserve, then pay monthly." />
             <p>A reservation fee holds the lot you have chosen. The down payment and the balance are then paid in monthly instalments over the agreed term. Prices and terms differ per project and per lot type.</p>
             <p><strong>Current price list:</strong> <K what={`price list ng ${x.name}`} /></p>
             <Btn to={visitUrl(x.name)} cls="btn--ghost">Ask for the price list</Btn>

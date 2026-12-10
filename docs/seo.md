@@ -69,7 +69,7 @@ There is deliberately no review or rating data, no price data for lots, and no o
 
 `site/robots.txt` allows everything and points to the sitemap.
 
-Pages kept out of search engines and out of the sitemap: Thank you, the 404 page, and the 3D site map.
+Pages kept out of search engines and out of the sitemap: Thank you and the 404 page.
 
 ## The 404 page
 
