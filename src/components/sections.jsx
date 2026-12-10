@@ -126,14 +126,24 @@ export function ModelTile({ m, i = 0, sizes, eager, h: H = 'h2' }) {
   );
 }
 
-// A house model's payment terms, as its flyer gives them: the total contract price, then reservation, down payment and
-// balance (or the Pag-IBIG loan), each with its monthly amounts. Without published terms: the price and a placeholder.
+// A house model's payment terms, as its flyer gives them: the total contract price, then the reservation (when the
+// flyer gives one), the down payment and the balance (or the Pag-IBIG loan), each with its monthly amounts. Without
+// published terms: the price and a placeholder.
 const num = s => Number(String(s).replace(/[^\d.]/g, ''));
 export function Terms({ m }) {
   const p = m.pay;
   const ibig = p?.kind === 'pag-ibig';
-  // the share of the price paid before the balance, named only when it is a whole percentage (20 for Melvin and Joyce)
-  const share = p && ((num(p.reservation) + num(p.down)) * 100) / num(m.price);
+  // the share of the price paid before the balance, named only when it is a whole percentage (20 for every model)
+  const share = p && ((num(p.reservation || 0) + num(p.down)) * 100) / num(m.price);
+  const shareText = !Number.isInteger(share) ? 'Paid in monthly instalments.'
+    : p.reservation ? `With the reservation, ${share}% of the price. Pay it monthly over:` : `${share}% of the price, paid monthly over:`;
+  const stages = p ? [
+    p.reservation && { name: 'Reservation', amount: p.reservation, text: 'Holds the house you have chosen.' },
+    { name: 'Down payment', amount: p.down, text: shareText, list: p.downMonths,
+      missing: <p><K what={`ilang buwan ang hulog ng down payment ng ${m.name}`} /></p> },
+    { name: ibig ? 'Pag-IBIG loan' : 'Balance', amount: p.balance,
+      text: ibig ? 'The loan, paid monthly to Pag-IBIG over:' : 'Paid monthly over:', list: p.balanceTerms },
+  ].filter(Boolean) : [];
   return (
     <div className="terms">
       <p className="terms__total">
@@ -142,13 +152,8 @@ export function Terms({ m }) {
         {p && <span className="terms__fin">{ibig ? 'Pag-IBIG financing' : 'In-house financing'}</span>}
       </p>
       {p ? (
-        <ol className="terms__steps">
-          <Stage n={1} name="Reservation" amount={p.reservation} text="Holds the house you have chosen." />
-          <Stage n={2} name="Down payment" amount={p.down}
-            text={Number.isInteger(share) ? `With the reservation, ${share}% of the price. Pay it monthly over:` : 'Paid in monthly instalments.'}
-            list={p.downMonths} missing={<p><K what={`ilang buwan ang hulog ng down payment ng ${m.name}`} /></p>} />
-          <Stage n={3} name={ibig ? 'Pag-IBIG loan' : 'Balance'} amount={p.balance}
-            text={ibig ? 'The loan, paid monthly to Pag-IBIG over:' : 'Paid monthly over:'} list={p.balanceTerms} />
+        <ol className="terms__steps" style={{ '--n': stages.length }}>
+          {stages.map((s, i) => <Stage key={s.name} n={i + 1} {...s} />)}
         </ol>
       ) : (
         <p className="terms__none">The payment terms for {m.name} are not published yet. <K what={`hulog at financing ng ${m.name}`} /></p>
@@ -183,7 +188,7 @@ export function WalkIn({ m, place, cls }) {
         <R as="figure" kind="cover" className="walkin__pic">
           <a href={url} tabIndex={-1} aria-hidden="true">
             <div className="frame frame--169"><Img file={m.walk.still.file} srcset={srcsetOf(m.walk.still)} alt="" sizes="(min-width: 900px) 56vw, 100vw" /></div>
-            <span className="walkin__play"><Icon.play /></span>
+            <span className="walkin__go"><Icon.arrow /></span>
           </a>
           <span className="tag">Virtual walkthrough</span>
         </R>

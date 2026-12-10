@@ -20,7 +20,7 @@ In `src/settings.js`:
 
 | Add to an address | Effect |
 |---|---|
-| `?nomotion` | Shows the page in its still state: no logo entrance, no reveals, no pinned building story. For checking and screenshots |
+| `?nomotion` | Shows the page in its still state: no logo entrance, no reveals, no pinned building story, one picture for each room of a walkthrough. For checking and screenshots |
 | `?intro` | Replays the logo entrance, which otherwise shows once per visit |
 | `?about=<name>` | On a page with the form: selects that subdivision or model in the list. The "Book a site visit" buttons on subdivision pages use it |
 
@@ -113,18 +113,20 @@ In `src/components/Footer.jsx`. Shows the fixed bar of Message, Call and Site vi
 
 ### The walkthrough
 
-`src/pages/Walkthrough.jsx`, at `house-models/<slug>/walkthrough/` for each model that has `walk` in `MODELS`: the Melvin today. The video and its bar fill the screen, and the page itself never scrolls.
+`src/pages/Walkthrough.jsx`, run by `src/lib/walk.js`, at `house-models/<slug>/walkthrough/` for each model that has `walk` in `MODELS`: the Melvin today. It is not a video player. The developer's video is cut into still pictures, ten for each second (`public/assets/walk/<slug>/`, [images.md](images.md)), and the page draws them on a canvas as it scrolls.
 
-- The video is split into stops, one per shot, each a room ([content-guide.md](content-guide.md)). A stop plays from its start and pauses on its last frame. The video's own words name the room, so nothing is written over it. A stop that starts where the picture already is carries straight on; any other jump dims the picture while the video seeks.
-- **The next room:** one turn of the mouse wheel or one flick of a trackpad, a swipe up or left of at least 48 pixels, the Down or Right arrow or Page Down, a click or tap on the picture, or the next button. Each gesture moves one room: after a move, the wheel is ignored until it has been still for 0.2 seconds, and for at least 0.65 seconds in all. A pinch to zoom is left alone.
-- **The room before:** the opposite of each. Home and End go to the first and the last room. Space pauses and plays, unless a link or a button has the focus. A room that has played to its end plays again from its start.
-- **The room buttons** go straight to a room. A room the video shows twice (the Melvin's kitchen) has one button, for its first stop. The button of the room on screen is marked as the current one.
-- The line at the foot fills as the video plays, with a mark at each cut.
-- The outside, chosen a second time, starts after the company's logo (`again`, 3 seconds in for the Melvin).
-- After the last room: an end screen, which takes the focus, with the model's size and price, "Book a site visit", "Watch again" (from the outside) and a link back to the model.
-- Screen readers hear the room and where it is in the tour, such as "Kitchen, 3 of 7".
-- A ring turns while the video waits for data. If the video cannot load, the hint under the buttons says so.
-- The video has no sound track and plays muted, so phones let it start from the page's own buttons.
+- **Scrolling walks through the house.** A tall track goes by while the picture stays on screen. Down walks forward, up walks back, at the visitor's own pace: the wheel, a trackpad, a swipe, the arrow keys, Page Down and Space all work, because it is the page's own scroll. The track is 0.08 of a screen for each second of the video, 0.15 on a touch screen, so the Melvin's 40 seconds take 3.2 screens on a computer and 6 on a phone.
+- The picture glides after the scroll (it closes most of the gap within about 0.3 seconds) instead of jumping with each turn of a mouse wheel.
+- A change of room cross-fades over 0.32 seconds, whether it comes from scrolling across a cut or from a room button.
+- **The room buttons** jump straight to the start of a room, with no glide through the rooms between. A room the video shows twice (the Melvin's kitchen) has one button, for its first stop. The button of the room on screen is marked as the current one.
+- On wide screens the rooms are in the bar at the top, and a rail on the right has a dot for each stop and fills as the visitor goes. On a phone held upright, the room's name and number ("4 of 7, 1st bedroom") stand above the picture in large type, with the rail and the room buttons under it. On a phone on its side, the rooms make a column beside the picture.
+- "Scroll to walk through" ("Swipe up" on a touch screen) shows until the visitor starts.
+- The video's own words name the rooms and note the virtual staging, so nothing is written over the picture, and the picture is never cropped.
+- **After the last room** the end of the page rises over the last picture: the model's size and price, "Book a site visit", a link back to the model, "Walk through again" (back to the start) and a note that the furniture is virtual staging. Once it is halfway up, the bar, the rooms and the rail fade out, so nothing under it can take the focus.
+- Screen readers hear the room and where it is in the tour when it changes, such as "Kitchen, 3 of 7". The picture is labelled with the room.
+- **Loading.** The first picture is in the HTML. Then the pictures from where the visitor is, in order, then every 16th picture of the whole walk, every 8th, every 4th, every 2nd, then the rest, so the whole walk can be scrubbed early and sharpens as it loads. Wherever the visitor goes, the pictures just ahead of them move to the front of the line. A picture not in yet is stood in for by the closest one that is, from the same room.
+- There are two sets: 1600 by 900, and 960 by 540 when the picture is drawn 1100 device pixels wide or less (a phone). A window made bigger later moves up to the large set.
+- With reduced motion, `?nomotion` or the browser's data saver: each room shows one picture (its `to` in the stops), changing as the visitor scrolls, and only those seven pictures are downloaded.
 
 ### The form
 
@@ -173,6 +175,6 @@ Sending, once `FORM_ENDPOINT` is set:
 - All content is visible. No reveal hides anything, and there is no logo entrance.
 - The header stays in place, and the dropdowns still work on hover and focus.
 - The Menu button on phones does nothing. The footer's link columns still reach every page.
-- The walkthrough is the video with the browser's own controls. The room buttons and the other controls are not shown.
+- The walkthrough shows its first picture and says that it needs JavaScript, with a link to the model's page. The room buttons and the rail are not shown.
 - The Home hero shows as it does with the script, without moving. The building story is a still picture of the finished building, with its first panel. The other five panels stay hidden: they repeat sections further down the page.
 - The form falls back to the browser's own behaviour, which opens the email app with the fields as the message. There is no checking in this case, because the forms turn off the browser's built-in checks in favour of the script's messages.

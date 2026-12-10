@@ -648,6 +648,28 @@ main:focus{outline:none}
 .plan{overflow:hidden;border:1px solid var(--line);border-radius:var(--r);background:#fff}
 .plan a{display:block;cursor:zoom-in}
 .plan img{width:100%}
+/* a house model's floor plans (Plans in ModelPage.jsx): one beside its words, or two or three side by side at the
+   same scale. Each draws itself from the top, with a line where the drawing has reached, as it scrolls into view:
+   only where the browser can tie an animation to the scroll, and never under reduced motion or ?nomotion */
+.plans{display:grid;gap:clamp(28px,3vw,40px);align-items:start}
+@media (min-width:700px){.plans--2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:600px){.plans--3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:900px){.plans--3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.plan--draw{overflow:visible;border:0;border-radius:0;background:none}
+.plan--draw a{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--r);background:#fff;transition:border-color .2s}
+.plan--draw a:hover{border-color:var(--green)}
+.plan--draw .tag{background:var(--green);color:#fff}
+.split--plan .plan--draw img{width:auto;max-height:calc(100svh - var(--header-h) - 96px);margin-inline:auto}
+.plan--draw figcaption{margin-top:14px;font:800 1.125rem/1.2 var(--display);letter-spacing:-.01em;color:var(--green)}
+@property --draw{syntax:"<number>";inherits:true;initial-value:1}
+@keyframes plan-draw{from{--draw:0}to{--draw:1}}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .js:not(.nomotion) .plan--draw a{animation:plan-draw linear both;animation-timeline:view();animation-range:cover calc(6% + var(--i,0) * 6%) cover calc(40% + var(--i,0) * 8%)}
+    .js:not(.nomotion) .plan--draw img{-webkit-mask-image:linear-gradient(#000 calc(var(--draw) * 115% - 15%),transparent calc(var(--draw) * 115%));mask-image:linear-gradient(#000 calc(var(--draw) * 115% - 15%),transparent calc(var(--draw) * 115%))}
+    .js:not(.nomotion) .plan--draw a::after{content:"";position:absolute;left:0;right:0;top:calc(var(--draw) * 100%);height:2px;margin-top:-1px;background:var(--green-2);box-shadow:0 0 14px 3px rgb(166 226 46 / .75);opacity:clamp(0,min(var(--draw),1 - var(--draw)) * 25,1);pointer-events:none}
+  }
+}
 .near{border-top:3px solid var(--green)}
 .near li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
 .near__place{font-weight:500}
@@ -658,7 +680,7 @@ main:focus{outline:none}
 .licence h3{margin-bottom:12px}
 .licence h3:not(:first-child){margin-top:28px}
 .pills{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
-.pills li{padding:10px 18px;border-radius:999px;background:var(--lime);font-weight:500}
+.pills li{padding:10px 18px;border-radius:24px;background:var(--lime);font-weight:500}   /* round ends on one line; on two, round corners */
 .gallery{display:grid;gap:clamp(12px,1.6vw,20px)}
 @media (min-width:600px){.gallery--4,.gallery--3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1000px){.gallery--4{grid-template-columns:repeat(4,minmax(0,1fr))}.gallery--3{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -770,7 +792,7 @@ main:focus{outline:none}
 .terms__total strong{font:800 clamp(2rem,1.4rem + 2.2vw,3.5rem)/1 var(--display);letter-spacing:-.035em}
 .terms__fin{margin-left:auto;padding:6px 14px;border-radius:999px;background:var(--green);color:#fff;font:600 var(--fs-small)/1.3 var(--text)}
 .terms__steps{display:grid;gap:44px clamp(28px,3vw,44px)}
-@media (min-width:900px){.terms__steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:900px){.terms__steps{grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}}
 .terms__stage{position:relative;padding-top:24px;border-top:3px solid var(--green)}
 .terms__n{position:absolute;top:-17px;left:0;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;font:800 1rem/1 var(--display)}
 .terms__stage h3{margin-bottom:6px}
@@ -791,9 +813,9 @@ main:focus{outline:none}
 .walkin__pic .frame{border-radius:0}
 .walkin__pic img{transition:transform .8s var(--ease)}
 .walkin__pic a:hover img{transform:scale(1.04)}
-.walkin__play{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:clamp(64px,7vw,88px);height:clamp(64px,7vw,88px);border-radius:50%;background:var(--red);color:#fff;box-shadow:0 10px 30px rgb(0 0 0 / .3);transform:translate(-50%,-50%);transition:transform .3s var(--ease)}
-.walkin__pic a:hover .walkin__play{transform:translate(-50%,-50%) scale(1.08)}
-.walkin__play .i{width:40%;height:40%;margin-left:6%}
+.walkin__go{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:clamp(64px,7vw,88px);height:clamp(64px,7vw,88px);border-radius:50%;background:var(--red);color:#fff;box-shadow:0 10px 30px rgb(0 0 0 / .3);transform:translate(-50%,-50%);transition:transform .3s var(--ease)}
+.walkin__pic a:hover .walkin__go{transform:translate(-50%,-50%) scale(1.08)}
+.walkin__go .i{width:38%;height:38%}
 
 /* questions that open and close */
 .faq{border-top:3px solid var(--green)}
@@ -914,72 +936,117 @@ main:focus{outline:none}
 .drawer-open .actionbar{visibility:hidden}
 @media (min-width:768px){.actionbar{display:none}}
 
-/* ---------- a house model's virtual walkthrough (Walkthrough.jsx) ---------- */
-/* The whole screen, with no site header or footer: the bar at the top, the video, then the rooms and the controls.
-   The video is never cropped (contain): its own words, the room names and the note on virtual staging, stay whole. */
-html:has(.walk){overflow:hidden;overscroll-behavior:none;background:#08130E}
+/* ---------- a house model's virtual walkthrough (Walkthrough.jsx, lib/walk.js) ---------- */
+/* The page scrolls. A tall track goes by while the stage stays on screen (sticky), and the share of the track
+   scrolled picks the picture: 0.08 of a screen for each second of the video, 0.15 on a touch screen. The track
+   holds the stage's own screen, the walk, and one screen under the end, which rises over the last picture.
+   The picture is 16:9 and never cropped: its own words, the room names and the note on virtual staging, stay whole.
+   Wide screens: the rooms in the bar at the top, the rail on the right. Narrower ones: the rooms under the picture.
+   A phone held upright: the picture across the screen, the rail and the rooms under it. A phone on its side: the
+   rooms in a column beside the picture. Without JavaScript the track is one screen and the first picture stays. */
+html:has(.walk){background:#08130E}
 body:has(.walk){padding-top:0}
-.walk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"back h book" "stage stage stage" "foot foot foot";align-items:center;column-gap:16px;height:100vh;height:100svh;padding:10px var(--gutter) 0;background:#08130E;color:#fff}
-.walk :focus-visible{outline-color:var(--lime)}
+.walk{--bar:72px;--below:0px;background:#08130E}
+.js .walk__track{height:calc(100vh * (2 + var(--len) * .08));height:calc(100svh * (2 + var(--len) * .08))}
+@media (hover:none) and (pointer:coarse){.js .walk__track{height:calc(100vh * (2 + var(--len) * .15));height:calc(100svh * (2 + var(--len) * .15))}}
+.walk__stage{position:sticky;top:0;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-rows:var(--bar) minmax(0,1fr) var(--below);grid-template-areas:"back h rooms book" "view view view view" "rooms2 rooms2 rooms2 rooms2";align-items:center;column-gap:20px;height:100vh;height:100svh;padding-inline:var(--gutter);overflow:hidden}
 .walk__back{grid-area:back;display:inline-flex;align-items:center;gap:10px;min-height:48px;color:#fff;font:800 1.25rem/1 var(--display);letter-spacing:-.02em;text-decoration:none}
 .walk__back .i{width:20px;height:20px;transform:rotate(180deg);transition:transform .25s var(--ease)}
 .walk__back:hover .i{transform:rotate(180deg) translateX(4px)}
-.walk__h{grid-area:h;justify-self:start;padding-left:16px;border-left:1px solid var(--line-on-dark);font:600 var(--fs-small)/1.3 var(--text);letter-spacing:0;color:var(--soft-on-dark)}
+/* "Virtual walkthrough" shows beside the model's name only where the bar has room for it */
+.walk__h{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;font:600 var(--fs-small)/1.3 var(--text);letter-spacing:0;color:var(--soft-on-dark)}
+@media (min-width:1360px) and (min-height:501px) and (min-aspect-ratio:1001/1000){.walk__h{position:static;grid-area:h;width:auto;height:auto;padding-left:20px;overflow:visible;clip:auto;border-left:1px solid var(--line-on-dark)}}
 .walk__book{grid-area:book}
-.walk__stage{position:relative;grid-area:stage;align-self:stretch;min-height:0;margin:10px calc(-1 * var(--gutter)) 0;cursor:pointer}
-.walk__video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .25s}
-.is-jumping .walk__video{opacity:.2}
-.walk__spin{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border:3px solid rgb(255 255 255 / .25);border-top-color:#fff;border-radius:50%;opacity:0;pointer-events:none;transition:opacity .2s}
-.is-waiting .walk__spin{opacity:1;animation:spin .8s linear infinite}
-@keyframes spin{to{transform:rotate(1turn)}}
-.walk__foot{grid-area:foot;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"track track" "rooms ctrl" "hint hint";align-items:center;gap:12px 24px;padding:14px 0 16px}
-.walk__track{position:relative;grid-area:track;height:3px;border-radius:2px;background:rgb(255 255 255 / .18)}
-.walk__fill{position:absolute;inset:0;border-radius:inherit;background:var(--lime);transform:scaleX(0);transform-origin:left}
-.walk__tick{position:absolute;top:-3px;width:2px;height:9px;margin-left:-1px;background:rgb(255 255 255 / .45)}
-.walk__rooms{grid-area:rooms;display:flex;flex-wrap:wrap;gap:6px}
-.walk__room{min-height:48px;padding:8px 16px;border:1px solid var(--line-on-dark);border-radius:999px;background:transparent;color:#fff;font:600 .9375rem/1.2 var(--text);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+/* the picture: as wide as the screen, or as tall as the room under the bar allows */
+.walk__view{position:relative;grid-area:view;place-self:center;width:min(calc(100% + 2 * var(--gutter)),calc((100vh - var(--bar) - var(--below)) * 16 / 9));width:min(calc(100% + 2 * var(--gutter)),calc((100svh - var(--bar) - var(--below)) * 16 / 9));margin-inline:calc(-1 * var(--gutter));aspect-ratio:16/9}
+.walk__poster,.walk__canvas{position:absolute;inset:0;width:100%;height:100%}
+.walk__poster{object-fit:contain}
+/* the rooms */
+.walk__rooms{grid-area:rooms;justify-self:center;min-width:0}
+.walk__rooms ul{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0;padding:0;list-style:none}
+.walk__room{min-height:44px;padding:8px 14px;border:1px solid var(--line-on-dark);border-radius:999px;background:transparent;color:#fff;font:600 .9375rem/1.2 var(--text);white-space:nowrap;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
 .walk__room:hover{border-color:#fff}
 .walk__room[aria-current]{border-color:#fff;background:#fff;color:var(--green)}
-.walk__ctrl{grid-area:ctrl;display:flex;gap:8px}
-.walk__btn{display:grid;place-items:center;width:48px;height:48px;padding:0;border:1px solid rgb(255 255 255 / .6);border-radius:50%;background:transparent;color:#fff;cursor:pointer;transition:background .2s,color .2s}
-.walk__btn:hover:not(:disabled){background:#fff;color:var(--green)}
-.walk__btn:disabled{opacity:.35;cursor:default}
-.walk__btn .i{width:20px;height:20px}
-.walk__btn--prev .i{transform:rotate(180deg)}
-.walk__hint{grid-area:hint;margin:0;font-size:var(--fs-label);color:var(--soft-on-dark)}
+/* the rail: one dot for each stop, filled to where the visitor is */
+.walk__rail{position:absolute;top:50%;right:max(16px,calc(var(--gutter) / 2));width:2px;height:min(300px,40vh);border-radius:2px;background:rgb(255 255 255 / .35);transform:translateY(-50%);pointer-events:none}
+.walk__fill{position:absolute;inset:0;border-radius:inherit;background:var(--lime);transform:scaleY(var(--p,0));transform-origin:top}
+.walk__dot{position:absolute;left:50%;top:calc(var(--at) * 100%);width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgb(8 19 14 / .45);transition:background-color .2s,transform .2s var(--ease)}
+.walk__dot.is-past{background:var(--lime)}
+.walk__dot.is-on{background:var(--lime);transform:scale(1.6)}
+.walk__hint{position:absolute;left:50%;bottom:calc(var(--below) + clamp(16px,4vh,40px));display:inline-flex;align-items:center;gap:8px;margin:0;padding:8px 16px;border-radius:999px;background:rgb(8 19 14 / .66);color:#fff;font:600 var(--fs-small)/1.2 var(--text);white-space:nowrap;transform:translateX(-50%);pointer-events:none;transition:opacity .3s}
+.walk__hint .i{width:16px;height:16px}
 .walk__hint--touch{display:none}
 @media (hover:none) and (pointer:coarse){.walk__hint--wheel{display:none}.walk__hint--touch{display:inline}}
-/* the end: over the last frame, the way to a visit, to watch again, or back to the model */
-.walk__end{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;background:rgb(8 19 14 / .74);text-align:center;cursor:default;animation:fade-in .4s var(--ease) both}
-.walk__end h2{font-size:var(--fs-h2)}
-.walk__end h2:focus{outline:none}
-.walk__end p{margin:0;color:#e2efe7}
+.walk__now{display:none}
+html:not(.js) .walk__rooms,html:not(.js) .walk__rail,html:not(.js) .walk__hint,html:not(.js) .walk__again,html:not(.js) .walk__now{display:none}
+.walk__nojs{position:absolute;left:50%;top:calc(var(--bar) + 16px);width:max-content;max-width:calc(100% - 2 * var(--gutter));margin:0;padding:10px 18px;border-radius:12px;background:rgb(8 19 14 / .82);text-align:center;color:#fff;transform:translateX(-50%)}
+/* the end: over the last picture, the way to a visit, back to the model, or round again */
+.walk__end{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:100vh;min-height:100svh;padding:clamp(64px,10vw,120px) var(--gutter);background:linear-gradient(rgb(8 19 14 / 0),rgb(8 19 14 / .9) 25vh);text-align:center}
+/* the bar, the rooms and the rail go once the end is halfway up (data-end, set by lib/walk.js) */
+.walk__back,.walk__h,.walk__book,.walk__rooms,.walk__rail{transition:opacity .3s,visibility .3s}
+.walk[data-end] :is(.walk__back,.walk__h,.walk__book,.walk__rooms,.walk__rail){opacity:0;visibility:hidden}
+.js .walk__end{margin-top:-100vh;margin-top:-100svh}
+.walk__end .eyebrow{margin:0}
+.walk__end h2{margin:0;font-size:var(--fs-h2)}
+.walk__end p{margin:0;max-width:40rem;color:#e2efe7}
 .walk__end-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:8px 0}
-@keyframes fade-in{from{opacity:0}}
-/* a phone held upright: the rooms three to a row under the video, the controls under them */
-@media (max-aspect-ratio:1/1) and (max-width:899px){
-  .walk{grid-template-areas:"back . book" "stage stage stage" "foot foot foot"}
-  .walk__h{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .walk__foot{grid-template-columns:minmax(0,1fr);grid-template-areas:"track" "rooms" "ctrl" "hint"}
-  .walk__rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-  .walk__room{width:100%;padding:8px 4px;font-size:.875rem}
-  .walk__ctrl{justify-content:center}
-  .walk__hint{text-align:center}
+.walk__again{border:0;background:none;cursor:pointer}
+.walk__again .i{transform:rotate(-90deg)}
+.walk__again:hover .i{transform:rotate(-90deg) translateX(4px)}
+.walk .walk__note{margin-top:16px;font-size:var(--fs-small);color:var(--soft-on-dark)}
+/* screens too narrow for the rooms in the bar: the rooms under the picture */
+@media (min-aspect-ratio:1001/1000) and (max-width:1199px){
+  .walk{--below:76px}
+  .walk__rooms{grid-area:rooms2}
 }
-/* a short screen, such as a phone on its side: tighter bars and narrower room buttons (still 48 px tall), no hint */
-@media (max-height:500px){
-  .walk{padding-top:6px}
-  .walk__foot{gap:8px 16px;padding:8px 0 10px}
-  .walk__room{padding:6px 12px;font-size:.8125rem}
-  .walk__hint{display:none}
+/* a phone held upright, or any screen taller than wide: the picture, the rail and the rooms, one under the other */
+@media (max-aspect-ratio:1/1){
+  .walk{--bar:64px}
+  .walk__stage{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:var(--bar) minmax(0,1fr) auto auto auto auto minmax(0,1fr) auto;grid-template-areas:"back book" ". ." "now now" "view view" "rail rail" "rooms rooms" ". ." "hint hint"}
+  .walk__now{display:block;grid-area:now;margin:0 0 18px;font:800 clamp(1.75rem,8vw,2.75rem)/1.05 var(--display);letter-spacing:-.03em;color:#fff}
+  .walk__now > span{display:block}
+  .walk__count{display:block;margin-bottom:8px;font:700 var(--fs-label)/1.2 var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--lime)}
+  .walk__view{width:calc(100% + 2 * var(--gutter))}
+  .walk__rail{position:relative;top:auto;right:auto;grid-area:rail;width:auto;height:2px;margin:18px 0 22px;transform:none}
+  .walk__fill{transform:scaleX(var(--p,0));transform-origin:left}
+  .walk__dot{left:calc(var(--at) * 100%);top:50%}
+  .walk__rooms{justify-self:stretch}
+  .walk__rooms ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .walk__room{width:100%;min-height:48px;padding:8px 4px;font-size:.875rem}
+  .walk__hint{position:static;grid-area:hint;justify-self:center;margin-bottom:max(16px,env(safe-area-inset-bottom));transform:none}
+}
+@media (max-aspect-ratio:1/1) and (min-width:600px){
+  .walk__rooms ul{grid-template-columns:repeat(6,auto);justify-content:center}
+  .walk__room{padding:8px 16px;font-size:.9375rem}
+}
+/* a short screen, such as a phone on its side: the rooms in a column beside the picture, no rail, no hint */
+@media (max-height:500px) and (min-aspect-ratio:1001/1000){
+  .walk{--bar:52px;--below:0px}
+  .walk__stage{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:var(--bar) minmax(0,1fr);grid-template-areas:". ." "view rooms";column-gap:14px}
+  /* the bar across both columns, so the button to book does not widen the rooms' column */
+  .walk__back,.walk__book{grid-area:auto;grid-row:1;grid-column:1 / -1}
+  .walk__back{justify-self:start}
+  .walk__book{justify-self:end}
+  .walk__view{justify-self:end;width:min(100%,calc((100vh - var(--bar)) * 16 / 9));width:min(100%,calc((100svh - var(--bar)) * 16 / 9));margin-inline:0}
+  .walk__rooms{grid-area:rooms;align-self:center}
+  .walk__rooms ul{flex-direction:column;flex-wrap:nowrap;gap:4px}
+  .walk__room{width:100%;min-height:44px;padding:6px 14px;font-size:.8125rem}
+  .walk__book{min-height:44px}
+  .walk__rail,.walk__hint{display:none}
 }
 
 /* ---------- motion that runs by itself ---------- */
 @media (prefers-reduced-motion:no-preference){
   /* the first photograph of a page settles slowly from slightly enlarged */
   html:not(.nomotion) .pband:not(.pband--band) .pband__img img{animation:settle-in 16s cubic-bezier(.2,.6,.2,1) both}
+  /* the walkthrough's "Scroll to walk through" points down, gently */
+  html:not(.nomotion) .walk__hint .i{animation:nudge 1.8s var(--ease) infinite}
+  /* and the room's name, on a phone, rises in when the room changes */
+  html:not(.nomotion) .walk__now > span{animation:rise-in .5s var(--ease) both}
 }
 @keyframes settle-in{from{transform:scale(1.1)}to{transform:none}}
+@keyframes nudge{50%{transform:translateY(3px)}}
+@keyframes rise-in{from{opacity:0;transform:translateY(10px)}}
 
 /* ---------- drifting photographs: browsers with scroll-driven animation only ---------- */
 @supports (animation-timeline:view()){

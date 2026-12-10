@@ -24,6 +24,12 @@ const SSR_OUT = join(ROOT, '_build', '.ssr');
 function dims(file) {
   const b = readFileSync(file);
   if (b[0] === 0x89 && b[1] === 0x50) return [b.readUInt32BE(16), b.readUInt32BE(20)];
+  if (b.toString('latin1', 0, 4) === 'RIFF' && b.toString('latin1', 8, 12) === 'WEBP') {
+    const kind = b.toString('latin1', 12, 16);
+    if (kind === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+    if (kind === 'VP8 ') return [b.readUInt16LE(26) & 0x3FFF, b.readUInt16LE(28) & 0x3FFF];
+    if (kind === 'VP8L') { const n = b.readUInt32LE(21); return [1 + (n & 0x3FFF), 1 + ((n >> 14) & 0x3FFF)]; }
+  }
   let i = 2;
   while (i < b.length - 9) {
     if (b[i] !== 0xFF) { i++; continue; }
@@ -36,7 +42,7 @@ function dims(file) {
   throw new Error(`Cannot read the size of ${file}`);
 }
 const IMG = join(ROOT, 'public', 'assets', 'img');
-const sizes = Object.fromEntries(readdirSync(IMG).filter(f => /\.(jpe?g|png)$/i.test(f)).sort().map(f => [f, dims(join(IMG, f))]));
+const sizes = Object.fromEntries(readdirSync(IMG).filter(f => /\.(jpe?g|png|webp)$/i.test(f)).sort().map(f => [f, dims(join(IMG, f))]));
 writeFileSync(join(ROOT, 'src', 'data', 'img-sizes.json'), JSON.stringify(sizes, null, 1) + '\n');
 
 /* ---------- 2 and 3. browser code, then the server renderer ---------- */

@@ -28,7 +28,8 @@ Run these in the project root. Node.js 20.19 or newer is needed.
 |---|---|---|
 | `src/**` | Written by hand: the pages, the components and the facts | Yes |
 | `public/assets/css/site.css` | Written by hand | Yes |
-| `public/assets/img/*` | `_build/make-images.ps1` and `_build/make-logo-cutout.ps1` | No. Change the script and run it again |
+| `public/assets/img/*` | `_build/make-images.ps1` and `_build/make-logo-cutout.ps1`; the floor plans (`plan-*.webp`) by `_build/make-plans.mjs` | No. Change the script and run it again |
+| `public/assets/walk/<slug>/*` | `_build/make-walk-frames.mjs`, from the walkthrough video | No. Run it again |
 | `public/assets/fonts/*` | Downloaded once | No |
 | `site/**` (pages, `assets/js/*`, copies of `public/`), `site/sitemap.xml`, `site/robots.txt` | `npm run build` | No. Emptied and rewritten on every build |
 | `src/data/img-sizes.json` (local only) | `npm run build` | No. Picture sizes read from the files |
@@ -42,11 +43,13 @@ Everything in `public/` is copied into `site/` unchanged. Never edit a file insi
 src/
   settings.js          the form's address and the logo entrance timings
   data/facts.js        the company and the content that repeats across pages
-  data/models.js       MODELS: the six house models, their prices, terms and walkthroughs
+  data/models.js       MODELS: the six house models, their prices, terms, floor plans and walkthroughs
   data/pages.js        PAGES: which pages exist, with titles and descriptions
   lib/links.jsx        relative links, canonical addresses
   lib/reveal.js        the shared "appear on scroll" observer
+  lib/frames.js        downloads a numbered run of pictures, coarse to fine, for story.js and walk.js
   lib/story.js         the engine of the building story on Home: frames, pin, scrub, panels
+  lib/walk.js          the engine of a walkthrough: the scroll picks the picture, room jumps, cross-fades
   lib/seo.js           the <head> of every page, and the structured data
   components/ui.jsx    small parts: icons, pictures, buttons, placeholders
   components/*.jsx     Intro, Header, Facade (the Home hero), BuildStory (the story after it), Footer, Form, sections
@@ -129,7 +132,7 @@ Links come from `useLinks()` in `src/lib/links.jsx`: `page(p)` and `asset(p)` wo
 | `ProjectPage.jsx` | One subdivision. Rendered once for each entry in `PROJECTS` |
 | `HouseModels.jsx` | House Models: the six models as tiles, the way into the walkthrough, and the models side by side |
 | `ModelPage.jsx` | One house model. Rendered once for each entry in `MODELS` |
-| `Walkthrough.jsx` | A model's virtual walkthrough, for each model that has `walk`. An `immersive` page (below) |
+| `Walkthrough.jsx` | A model's virtual walkthrough, for each model that has `walk`: pictures drawn as the page scrolls, run by `lib/walk.js`. An `immersive` page (below) |
 | `HowToBuy.jsx` | How to Buy |
 | `About.jsx` | About |
 | `Contact.jsx` | Contact |
@@ -153,7 +156,7 @@ Shared pieces in `components/sections.jsx`: `PhotoBand` draws the photograph hea
 | `noindex` | Keep the page out of search engines and out of the sitemap |
 | `is404` | Marks the 404 page. See "Addresses and links" below |
 | `formless` | Leave the form half of the footer out |
-| `immersive` | Write the page as `<main>` alone: no logo entrance, header or footer. The walkthrough, which fills the screen |
+| `immersive` | Write the page as `<main>` alone: no logo entrance, header or footer. The walkthrough, which has its own bar |
 | `schema` | Extra structured data for this page |
 
 ## The build: `_build/build.mjs`

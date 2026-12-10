@@ -39,7 +39,7 @@ Defined once as CSS variables at the top of the stylesheet.
 | `--ink` | `#10241B` | Text on light grounds |
 | `--soft` | `#4C6157` | Secondary text on light grounds |
 
-The walkthrough page is the one dark ground that is not green: `#08130E`, a green so deep it reads as black, so the video stands out.
+The walkthrough page is the one dark ground that is not green: `#08130E`, a green so deep it reads as black, so the pictures stand out.
 | `--soft-on-dark` | `#CFE3D6` | Secondary text on green |
 | `--white` | `#fff` | The ground of most sections, cards |
 | `--mist` | `#EEF5EF` | The ground of alternate sections, light cards |
@@ -134,7 +134,7 @@ Class names, grouped by where they are used. The context classes come first, bec
 | `.cta-row` | A row of buttons that wraps |
 | `.go` | A bold link with an arrow and a lime underline, used under cards and sections |
 | `.link` | A link inside text: a lime underline that rises into a highlight |
-| `.tag` | The white label on a picture that says what it is: "Actual photo", "3D render", "Virtual walkthrough" (a still from a walkthrough video), "Site plan" |
+| `.tag` | The white label on a picture that says what it is: "Actual photo", "3D render", "Virtual walkthrough" (a still from a walkthrough video), "Site plan", and "Floor plan", which is green |
 | `.kulang` | A visible placeholder |
 | `.frame` | A rounded box that crops a picture to a ratio: `--43`, `--34`, `--1610`, `--169`. `--plan` shows a whole site plan on white. `--none` holds a placeholder in the middle while a project has no picture |
 | `.ridge` | The ridge line of the hills, drawn by the `Ridge` component |
@@ -187,9 +187,9 @@ A band shows only a strip of its photograph: the panel covers the foot of that s
 | `.compare` | The models side by side: a table on white that scrolls sideways on a narrow screen, with the names held in view |
 | `.mband` | A model's heading: green, with the render whole beside the text in its own shape (`--ar`), never taller than 78% of the screen. The price in lime, the four figures (`.stats`) below |
 | `.terms` | A model's price and terms: the total on a band of sunlight with the financing on a green pill, then the three stages (reservation, down payment, balance or loan), each under a green rule with its number in a green circle, side by side from 900 px |
-| `.walkin` | The way into a walkthrough: a 16:9 still with a red play circle, beside the text |
+| `.walkin` | The way into a walkthrough: a 16:9 still with a red circle and an arrow (not a play button: the walkthrough is not a video), beside the text |
 | `.photos__top`, `.photos__lead` | A wide photograph beside the heading of a gallery. From 1000 px they share the gallery's four columns, so the edges line up |
-| `.walk` | The walkthrough page. The whole screen on `#08130E`: a bar at the top (back to the model, the title, a small "Book a site visit"), the video whole in the middle, and at the foot the progress line with a mark at each cut, the room buttons as outlined pills (the room on screen filled white) and the round controls, all 48 px tall. The video is never cropped, so its own words stay whole. A phone held upright puts the rooms three to a row; a short screen, such as a phone on its side, tightens the bars and drops the hint |
+| `.walk` | The walkthrough page, on `#08130E`. A tall track (`.walk__track`) scrolls past a stage that stays on screen (`.walk__stage`, sticky): a bar at the top (back to the model, the title, the room buttons as outlined pills with the room on screen filled white, a small "Book a site visit"), the picture whole in the middle (`.walk__view`, 16:9, never cropped, so the video's own words stay whole), and on the right a rail with a lime dot for each stop that fills as the visitor goes. "Scroll to walk through" on a dark pill until they start. Narrower screens put the rooms under the picture; a phone held upright puts the room's name large above it and the rooms three to a row under it, with the rail across; a phone on its side puts the rooms in a column beside it. The end (`.walk__end`) rises over the last picture on a shade that deepens from the top, and the bar, rooms and rail fade out (`data-end`) |
 
 **Inner pages**
 
@@ -200,6 +200,7 @@ A band shows only a strip of its photograph: the panel covers the foot of that s
 | `.prows`, `.prow` | The project rows on Projects: a picture and a green plate. `.prow--flip` swaps the sides |
 | `.spec` | A list of label and value pairs |
 | `.plan` | The site development plan |
+| `.plans`, `.plan--draw` | A house model's floor plans: one beside the heading (`.split--plan`, never taller than the screen), or two or three side by side at one scale, each named under it. Each is a link on white with a thin rule that turns green on hover. Where the browser has scroll-driven animation, each draws itself from the top as it scrolls into view: a mask uncovers it behind a green line with a lime glow, the next one a little later. Still under reduced motion and `?nomotion` |
 | `.near` | The list of nearby places with travel times |
 | `.licence` | A white card beside the text: the registrations on About, the licences on each subdivision page, financing and requirements on How to Buy |
 | `.split` | Text on one side, a picture or a list on the other. `--flip`, `--even`, `--plan`, `--faq` |

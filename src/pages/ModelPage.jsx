@@ -20,10 +20,66 @@ const Gallery = ({ list, tag }) => (
   </div>
 );
 
+// The floor plans, from the architect's sheets (_build/make-plans.mjs). One plan stands beside its words, like a
+// project's site plan; two or three stand side by side under them, at the same scale. Each draws itself from the top
+// as it scrolls into view (CSS: "a house model's floor plans" in site.css), and opens at full size.
+const FLOORS = { ground: 'Ground floor', second: 'Second floor', roofdeck: 'Roof deck' };
+const floorNames = plans => plans.map(([f], i) => (i ? FLOORS[f].toLowerCase() : FLOORS[f])).join(', ').replace(/, ([^,]*)$/, ' and $1');
+function Plans({ m, cls }) {
+  const { asset } = useLinks();
+  const one = m.plans.length === 1;
+  const sizes = one ? '(min-width: 900px) 62vw, 100vw' : m.plans.length === 2 ? '(min-width: 700px) 46vw, 100vw' : '(min-width: 900px) 31vw, (min-width: 600px) 46vw, 100vw';
+  const head = (
+    <>
+      <p className="eyebrow">Floor plan</p>
+      <Words as="h2" id="plan-h" text={one ? 'Room by room.' : 'Floor by floor.'} />
+      <R as="p" className="lede" delay={80}>{one ? 'The architect’s plan, with every room and its measurements in millimetres.' : `The architect’s plans of the ${floorNames(m.plans).toLowerCase()}, with every room and its measurements in millimetres.`}</R>
+      <R as="p" className="note" delay={140}>Open a plan to see it at full size.</R>
+    </>
+  );
+  const list = m.plans.map(([f, alt], i) => {
+    const file = `plan-${m.slug}-${f}.webp`;
+    return (
+      <R as="figure" className="plan plan--draw" key={f} delay={i * 120} style={{ '--i': i }}>
+        <a href={asset('img/' + file)} aria-label={`Open the ${FLOORS[f].toLowerCase()} plan of the ${m.name} at full size`}>
+          <Img file={file} srcset={srcsetOf({ file, small: `plan-${m.slug}-${f}-800.webp` })} alt={alt} sizes={sizes} />
+        </a>
+        <span className="tag">Floor plan</span>
+        {!one && <figcaption>{FLOORS[f]}</figcaption>}
+      </R>
+    );
+  });
+  return (
+    <section className={cls} id="plan" aria-labelledby="plan-h">
+      {one ? (
+        <div className="container split split--plan">
+          <header className="split__text">{head}</header>
+          {list}
+        </div>
+      ) : (
+        <div className="container">
+          <header className="section__head">{head}</header>
+          <div className={`plans plans--${m.plans.length}`}>{list}</div>
+        </div>
+      )}
+    </section>
+  );
+}
+
 const TITLES = { 'in-house': 'Pay it in-house.', 'pag-ibig': 'With a Pag-IBIG loan.' };
-const LEDES = {
-  'in-house': 'Reserve, pay the down payment over 6 to 24 months, then pay the balance to the developer over 5 or 10 years.',
-  'pag-ibig': 'Reserve, pay the down payment, then pay the rest through a Pag-IBIG housing loan over 5 to 30 years.',
+// The line under the title, from the terms themselves: 'Pay the down payment over 12 months, then the balance to the
+// developer over 5 or 10 years.'
+const span = (list, unit) => {
+  const n = list.map(([t]) => parseInt(t, 10));
+  return `${n.length > 1 ? `${n[0]} to ${n[n.length - 1]}` : n[0]} ${unit}`;
+};
+const lede = p => {
+  const first = p.reservation ? 'Reserve, pay the down payment' : 'Pay the down payment';
+  const over = p.downMonths ? ` over ${span(p.downMonths, 'months')}` : '';
+  const years = p.balanceTerms.map(([t]) => parseInt(t, 10));
+  return p.kind === 'pag-ibig'
+    ? `${first}${over}, then pay the rest through a Pag-IBIG housing loan over ${span(p.balanceTerms, 'years')}.`
+    : `${first}${over}, then pay the balance to the developer over ${years.join(' or ')} years.`;
 };
 
 export default function ModelPage({ m }) {
@@ -74,12 +130,14 @@ export default function ModelPage({ m }) {
             <Words as="h2" id="in-h" text="What it includes." />
             <dl className="spec">
               <div><dt>Where it is built</dt><dd>{place ? <><a className="link" href={page('projects/' + place.slug)}>{place.name}</a>, {place.where}</> : <K what={`saang project itinatayo ang ${m.name}`} />}</dd></div>
-              <div><dt>Floor plan</dt><dd><K what={`floor plan ng ${m.name}`} /></dd></div>
+              <div><dt>Floor plan</dt><dd>{m.plans ? <a className="link" href="#plan">{m.plans.length > 1 ? floorNames(m.plans) : 'Single storey'}</a> : <K what={`floor plan ng ${m.name}`} />}</dd></div>
             </dl>
           </div>
           <ul className="ticks">{m.rooms.map(r => <li key={r}>{r}</li>)}</ul>
         </div>
       </section>
+
+      {m.plans && <Plans m={m} cls={tone()} />}
 
       {m.walk && <WalkIn m={m} place={place} cls={n++ % 2 && 'section--mist'} />}
 
@@ -109,7 +167,7 @@ export default function ModelPage({ m }) {
           <header className="section__head">
             <p className="eyebrow">Price and terms</p>
             <Words as="h2" id="price-h" text={m.pay ? TITLES[m.pay.kind] : 'Ask for the computation.'} />
-            <R as="p" className="lede" delay={80}>{m.pay ? LEDES[m.pay.kind] : `The office gives the down payment and the monthly amounts for the ${m.name} on request.`}</R>
+            <R as="p" className="lede" delay={80}>{m.pay ? lede(m.pay) : `The office gives the down payment and the monthly amounts for the ${m.name} on request.`}</R>
           </header>
           <Terms m={m} />
           <p className="note">Prices and terms can change. Ask the office for the current computation before you reserve.</p>

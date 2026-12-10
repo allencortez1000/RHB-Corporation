@@ -17,7 +17,7 @@ History, all on 9 December 2026:
 | `public/rabino-scroll/mobile/0000.webp` … `0239.webp` | 240 frames, 720 by 1280, framed for phones. About 5 MB |
 | `public/rabino-scroll/poster-*.webp` | The plan and the last view, in both shapes. The last view is the still version (see below) |
 | `src/components/BuildStory.jsx` | The section, and the words of the six panels |
-| `src/lib/story.js` | The engine: loading the frames, drawing them, the pin and the scrub, switching the panels |
+| `src/lib/story.js` | The engine: loading the frames, drawing them, the pin and the scrub, switching the panels. The loader itself is `src/lib/frames.js`, shared with the house model walkthrough |
 | `public/assets/css/site.css` | The part headed "Home: the building story" |
 | `src/data/facts.js` | `NUMBERS`, `PROJECTS` and `STEPS`, which the panels share with the rest of Home |
 | `_build/clean-plan-frames.mjs` | Takes the plan's lettering and details out of the frames (see "The plan, walls only") |

@@ -69,6 +69,7 @@ To check another address, such as the hosted site, set `QA_BASE` first (`$env:QA
 | `homestates.mjs` | None | Home with motion (numbers land on the right values, nothing left hidden), under reduced motion (nothing running, nothing hidden), and with JavaScript off (nothing invisible) |
 | `footstates.mjs` | None | The footer under reduced motion, with JavaScript off, and by keyboard |
 | `story.mjs` | `[<width>x<height> …]` | The Home hero, the building story, at the six test sizes or the ones given: a picture of every chapter in `out/story/`, the frames loaded before scrolling, the frame shown against the frame asked for, hidden panels that can take focus, the last panel against the building; then a tablet turned, the still versions, the keyboard and the ↓ links. See [build-story.md](build-story.md) |
+| `walk.mjs` | `<slug> <width>x<height> [touch] [dpr=N] [nomotion]` | A walkthrough as a visitor uses it: the top, a third and two thirds of the way down, the fourth room button, the end halfway up and the end. For each, a picture in `out/walk/` and the frame on the canvas, the room marked as current and the picture's size and place. Then the pictures downloaded, by set, and any errors |
 | `cuts.mjs` | `<video.mp4> [step in seconds, default 0.1]` | Finds the cuts in a walkthrough video: steps through it, compares each frame with the one before, and prints the second at which each new shot starts, and the light at each second. Writes only `out/cuts/page.html`. Used to set a walkthrough's stops ([content-guide.md](content-guide.md)) |
 | `perf.mjs` | `[label] [runs]` | Home as a phone on a slow connection with a 4x slower processor, from a fresh start, as a mobile Lighthouse run does: the median LCP and its element, CLS, time spent in long tasks, bytes transferred and bytes of hero frames |
 
@@ -89,6 +90,18 @@ node ../_build/qa/contrast.mjs index.html 1440x900 .facts
 2. **Structure**, per page: exactly one `<h1>`; a title and a description, neither repeated on another page; a canonical link unless the page is `noindex`; the Open Graph tags; the language; alt text and width and height on every picture; structured data that parses; no skipped heading level. A page with a problem is marked `CHECK`, a clean page `ok`.
 3. **The form**, at phone width: arriving with `?about=` selects the right choice; sending it empty shows the three messages and moves focus to the first field; a bad email is caught; a good submission composes the email to the office.
 
+### Results on 10 December 2026, after the second flyers, the floor plans and the scrolling walkthrough
+
+In Chrome on Windows, on the local server.
+
+- **Build and checks.** 22 pages, 20 addresses in the sitemap, 32 placeholders. Links: 1,731 internal references on 22 pages, none broken. Structure: all 22 pages `ok`. The form test passed in every part.
+- **The walkthrough** (`walk.mjs`), at 1440 by 900, 1024 by 768 (touch), 390 by 844 (touch, 3x) and 844 by 390 (touch, 3x), and with `?nomotion`. A third of the way down shows frame 132, the living area, and two thirds frame 247, the first bedroom; the fourth room button lands on frame 200, the first picture of the first bedroom, and marks it as current. The end rises over the last picture and the bar fades. The picture is never cropped and nothing covers it: 1440 by 810 under the bar at 1440, 390 by 219 on an upright phone, 601 by 338 beside the room column on a phone on its side. Wide screens took the 1600 set (400 pictures, 17 MB), phones the 960 set (9.5 MB). With `?nomotion`, eight pictures (about 300 KB), one for each room. No errors.
+- **The glide.** Three turns of the mouse wheel (100 px each) moved the canvas through frames 0, 3, 5, 7, 8, 9 … 33: every step drawn, no jump.
+- **Without JavaScript** the walkthrough is one screen: the first picture, the bar, and a note at the top that the walkthrough needs JavaScript, with a link to the model.
+- **The floor plans** at 1440 and 390, still and halfway through drawing: every label whole, no part of a title block.
+- **Price and terms** on the Hera page at 1440 and the Kasandra page at 390, and the Melvin example on How to Buy: the amounts as on the flyers.
+- **Not checked:** Safari, Firefox, a real phone, and the walkthrough on a slow connection.
+
 ### Results on 10 December 2026, after the six house models got their own pages
 
 In Chrome on Windows, on the local server.
@@ -99,7 +112,7 @@ In Chrome on Windows, on the local server.
 - **The walkthrough**, at 1440 by 900, 1920 by 960, 390 by 844 and 844 by 390. The Kitchen button plays from 15 s and holds at 19.9 s; the button is marked as current and screen readers hear "Kitchen, 3 of 7". End plays the bathroom to 39.9 s, then the end screen appears and takes the focus. The room buttons and controls are 48 px tall at every size, and all fit on a phone on its side. `cuts.mjs` on the Melvin video finds the six cuts the stops use, at 12, 15, 20, 25, 30 and 35 s (about two minutes).
 - **The menu.** The panels of Projects and House Models, opened by their buttons at 960, 1024, 1100 and 1280 wide, stay inside the screen; at 960 the House Models panel ends 19 px from the edge. The phone menu at 390 by 844 and 360 by 640 lists the six models under House Models, marks the page that is open, and scrolls to its Messenger and Call buttons.
 - **The Joyce page's photographs** at 1440, 1024, 768 and 390: from 1000 px the wide photograph stands beside the heading and lines up with the gallery's last two columns; below that it stands above the gallery.
-- **Not checked:** Safari on macOS and iOS, Firefox, a real phone, and the walkthrough on a slow connection (the video is 18 MB).
+- **Not checked:** Safari on macOS and iOS, Firefox, a real phone, and the walkthrough on a slow connection (the video was 18 MB; it has since become pictures).
 
 Two things that look like faults in pictures and are not:
 - A picture of one section taller than the screen (Playwright's element screenshot) can show the "Skip to the content" link and the header in the middle of the section. On a real screen the link stays 80 px above the top until it has the focus, which was measured at 390 and 768 wide.

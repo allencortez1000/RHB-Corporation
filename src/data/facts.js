@@ -114,8 +114,8 @@ export const TICKER = ['Amica Residences Orion', 'Sabatan, Orion', 'Amica Reside
 // Shown on How to Buy and written into its FAQPage structured data. Answer only from what the company has published.
 export const FAQ = [
   ['Do you sell lots, houses, or both?', `Both. ${F.name} sells lots in its subdivisions in Bagac and Orion, and builds six house models, from the Melvin at 51.6 sqm to the Hera at 206 sqm.`],
-  ['Can I pay in instalments?', 'Yes. The Melvin and Joyce house models are offered with in-house financing: a ₱50,000 reservation, the rest of the 20% down payment over 6, 12 or 24 months, then the balance over 5 years at 0% or 10 years at 7.1%. Terms for lots differ per project, so ask the office for the current price list.'],
-  ['Can I use a Pag-IBIG housing loan?', 'The Kasandra house model is offered with Pag-IBIG financing: after the reservation and the down payment, a loan of ₱3,500,000 paid over 5 to 30 years. Ask the office which financing applies to the house or lot you choose.'],
+  ['Can I pay in instalments?', 'Yes. All six house models are offered with in-house financing: a down payment of 20% of the price, paid monthly, then the balance paid monthly to the developer over 5 years at 0% or over 10 years. Each model’s page gives its amounts. Terms for lots differ per project, so ask the office for the current price list.'],
+  ['Can I use a Pag-IBIG housing loan?', 'The house models are published with in-house financing. Ask the office whether a Pag-IBIG housing loan can be used for the house or lot you choose.'],
   ['Where is your office?', `${F.street}, ${F.town}, ${F.province} ${F.zip}.`],
   ['How do I book a site visit?', `Fill in the form on the Contact page, send a message on Messenger, or call the office on ${F.phone}.`],
 ];

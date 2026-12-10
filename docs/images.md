@@ -71,7 +71,7 @@ Writing the alt text: say what the picture shows, in a sentence, as you would to
 ## Rules for pictures
 
 - **Real photographs and the developer's own renders and plans only.** No cartoon illustration.
-- **Label what kind of picture it is.** Every content picture carries a `.tag`: "Actual photo", "3D render", "Virtual walkthrough" (a still from a walkthrough video, whose furniture is virtual staging) or "Site plan". A render must never pass for a photograph.
+- **Label what kind of picture it is.** Every content picture carries a `.tag`: "Actual photo", "3D render", "Virtual walkthrough" (a still from a walkthrough video, whose furniture is virtual staging), "Site plan" or "Floor plan". A render must never pass for a photograph.
 - **No other company's logo.** Two of the client's interior renders show streaming-service logos on a television and are not used for that reason.
 - **Stock photography** was allowed by the owner (from Unsplash) but none is used. Every picture on the site comes from the client.
 
@@ -108,7 +108,6 @@ Stills from the Melvin walkthrough video, labelled "Virtual walkthrough" where t
 
 | File | Shows | Used |
 |---|---|---|
-| `walk-melvin-poster.jpg` | The video's first frame (0 s): the company's logo over the street | The walkthrough page, until the video can play |
 | `walk-melvin-bedroom-1600.jpg`, `-800.jpg` | The first bedroom (21.6 s), 16:9 | "Step inside the Melvin." on House Models and on the Melvin page |
 
 Site plans:
@@ -118,6 +117,14 @@ Site plans:
 | `amica-orion-site-plan.jpg` | Amica Residences Orion page |
 | `amica-bataan-site-plan.jpg` | Amica Residences Bataan page |
 | `dlandsource-ville-site-plan.jpg` | D’Landsource Ville: its card, its row and its page |
+
+Floor plans, labelled "Floor plan", made by `_build/make-plans.mjs` and not by `make-images.ps1` ([content-guide.md](content-guide.md)):
+
+| File | Used |
+|---|---|
+| `plan-<slug>-<floor>.webp` (up to 1400 pixels wide) and `-800.webp`, for each model and each floor: `ground`, `second` (all but the Melvin), `roofdeck` (Athena and Hera). Thirteen floors, 20 to 131 KB each | The model's page, "Room by room." or "Floor by floor.". A click opens the large one |
+
+They are cut from the architect's sheets (PDFs, kept in `client-photos/model-houses/floor-plans/` and not published), which also carry the owner's name, the architect's and engineers' names and licence numbers, and a lot's address. The cuts take the drawing of each floor alone. The lines are redrawn in the site's ink green on white, a little darker than on the sheet so thin lines survive the smaller size.
 
 Brand:
 
@@ -140,9 +147,16 @@ There is no vector original yet. The logo comes from the JPG on the company's Fa
 
 When the client supplies a vector file or a clean transparent PNG, replace `logo-rabino.png` (keeping its name, or updating `schema()` and the sharing picture), remake the cutout from it (used by `Header.jsx` and `Intro.jsx`), and make the favicons and the sharing picture again.
 
-## Video
+## The walkthrough pictures
 
-`public/assets/video/melvin-walkthrough.mp4` is the Melvin walkthrough exactly as supplied on 10 December 2026 (the original is `client-photos/video/melvin_walkthrough.mp4`): H.264, 1920 by 1080, 40 seconds, no sound track, 18 MB. It was not made smaller, because this computer has no video tool (ffmpeg); a smaller copy for phones is listed in [open-items.md](open-items.md). Only the walkthrough page loads it, when it is opened. Its rooms and the seconds where each starts are in `src/data/models.js` ([content-guide.md](content-guide.md) says how to find them for a new video).
+The site has no video. The Melvin walkthrough, as supplied on 10 December 2026 (`client-photos/video/melvin_walkthrough.mp4`: H.264, 1920 by 1080, 40 seconds, no sound track, 18 MB), is kept on the working computer only. `_build/make-walk-frames.mjs` cut it into ten pictures a second, WebP at quality 0.7, and the walkthrough page draws them as the visitor scrolls ([behaviour.md](behaviour.md)):
+
+| Folder | Pictures | Size | Loaded by |
+|---|---|---|---|
+| `public/assets/walk/melvin/l/` | `0000.webp` to `0399.webp`, 1600 by 900 | 17 MB in all, about 44 KB each | Wider screens |
+| `public/assets/walk/melvin/s/` | The same, 960 by 540 | 9.5 MB in all, about 24 KB each | Phones (a picture drawn 1100 device pixels wide or less) |
+
+Picture `0000` (the company's logo over the street) is in the HTML, so it shows before the rest arrive. With reduced motion, `?nomotion` or a data saver, only the seven pictures that stand for the rooms are loaded (about 300 KB). The rooms and the seconds where each starts are in `src/data/models.js` ([content-guide.md](content-guide.md) says how to find them for a new video). Until 10 December 2026 the page played the video itself, from `public/assets/video/`; that copy and its poster, `walk-melvin-poster.jpg`, are gone.
 
 ## Fonts
 

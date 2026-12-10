@@ -6,10 +6,11 @@ import { Btn, Email, Go, R, Words } from '../components/ui.jsx';
 
 // 'Melvin and Joyce': the names of the models with that kind of financing
 const namesWith = kind => MODELS.filter(m => m.pay?.kind === kind).map(m => m.name).join(', ').replace(/, ([^,]*)$/, ' and $1');
+const FINANCING = [['in-house', 'In-house financing'], ['pag-ibig', 'Pag-IBIG']].filter(([k]) => MODELS.some(m => m.pay?.kind === k));
 
 export default function HowToBuy() {
   const { page, visitUrl } = useLinks();
-  const joyce = MODELS.find(m => m.slug === 'joyce');
+  const sample = MODELS.find(m => m.slug === 'melvin');
   return (
     <>
       <PhotoBand id="buy-h" crumbs={[['How to Buy', 'how-to-buy']]} title="Four steps, in order." eager
@@ -30,9 +31,9 @@ export default function HowToBuy() {
           <header className="section__head">
             <p className="eyebrow">A sample computation</p>
             <Words as="h2" id="calc-h" text="How the stages add up." />
-            <R as="p" className="lede" delay={80}>The published terms for the Joyce house model, as an example. Each house model has its own; lot prices and terms differ per project.</R>
+            <R as="p" className="lede" delay={80}>The published terms for the {sample.name} house model, as an example. Each house model has its own; lot prices and terms differ per project.</R>
           </header>
-          <Terms m={joyce} />
+          <Terms m={sample} />
           <p className="note">See the terms of every model on its page, under <a className="link" href={page('house-models')}>House Models</a>.</p>
         </div>
       </section>
@@ -41,10 +42,9 @@ export default function HowToBuy() {
         <div className="container split split--even">
           <div className="split__text">
             <p className="eyebrow">Ways to pay</p>
-            <Words as="h2" id="pay-h" text="In-house, or with Pag-IBIG." />
+            <Words as="h2" id="pay-h" text={FINANCING.length > 1 ? 'In-house, or with Pag-IBIG.' : 'Pay the developer directly.'} />
             <ul className="pills">
-              <li><strong>In-house financing:</strong> {namesWith('in-house')}</li>
-              <li><strong>Pag-IBIG:</strong> {namesWith('pag-ibig')}</li>
+              {FINANCING.map(([k, label]) => <li key={k}><strong>{label}:</strong> {namesWith(k)}</li>)}
             </ul>
             <p className="note">As published for the house models. Ask the office which financing applies to the lot or house you choose, and about paying in cash.</p>
           </div>

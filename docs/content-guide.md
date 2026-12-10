@@ -62,7 +62,7 @@ If licence numbers, prices or status are not known, leave the placeholders that 
 
 ## Edit a house model
 
-Change its entry in `MODELS` (`src/data/models.js`). The comment at the top of that file describes every field, and records the mistakes in the developer's flyers that the entries correct. One entry feeds:
+Change its entry in `MODELS` (`src/data/models.js`). The comment at the top of that file describes every field, and says which flyers the prices and terms come from. One entry feeds:
 
 - its tile and its row in "Side by side." on House Models
 - its own page, `house-models/<slug>/` (`ModelPage.jsx`), and the title and description of that page in `PAGES`, which are made from its numbers
@@ -70,9 +70,9 @@ Change its entry in `MODELS` (`src/data/models.js`). The comment at the top of t
 - its row on Home, under "Six house models."
 - the form's list of choices, as "<Name> house model"
 - its walkthrough page, when it has `walk`
-- How to Buy, where the in-house and Pag-IBIG lists name every model with that kind of `pay`, and the Joyce's terms are the worked example
+- How to Buy, where the list for each kind of financing names every model with that kind of `pay` (a kind no model has is left out, and the heading follows), and the Melvin's terms are the worked example
 
-Payment terms: `pay.kind` is `'in-house'` or `'pag-ibig'`; the page's heading and first paragraph follow it. When the flyer gives no terms, set `pay: null`, and the page asks for the computation instead. When a figure on a flyer does not add up, do not publish it: set that part to `null` (it shows a placeholder), add a line to the comment at the top of the file, and tell the owner.
+Payment terms: `pay.kind` is `'in-house'` or `'pag-ibig'`; the page's heading follows it, and the line under the heading is made from the terms. Set `reservation` to `null` when the flyer gives none: the stages then start with the down payment, and "20% of the price" is worked out from the price. When the flyer gives no terms, set `pay: null`, and the page asks for the computation instead. When a figure on a flyer does not add up, do not publish it: set that part to `null` (it shows a placeholder), add a line to the comment at the top of the file, and tell the owner.
 
 Written out by hand, to change when the facts change:
 
@@ -91,15 +91,26 @@ Peso amounts must include the `₱` sign. The stylesheet sets them in the displa
 3. Change the places written out by hand (above).
 4. Rebuild and check House Models (the tiles are three to a row on wide screens, so a seventh starts a row of its own), the new page, Home, the menu panel at 1024 and 1440 pixels, and the phone menu.
 
-## Add a walkthrough video
+## Add or change floor plans
 
-The page at `house-models/<slug>/walkthrough/` plays the video room by room: each room is a stop, which plays from one second to another and then holds on that frame. The Melvin's is the example.
+The plans on a model's page come from the architect's sheets, which name the owner, the architect and engineers, their licence numbers and a lot's address. None of that may be published, so only the drawing of each floor is cut out.
 
-1. Keep the original in `client-photos/video/`. Copy it to `public/assets/video/<slug>-walkthrough.mp4`. It must be MP4 (H.264); it plays muted, so a sound track is never heard.
-2. Find the cuts: `node _build/qa/cuts.mjs public/assets/video/<slug>-walkthrough.mp4` (about two minutes for 40 seconds of video; remove `out/` afterwards). It prints the second at which each new shot starts, and the light at each second, so a logo or a title fading out shows too. Watch the video once to name the room in each shot.
-3. Make two stills, saved as PNG in `client-photos/model-houses/` and made with `Make` lines: the first frame, 1280 wide, for the poster the page shows before the video can play, and a frame of a good room, 1600 and 800 wide, for "Step inside" on the model's page.
-4. Add `walk` to the model's entry: `video`, `poster`, `length` (the video's seconds), `still` (`file`, `small`, `alt`), `stops` and `again`. Each stop is `[room, from, to]`: it plays from `from` and holds at `to`, set just before the next cut (14.9 for a cut at 15), so the next shot never flashes in. The same room may come twice, as the Melvin's kitchen does: the room buttons show it once and jump to its first stop. `again` is where the outside starts when it is chosen a second time, after any logo has gone.
-5. Rebuild. The walkthrough page, the "Walk through it" button on the model's page and the "Step inside" section appear by themselves. House Models shows "Step inside" for the first model that has a walkthrough. Check the page at 1440 by 900, 390 by 844 and 844 by 390 (a phone on its side): the room buttons must all show and the picture must not be covered.
+1. Keep the PDF in `client-photos/model-houses/floor-plans/`. Turn it into a picture 7000 pixels wide: `powershell -File _build/pdf-to-png.ps1 -Pdf "<sheet>.pdf" -OutDir client-photos/model-houses/floor-plans -Name <slug>-sheet.png`.
+2. In `_build/make-plans.mjs`, set the model's floor size in `SIZE` (the same for all its floors, so they show at one scale) and where each floor starts in `PLANS`. Leave out the grid bubbles, the roof plan, the title block and anything with a name or number in it.
+3. Run `node _build/make-plans.mjs <slug>`. It writes `plan-<slug>-<floor>.webp` and `-800.webp` to `public/assets/img/`. Open both and check that every label is whole and nothing private shows.
+4. Add `plans` to the model's entry: `[floor, alt]` for each floor, lowest first, where floor is `'ground'`, `'second'` or `'roofdeck'` and the alt text lists the floor's rooms.
+5. Rebuild. The plans section, the "Floor plan" line under "What it includes." and its link appear by themselves.
+
+## Add a walkthrough
+
+The page at `house-models/<slug>/walkthrough/` is not a video player: the video is cut into pictures, and the page draws them as the visitor scrolls ([behaviour.md](behaviour.md)). The Melvin's is the example.
+
+1. Keep the original in `client-photos/video/<slug>_walkthrough.mp4`. It is not published.
+2. Find the cuts: `node _build/qa/cuts.mjs client-photos/video/<slug>_walkthrough.mp4` (about two minutes for 40 seconds of video; remove `out/` afterwards). It prints the second at which each new shot starts, and the light at each second, so a logo or a title fading out shows too. Watch the video once to name the room in each shot.
+3. Add `walk` to the model's entry: `fps` (10), `length` (the video's seconds), `still` and `stops`. Each stop is `[room, from, to]`: the room starts at `from` (for the first, after any logo has cleared), and `to`, set just before the next cut (14.9 for a cut at 15), is the one picture that stands for the room under reduced motion. The same room may come twice, as the Melvin's kitchen does: the room buttons show it once and jump to its first stop.
+4. Cut the pictures: `node _build/make-walk-frames.mjs <slug>`, in the background (about ten minutes for 40 seconds). It writes `public/assets/walk/<slug>/l/` (1600 by 900) and `s/` (960 by 540), `length × fps` pictures each. For the Melvin: 400 each, 17 MB and 9.5 MB.
+5. Make a still of a good room for "Step inside" on the model's page: a PNG in `client-photos/model-houses/` and two `Make` lines, 1600 and 800 wide ([images.md](images.md)). Set it as `still` (`file`, `small`, `alt`).
+6. Rebuild. The walkthrough page, the "Walk through it" button on the model's page and the "Step inside" section appear by themselves. House Models shows "Step inside" for the first model that has a walkthrough. Check the page at 1440 by 900, 1024 by 768, 390 by 844 and 844 by 390 (a phone on its side), and with `?nomotion`: the room buttons must all show, the picture must not be covered, and each room button must land on its room.
 
 ## Change the buying steps, the questions, or the ticker
 

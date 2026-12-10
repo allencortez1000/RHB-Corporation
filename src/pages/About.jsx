@@ -22,7 +22,7 @@ export default function About() {
           <ol className="timeline">
             <R as="li"><span className="timeline__n"><Count n={2014} /></span><p>Started as a single proprietorship.</p></R>
             <R as="li" delay={100}><span className="timeline__n"><Count n={2020} /></span><p>Became a corporation: {F.name}.</p></R>
-            <R as="li" delay={200}><span className="timeline__n"><Count n={120} /></span><p>Employees today.</p></R>
+            <R as="li" delay={200}><span className="timeline__n"><Count n={158} /></span><p>Employees today.</p></R>
           </ol>
         </div>
       </section>

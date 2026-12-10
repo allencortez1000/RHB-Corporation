@@ -164,9 +164,9 @@ Make 'model-houses\athena_render.png'                      $null 1400 'model-ath
 Make 'model-houses\athena_render.png'                      $null  720 'model-athena-720.jpg' 80
 Make 'model-houses\hera_render.png'                        $null 1400 'model-hera.jpg' 80
 Make 'model-houses\hera_render.png'                        $null  720 'model-hera-720.jpg' 80
-# Stills of the Melvin walkthrough video (client-photos\video\melvin_walkthrough.mp4), saved as PNG from Chrome:
-# its first frame, the logo on the blurred street, is the video's poster; the first bedroom at 21.6 s leads to it.
-Make 'model-houses\melvin_walkthrough-0s.png'              $null 1280 'walk-melvin-poster.jpg' 74
+# A still of the Melvin walkthrough video (client-photos\video\melvin_walkthrough.mp4), saved as PNG from Chrome:
+# the first bedroom at 21.6 s, for the way into the walkthrough. The walkthrough's own pictures come from
+# _build/make-walk-frames.mjs.
 Make 'model-houses\melvin_walkthrough-21.6s.png'           $null 1600 'walk-melvin-bedroom-1600.jpg' 78
 Make 'model-houses\melvin_walkthrough-21.6s.png'           $null  800 'walk-melvin-bedroom-800.jpg' 80
 

@@ -39,7 +39,7 @@ Placeholders are named where they appear. The full list is in [open-items.md](op
   Contact and Thank you show only parts 2 and 3, because they already hold the form or its answer.
 - **Action bar on phones.** Below 768 pixels, a bar fixed to the bottom of the screen appears after the first screen has been scrolled past: Message, Call, and a red "Site visit" button.
 
-The walkthrough page has none of these: it fills the screen ([The Melvin walkthrough](#the-melvin-walkthrough)).
+The walkthrough page has none of these: it has its own bar ([The Melvin walkthrough](#the-melvin-walkthrough)).
 
 ## Home
 
@@ -87,7 +87,7 @@ How the five differ today:
 Title: "House Models from 51.6 to 206 sqm | Rabino Home Builders"
 
 1. **Heading, "Six houses to choose from."** On green, with no photograph: the breadcrumb, a sentence from the smallest model to the largest, "Book a site visit", and six square tiles, three to a row on wide screens. Each tile is the model's 3D render with its name, floor area, bedrooms and price, and the whole tile is a link to its page. The Hera's tile says "New".
-2. **"Step inside the Melvin."** A still of a bedroom from the walkthrough, labelled "Virtual walkthrough", a sentence saying the furniture is virtual staging, and "Start the walkthrough".
+2. **"Step inside the Melvin."** A still of a bedroom from the walkthrough, labelled "Virtual walkthrough", with a red circle and an arrow on it (not a play button: the walkthrough is not a video), a sentence saying the furniture is virtual staging, and "Start the walkthrough".
 3. **Compare, "Side by side."** The six in a table: floor area, lot area, bedrooms, bathrooms, price and financing. On a narrow screen it scrolls sideways and the names stay in view. A note says the prices are total contract prices from the developer's flyers of December 2026, and can change.
 
 ## A house model page
@@ -95,35 +95,35 @@ Title: "House Models from 51.6 to 206 sqm | Rabino Home Builders"
 One page per entry in `MODELS`, all from `src/pages/ModelPage.jsx`. Title: "<Name> House Model: <floor area> sqm, <bedrooms> Bedrooms | Rabino Home Builders".
 
 1. **Heading.** On green: the breadcrumb, "House model" ("New house model" for the Hera), the name, an introduction, the price ("Total contract price", or "Starting at" when the flyer says so), "Ask about <Name>", which opens the form with that model chosen, and, for the Melvin, "Walk through it". Beside the text, the developer's render, whole, labelled "3D render". Below, four figures that count up: floor area, lot area, bedrooms, bathrooms.
-2. **The house, "What it includes."** Where it is built (a link to the subdivision, or a placeholder), the floor plan (a placeholder until the plans come), and what the house includes, as the flyer lists it.
-3. **Melvin only, "Step inside the Melvin."** As on House Models.
-4. **Joyce only, the finished house, "Outside and in."** A wide photograph of the carport side beside the heading, then four photographs: the front, the living area twice, the hallway. All labelled "Actual photo".
-5. **Price and terms.** "Pay it in-house." (Melvin, Joyce) or "With a Pag-IBIG loan." (Kasandra): the total price and the financing, then three stages: the reservation, the down payment with its monthly amounts, and the balance or the Pag-IBIG loan with its monthly amounts for each term. Karla, Athena and Hera have no published terms: "Ask for the computation.", a placeholder, and a button that opens the form. Then a note that prices and terms can change.
-6. **Joyce only, sample interiors, "Ideas for the rooms."** Four pictures, each labelled "3D render", with a sentence saying they are renders and not photographs.
-7. **"The other models."** The other five as tiles, then "All house models".
+2. **The house, "What it includes."** Where it is built (a link to the subdivision, or a placeholder), the floors of the plan ("Single storey", or "Ground floor, second floor and roof deck"), a link down to the plans, and what the house includes, as the flyer lists it.
+3. **The floor plans.** The architect's plan of each floor, with every room and its measurements in millimetres, labelled "Floor plan". The Melvin's one plan stands beside the heading "Room by room."; the others have two or three plans side by side under "Floor by floor.", each named under it. Each plan draws itself from the top as it scrolls into view, and opens at full size.
+4. **Melvin only, "Step inside the Melvin."** As on House Models.
+5. **Joyce only, the finished house, "Outside and in."** A wide photograph of the carport side beside the heading, then four photographs: the front, the living area twice, the hallway. All labelled "Actual photo".
+6. **Price and terms, "Pay it in-house."** A line made from the terms ("Pay the down payment over 12 months, then pay the balance to the developer over 5 or 10 years."), the total price and the financing, then the stages: the reservation (the Joyce only), the down payment with its monthly amounts, and the balance with its monthly amounts for each term. Then a note that prices and terms can change.
+7. **Joyce only, sample interiors, "Ideas for the rooms."** Four pictures, each labelled "3D render", with a sentence saying they are renders and not photographs.
+8. **"The other models."** The other five as tiles, then "All house models".
 
 The sections after the heading alternate white and pale grey, in the order they come.
 
 How the six differ today:
 
-| | Price | Terms | Where it is built | Extra |
-|---|---|---|---|---|
-| Melvin | ₱2,950,000 | In-house | Amica Residences 2 | The walkthrough |
-| Joyce | ₱3,600,000 | In-house | Placeholder | Five photographs, four sample interiors |
-| Kasandra | ₱4,100,000 | Pag-IBIG. The months of the down payment are a placeholder | Placeholder | None |
-| Karla | From ₱5,500,000 | Not published | Placeholder | None |
-| Athena | From ₱6,800,000 | Not published | Placeholder | None |
-| Hera, new | ₱8,000,000 | Not published | Placeholder | None |
+| | Price | Terms | Floor plans | Where it is built | Extra |
+|---|---|---|---|---|---|
+| Melvin | ₱2,950,000 | In-house: 20% down over 12 months, the balance over 5 years at 0% or 10 years at 12% | Ground floor | Amica Residences 2 | The walkthrough |
+| Joyce | ₱3,600,000 | In-house: a ₱50,000 reservation, the down payment over 6, 12 or 24 months, the balance over 5 years at 0% or 10 years at 7.1% | Ground and second floors | Placeholder | Five photographs, four sample interiors |
+| Kasandra | ₱4,950,000 | In-house, as the Melvin's | Ground and second floors | Placeholder | None |
+| Karla | ₱6,950,000 | In-house, as the Melvin's | Ground and second floors | Placeholder | None |
+| Athena | ₱6,950,000 | In-house, as the Melvin's | Ground and second floors, roof deck | Placeholder | None |
+| Hera, new | ₱8,300,000 | In-house, as the Melvin's | Ground and second floors, roof deck | Placeholder | None |
 
-Every page has a placeholder for the floor plan.
 
 ## The Melvin walkthrough
 
 Title: "Melvin House Model: Virtual Walkthrough | Rabino Home Builders"
 
-The video of a finished Melvin house fills a dark screen, with no header, footer or logo entrance. At the top: a link back to the Melvin page, "Virtual walkthrough", and "Book a site visit". At the foot: a bar that shows how far the video has played, a button for each room (Exterior, Living area, Kitchen, 1st bedroom, 2nd bedroom, Bathroom) and the controls.
+A walk through a finished Melvin house on a dark screen, with no header, footer or logo entrance, driven by the scroll: not a video player. At the top: a link back to the Melvin page, "Virtual walkthrough", a button for each room (Exterior, Living area, Kitchen, 1st bedroom, 2nd bedroom, Bathroom) and "Book a site visit". On the right, a rail with a dot for each stop.
 
-It opens on the video's first frame, the company's logo over the street, with "Start the walkthrough". Each room plays, then holds on its last frame until the visitor moves on: a turn of the mouse wheel, a swipe, an arrow key, a click on the picture or the next button. After the bathroom: "That was the Melvin.", its size and price, "Book a site visit", "Watch again" and a link back to its page. The details are in [behaviour.md](behaviour.md).
+It opens on the video's first picture, the company's logo over the street, with "Scroll to walk through". Scrolling down walks through the house, from the street to the bathroom, and scrolling up walks back; a room button goes straight to that room. After the bathroom, the end of the page rises over the last picture: "That was the Melvin.", its size and price, "Book a site visit", a link back to its page, "Walk through again" and a note on the virtual staging. On a phone held upright, the room's name stands in large type above the picture, and the room buttons are under it. The details are in [behaviour.md](behaviour.md).
 
 ## How to Buy
 

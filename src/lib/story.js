@@ -2,74 +2,21 @@
 // drawn frame by frame on a canvas, from its floor plan (walls only) to its finished front, as the page scrolls, pinned under the header, with one panel per chapter. All timing comes from
 // public/rabino-scroll/manifest.json. GSAP and ScrollTrigger are loaded only here, in the browser, after the page is live.
 // See docs/build-story.md.
+import { frameLoader, range } from './frames.js';
 
 // Desktop frames from 768 px wide when the screen is wider than 4:5; the phone frames otherwise.
 // The stylesheet uses the same query for the panel positions: keep the two in step.
 export const DESKTOP_QUERY = '(min-width: 768px) and (min-aspect-ratio: 4001/5000)';
 
-const MAX_REQUESTS = 6;          // frames downloading at once
 const LEAD = 24;                 // frames fetched first, in order: the walls starting to draw
 const HINT_UNTIL = 0.02;         // "Scroll to explore" is gone by this progress
 
 const clamp01 = v => Math.max(0, Math.min(1, v));
-const range = (a, b, step = 1) => { const r = []; for (let i = a; i <= b; i += step) r.push(i); return r; };
 
 // Whether chapter i's panel shows at progress p: inside its range, the first from the very top, the last until the
 // pin ends. Its entrance and exit are CSS transitions on .is-on (site.css, "moving"), so they play at their own
 // pace however fast the visitor scrolls.
 export const chapterOn = ([a, b], p, first, last) => (first || p >= a) && (last || p <= b);
-
-// Downloads one sequence: new Image() + decode(), at most MAX_REQUESTS at once, in the order asked.
-function frameLoader(count, url, onReady) {
-  const imgs = new Array(count);
-  const state = new Uint8Array(count);   // 0 not asked, 1 queued or loading, 2 ready, 3 failed
-  const queue = [];
-  const loading = new Set();
-  const waiters = [];
-  let active = 0, stopped = false;
-
-  const settle = () => {
-    for (let k = waiters.length - 1; k >= 0; k--) {
-      if (waiters[k].list.every(i => state[i] >= 2)) { waiters[k].done(); waiters.splice(k, 1); }
-    }
-  };
-  const pump = () => {
-    while (!stopped && active < MAX_REQUESTS && queue.length) {
-      const i = queue.shift();
-      const img = new Image();
-      img.decoding = 'async';
-      img.src = url(i);
-      active++;
-      loading.add(img);
-      const ok = () => { if (!stopped) { imgs[i] = img; state[i] = 2; onReady(i); } };
-      img.decode()
-        // Some browsers refuse to decode an image that did load; it can still be drawn.
-        .then(ok, () => { if (img.complete && img.naturalWidth) ok(); else state[i] = 3; })
-        .finally(() => { loading.delete(img); active--; if (!stopped) { settle(); pump(); } });
-    }
-  };
-  const add = list => {
-    for (const i of list) if (i >= 0 && i < count && state[i] === 0) { state[i] = 1; queue.push(i); }
-    pump();
-  };
-  return {
-    imgs,
-    add,
-    // every frame, coarse to fine: each 8th, then each 4th, each 2nd, then the rest
-    passes() { for (const s of [8, 4, 2, 1]) add(range(0, count - 1, s)); },
-    whenReady(list) { return new Promise(done => { waiters.push({ list, done }); settle(); }); },
-    // the frame itself if it is ready, otherwise the closest one that is
-    nearest(i) {
-      if (state[i] === 2) return i;
-      for (let d = 1; d < count; d++) {
-        if (i - d >= 0 && state[i - d] === 2) return i - d;
-        if (i + d < count && state[i + d] === 2) return i + d;
-      }
-      return -1;
-    },
-    stop() { stopped = true; queue.length = 0; loading.forEach(img => { img.src = ''; }); loading.clear(); },
-  };
-}
 
 // Starts the story inside the section `root`. `href(path)` turns a manifest path into a link from this page.
 // Returns a function that undoes everything.
