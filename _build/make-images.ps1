@@ -1,11 +1,12 @@
 # Makes the web-sized images in public/assets/img (copied into site/ by every build) from the untouched originals in client-photos/.
 # Run by Claude when a crop changes; the website itself never needs this script.
 #   powershell -File _build\make-images.ps1
-#   powershell -File _build\make-images.ps1 -Only 'hero-office-*'    makes only the files whose names match, and skips the logo part
+#   powershell -File _build\make-images.ps1 -Only 'hero-facade-*'    makes only the files whose names match, and skips the logo part
 param([string]$Root = (Split-Path -Parent $PSScriptRoot), [string]$Only = '')
 Add-Type -AssemblyName System.Drawing
 
-# Colour and light, for a picture that needs it (only the office picture so far). Works on the finished size.
+# Colour and light, for a picture that needs it. None needs it now: the earlier Home picture, client-photos\office\RHB-BG.jpg,
+# took @(1.15, 0.99, 0.50, 0.015, 0.10) until 10 December 2026, when it went out of use. Works on the finished size.
 # lift: brightens the shadows, most near a quarter of full brightness and almost nothing in the highlights.
 # gamma: midtone power, below 1 brightens. vib: vibrance, dull colours gain most and strong ones (a deep sky) almost nothing.
 # warm: red up and blue down in the midtones. contrast: blend toward a gentle S-curve.
@@ -117,19 +118,13 @@ Make 'real-photos\39_house_exterior-courtyard.jpg'         @(0, 330, 1536, 960) 
 
 # ---- Home hero: the front of the office building, 16:9, as supplied ---------------------------------
 # Supplied on 9 December 2026 as "Modern Rabino Office Building Facade.png" (client-photos\office). Already bright
-# and in colour, so no tone. Whether it is a photograph or a render is not confirmed: the page marks it (docs/open-items.md).
+# and in colour, so no tone. Whether it is a photograph or a render is not confirmed (docs/open-items.md); the page carries no label.
 Make 'office\Modern Rabino Office Building Facade.png'     $null 1672 'hero-facade-1672.jpg' 76
 Make 'office\Modern Rabino Office Building Facade.png'     $null  960 'hero-facade-960.jpg'  80
 # for screens taller than 4:5 (phones, a tablet held upright), which show only the middle of the picture: the
 # middle 784 px, centred on the sign and the entrance (x 848), so a phone does not download the whole width
 Make 'office\Modern Rabino Office Building Facade.png'     @(456, 0, 784, 941) 784 'hero-facade-phone.jpg' 76
 
-# ---- the earlier Home hero picture, the same building with cars in front, given more light and colour ----
-# The original was supplied on 9 December 2026 (client-photos\office\RHB-BG.jpg). Whether it is an actual photograph
-# is not confirmed, so the page labels it with a placeholder (docs/open-items.md).
-$officeTone = @(1.15, 0.99, 0.50, 0.015, 0.10)
-Make 'office\RHB-BG.jpg'                                   $null 1672 'hero-office-1672.jpg' 76 $null $officeTone
-Make 'office\RHB-BG.jpg'                                   $null  960 'hero-office-960.jpg'  80 $null $officeTone
 
 # ---- general real photographs ----------------------------------------------------------------
 Make 'real-photos\05_amica-bataan_aerial-wide_with-logo.jpg' @(0, 0, 780, 1080) 780 'bagac-land-aerial.jpg' 80

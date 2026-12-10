@@ -88,6 +88,43 @@ node ../_build/qa/contrast.mjs index.html 1440x900 .facts
 2. **Structure**, per page: exactly one `<h1>`; a title and a description, neither repeated on another page; a canonical link unless the page is `noindex`; the Open Graph tags; the language; alt text and width and height on every picture; structured data that parses; no skipped heading level. A page with a problem is marked `CHECK`, a clean page `ok`.
 3. **The form**, at phone width: arriving with `?about=` selects the right choice; sending it empty shows the three messages and moves focus to the first field; a bad email is caught; a good submission composes the email to the office.
 
+### Results on 10 December 2026, after the site went to one font
+
+The whole site went to Plus Jakarta Sans, and Schibsted Grotesk and Hanken Grotesk were removed. Section headings now rise word by word as they enter the screen, and the first heading of every page rises as the page opens. The unused video and the earlier office picture left `public/`.
+
+- Build: 13 pages, 23 placeholders.
+- Links: 659 internal references on 13 pages, none broken. That is 15 fewer than before, because each page now preloads one font file instead of two, and Home one instead of three. Unused pictures: `share-rabino.jpg` and `logo-rabino.png`, used only by the structured data and the sharing picture, as expected.
+- Structure: all 13 pages `ok`. Form test: passed in every part.
+- Fit, every page at 320, 360, 390, 768, 1024, 1280 and 1440 wide:
+  - no sideways scrolling and no text wider than its box;
+  - every heading and large number stays inside the screen;
+  - the desktop header stays on one line from 960 wide, where its last button ends 38 px from the edge.
+- `story.mjs` at the six sizes:
+  - no frame loads before scrolling, and all 37 frame checks match;
+  - no link in a hidden panel can take focus;
+  - the last panel stays off the building;
+  - turning a tablet keeps its progress (0.507);
+  - contrast is AA everywhere, lowest 5.21 to 1 (the still version at 1440 by 900);
+  - the keyboard landings are as before.
+- Contrast over photographs (`contrast.mjs`, counting the split words of headings):
+  - The hero at the six sizes: all AA, lowest 3.46 to 1, unchanged (the 44 px headline at 360 by 740, needs 3).
+  - The steps on Home: lowest 4.97 to 1.
+  - The footer: lowest 5.39 to 1.
+  - The facts band: its three numbers report 1 to 1 at 1440 by 900, exactly as before the change. This is a fault in the measurement, not in the page. The dark rule above each number falls inside the number's text box, so the check counts the rule as background. At 390 wide, where the rule stays clear, the numbers measure 6.75 to 1.
+- `homestates.mjs`: every number lands on its value, and nothing is left hidden. Under reduced motion nothing runs. With JavaScript off nothing is invisible apart from the story's panels 2 to 6.
+- `states.mjs`: the dropdown, the tab order and the phone menu behave as before. Under reduced motion the hero's picture and words do not move.
+- Headings filmed while they move:
+  - On About, at a first visit, the heading's words rise as the logo entrance lifts.
+  - On Home, "Meet Joyce." rises as it enters the screen.
+  - No letter is clipped.
+- `perf.mjs` (3 runs each). The old and the new build were served the same way, compressed:
+
+  | | Before | After |
+  |---|---|---|
+  | Transferred | 630 KB | 540 KB |
+  | LCP (the logo of the entrance in both) | 3.58 s | 3.08 s |
+  | CLS | 0 | 0 |
+
 ### Results on 9 December 2026, after the office picture came back as the Home hero, the story after it
 
 The hero became the front of the office building (`Facade.jsx`); the building story moved under it, stopped playing by itself, and its plan lost its lettering; its panels lost their green cards; the header logo became the cut-out one.
@@ -165,6 +202,8 @@ After the change to the Tanawin design, 9 December 2026, in Chrome on Windows, o
 - The Home hero at 768 by 1024, 1024 by 768, 1280 by 720, 1366 by 768, 1536 by 864, 1920 by 1080 and 2560 by 1440: the buttons are on the first screen at every size. The header fits on one line at 960.
 - After the office picture went into the Home hero: the hero looked at at 1440 by 900, 1280 by 720, 1920 by 1080, 768 by 1024 and 390 by 844 (the sign stays clear of the green panel at every size), and the check scripts run again with the results above.
 - Not checked: Safari, Firefox, and real phones.
+
+After the site went to one font, 10 December 2026, in Chrome on Windows, on the local server: every page checked for fit at 320, 360, 390, 768, 1024, 1280 and 1440 wide; the first screen of every page looked at at 1440 by 900 and 390 by 844; the check scripts run again with the results above. Not checked: Safari, Firefox, and real phones.
 
 After the building story went into the Home hero, 9 December 2026, in Chrome on Windows, on the local server: every chapter looked at at 1920 by 1080, 1440 by 900, 1280 by 720, 768 by 1024, 390 by 844 and 360 by 740, the still versions at 1440 and 390, and a tablet turned part-way. Not checked: Safari on macOS and iOS, Android Chrome on a real phone, Firefox, and a real Lighthouse run.
 

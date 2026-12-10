@@ -82,7 +82,6 @@ Photographs:
 | File | Shows | Used |
 |---|---|---|
 | `hero-facade-1672.jpg`, `-960.jpg`, `-phone.jpg` | The front of the office building: three storeys, glass balconies, the company's sign above the entrance, no cars. From `client-photos/office/Modern Rabino Office Building Facade.png`, supplied 9 December 2026, as supplied (no tone). `-phone` is its middle 784 pixels, centred on the sign and the entrance, for screens taller than 4:5, which show only the middle (139 KB instead of 272). Not confirmed to be a photograph rather than a render; shown with no label at the owner's request | The Home hero |
-| `hero-office-1672.jpg`, `-960.jpg` | The same building with cars parked in front. Given more light and colour by the script. Not confirmed to be an actual photograph | No page since 9 December 2026, when the Home hero became the building story. Still published; remove it if it will not come back |
 | `hero-entrance-1600.jpg`, `-960.jpg` | An entrance gate and steel sign | Projects heading |
 | `hero-house-1536.jpg`, `-960.jpg` | A finished two-storey house from its courtyard | House Models heading |
 | `hero-interior-1600.jpg`, `-960.jpg` | Living area and stairs | How to Buy heading |
@@ -135,4 +134,4 @@ When the client supplies a vector file or a clean transparent PNG, replace `logo
 
 ## Fonts
 
-Not pictures, but assets of the same kind: `public/assets/fonts/` holds eleven `.woff2` files: Schibsted Grotesk at weights 700 and 800 and Hanken Grotesk at 400, 500 and 600, each as `latin` and `latin-ext`, plus Hanken Grotesk 800 as `latin-ext` only, which supplies the peso sign (₱) that Schibsted Grotesk lacks; and Plus Jakarta Sans as one variable file per script (`plusjakartasans-var-latin.woff2`, `-latin-ext.woff2`, every weight from 200 to 800), used only at the top of Home. They come from the Fontsource packages (SIL Open Font License). They are served from the site itself. The hosting settings let browsers keep them for a year.
+Not pictures, but assets of the same kind: `public/assets/fonts/` holds two `.woff2` files, Plus Jakarta Sans as one variable file per script (`plusjakartasans-var-latin.woff2`, `-latin-ext.woff2`, every weight from 200 to 800), the only family on the site since 10 December 2026 ([design-system.md](design-system.md)). The eleven files of Schibsted Grotesk and Hanken Grotesk were removed then. They come from the Fontsource packages (SIL Open Font License). They are served from the site itself. The hosting settings let browsers keep them for a year.

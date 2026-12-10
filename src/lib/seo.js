@@ -55,9 +55,8 @@ ${p.is404 ? `${BASE_SCRIPT}\n` : ''}<meta name="viewport" content="width=device-
 <meta name="description" content="${esc(p.desc)}">
 ${p.noindex ? '<meta name="robots" content="noindex">' : `<meta name="robots" content="index, follow, max-image-preview:large">\n<link rel="canonical" href="${url}">`}
 ${HEAD_SCRIPT}
-<link rel="preload" href="${r('assets/fonts/schibstedgrotesk-800-latin.woff2')}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="${r('assets/fonts/hankengrotesk-400-latin.woff2')}" as="font" type="font/woff2" crossorigin>
-${(p.fonts || []).map(f => `<link rel="preload" href="${r('assets/fonts/' + f)}" as="font" type="font/woff2" crossorigin>\n`).join('')}<link rel="stylesheet" href="${r(a.css)}">
+<link rel="preload" href="${r('assets/fonts/plusjakartasans-var-latin.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${r(a.css)}">
 <link rel="icon" type="image/png" sizes="32x32" href="${r('assets/img/favicon-32.png')}">
 <link rel="apple-touch-icon" href="${r('assets/img/favicon-180.png')}">
 <meta name="theme-color" content="#123D2B">

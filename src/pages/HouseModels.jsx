@@ -2,7 +2,7 @@
 import { F, JOYCE } from '../data/facts.js';
 import { useLinks } from '../lib/links.jsx';
 import { PhotoBand, PriceTable } from '../components/sections.jsx';
-import { Btn, Count, Img, K, R } from '../components/ui.jsx';
+import { Btn, Count, Img, K, R, Words } from '../components/ui.jsx';
 
 const PHOTOS = [
   ['joyce-front.jpg', 'The front of the Joyce house model'],
@@ -47,7 +47,7 @@ export default function HouseModels() {
         <div className="container">
           <header className="section__head">
             <p className="eyebrow">The finished house</p>
-            <R as="h2" id="in-h">Outside and in.</R>
+            <Words as="h2" id="in-h" text="Outside and in." />
             <R as="p" className="lede" delay={80}>Photographs of a finished Joyce house.</R>
           </header>
           <Gallery list={PHOTOS} tag="Actual photo" />
@@ -58,7 +58,7 @@ export default function HouseModels() {
         <div className="container split split--even">
           <div className="split__text">
             <p className="eyebrow">Features</p>
-            <R as="h2" id="feat-h">What the house includes.</R>
+            <Words as="h2" id="feat-h" text="What the house includes." />
             <p><strong>Where it is built:</strong> <K what="saang project itinatayo ang Joyce" /></p>
           </div>
           <ul className="ticks">{JOYCE.features.map(f => <li key={f}>{f}</li>)}</ul>
@@ -69,7 +69,7 @@ export default function HouseModels() {
         <div className="container">
           <header className="section__head">
             <p className="eyebrow">Price and terms</p>
-            <R as="h2" id="price-h">Two ways to buy.</R>
+            <Words as="h2" id="price-h" text="Two ways to buy." />
             <R as="p" className="lede" delay={80}>House only, or house and lot. Reserve, spread the 20% down payment over 12 months, then pay the balance over 60 months.</R>
           </header>
           <PriceTable />
@@ -85,7 +85,7 @@ export default function HouseModels() {
         <div className="container">
           <header className="section__head">
             <p className="eyebrow">Sample interiors</p>
-            <R as="h2" id="ideas-h">Ideas for the rooms.</R>
+            <Words as="h2" id="ideas-h" text="Ideas for the rooms." />
             <R as="p" className="lede" delay={80}>These four pictures are 3D renders from the developer, not photographs. They show one way the rooms could be furnished.</R>
           </header>
           <Gallery list={RENDERS} tag="3D render" />

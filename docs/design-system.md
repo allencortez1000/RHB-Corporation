@@ -22,7 +22,7 @@ The plan, written as six lines at the top of the stylesheet:
 | Idea | Standing on a lot in Bagac, looking at the mountain |
 | Picture | Real photographs full bleed, with the ridge line of the hills drawn across their foot |
 | Colour | Coconut green as the ground of every dark band, sunlit lime as its accent, white; red only for buttons |
-| Type | Schibsted Grotesk for headings and numbers, Hanken Grotesk for text |
+| Type | Plus Jakarta Sans for everything: headings and numbers at 800, set tight; text at 400 to 600 |
 | Layout | A photograph across the top; the heading on a green panel rising into its lower left; a white card on the right |
 
 ## Colour
@@ -53,19 +53,20 @@ Rules for using them:
 
 ## Type
 
-Three families, all open-source fonts from Google Fonts (taken from the Fontsource packages on npm), hosted in `public/assets/fonts/` so the site makes no request to another server.
+One family, Plus Jakarta Sans, an open-source font from Google Fonts (SIL Open Font License, `plusjakartasans-OFL.txt`), hosted in `public/assets/fonts/` so the site makes no request to another server. It became the only family on 10 December 2026. Until then the site set headings in Schibsted Grotesk and text in Hanken Grotesk, and used Plus Jakarta Sans only for the Home hero and the building story, whose words the owner had asked on 9 December to be set in a more modern font. One family now runs from the hero to the footer.
 
-| Role | Family | Weights | Variable |
-|---|---|---|---|
-| Display: `h1`, `h2`, `h3`, buttons, large numerals, prices | Schibsted Grotesk | 700, 800 | `--display` |
-| Text: everything else | Hanken Grotesk | 400, 500, 600 | `--text` |
-| The top of Home only: the hero and the building story's panels | Plus Jakarta Sans | 200 to 800, one variable file | `--story-font` |
+| Role | Weight | Variable |
+|---|---|---|
+| Display: `h1`, `h2`, buttons, large numerals, prices | 800 (buttons and `h3`: 700). `h1` and `h2` are set at −0.04em | `--display` |
+| Text: everything else | 400, 500, 600 | `--text` |
 
-Plus Jakarta Sans is used nowhere else, and only Home preloads it (`fonts` in its entry in `src/data/pages.js`), so the headline does not change shape as it loads.
+`--display` names the same family as `--text`. It stays a separate variable so that headings could take another family again with one line. The hero and the story's panels name `--story-font`, which is `--text` as well.
 
-Each weight comes as two files, `latin` and `latin-ext`, and the browser downloads only what a page needs.
+The family is one variable file covering every weight, in two parts, `latin` and `latin-ext`; the browser downloads only the parts a page needs. Every page preloads the `latin` part (`src/lib/seo.js`), so headings do not change shape as the page loads.
 
-**The peso sign.** Schibsted Grotesk has no `₱`. The display stack names Hanken Grotesk second, so the browser takes only that one character from Hanken, and the stylesheet loads Hanken at weight 800 (`latin-ext` only) so the sign matches the heavy numbers beside it. Keep `.peso` on any new place that shows a price. Do not turn on tabular figures there: Schibsted's tabular comma is wide and leaves gaps in "₱3,800,000".
+**The peso sign.** Plus Jakarta Sans has its own `₱`, so a price is all one font. Keep `.peso` on any new place that shows a price.
+
+**The full stop.** At weight 800 this font sets a full stop a little apart from the letter before it ("Joyce.", "possibilities."). That is how the font is drawn, not a fault in the page.
 
 Sizes scale smoothly with the screen:
 
@@ -239,7 +240,9 @@ Motion is calm and mostly happens once. Nothing is hidden for good if the motion
 | (none) | Rises 18 px and fades in | Blocks of text, cards |
 | `wipe` | Uncovered from left to right | Large numerals and short text |
 | `cover` | A solid block slides off it: green on light grounds, lime on green | Pictures |
-| `Words` component | The heading arrives word by word | One heading: the footer's |
+| `Words` component | The heading arrives word by word | Section headings (`h2`) on every page, and the footer's |
+
+**First headings.** A page's first heading rises word by word as the page opens, as the Home hero's does: `RiseNow` in `src/components/ui.jsx`, used by the photograph bands, the project pages, Thank you and the 404 page. It is CSS only (`.rise-now`) and waits for the logo entrance when that plays. Its words are split in the HTML itself, so nothing shifts when the script arrives, and the full sentence is the heading's label, so a screen reader hears one sentence.
 
 Use `cover`, not `wipe`, for pictures. `wipe` hides the element itself, and a browser may delay loading a lazy picture that is fully hidden. `cover` hides the picture behind a separate block, so the picture loads ahead of time. The first photograph of a page is never revealed this way: it is shown at once, because it is usually the largest thing on the first screen.
 

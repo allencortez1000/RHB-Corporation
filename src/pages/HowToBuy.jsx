@@ -1,7 +1,7 @@
 import { F, FAQ } from '../data/facts.js';
 import { useLinks } from '../lib/links.jsx';
 import { PhotoBand, PriceTable, Steps } from '../components/sections.jsx';
-import { Btn, Go, K, R } from '../components/ui.jsx';
+import { Btn, Go, K, R, Words } from '../components/ui.jsx';
 
 export default function HowToBuy() {
   const { visitUrl } = useLinks();
@@ -15,7 +15,7 @@ export default function HowToBuy() {
 
       <section className="section section--mist" aria-labelledby="steps-h">
         <div className="container">
-          <header className="section__head"><p className="eyebrow">The steps</p><R as="h2" id="steps-h">From visit to keys.</R></header>
+          <header className="section__head"><p className="eyebrow">The steps</p><Words as="h2" id="steps-h" text="From visit to keys." /></header>
           <Steps />
         </div>
       </section>
@@ -24,7 +24,7 @@ export default function HowToBuy() {
         <div className="container">
           <header className="section__head">
             <p className="eyebrow">A sample computation</p>
-            <R as="h2" id="calc-h">How the stages add up.</R>
+            <Words as="h2" id="calc-h" text="How the stages add up." />
             <R as="p" className="lede" delay={80}>The published terms for the Joyce house model, as an example. Lot prices and terms differ per project.</R>
           </header>
           <PriceTable />
@@ -35,7 +35,7 @@ export default function HowToBuy() {
         <div className="container split split--even">
           <div className="split__text">
             <p className="eyebrow">Ways to pay</p>
-            <R as="h2" id="pay-h">Cash, or over time.</R>
+            <Words as="h2" id="pay-h" text="Cash, or over time." />
             <ul className="discounts">
               <li><strong>Spot cash:</strong> 5% less</li>
               <li><strong>50% down payment:</strong> 2.5% less</li>
@@ -55,7 +55,7 @@ export default function HowToBuy() {
         <div className="container split split--faq">
           <header className="split__text">
             <p className="eyebrow">Questions</p>
-            <R as="h2" id="faq-h">Asked often.</R>
+            <Words as="h2" id="faq-h" text="Asked often." />
             <p>Not answered here?</p>
             <p><Go to={visitUrl()}>Ask the office</Go></p>
           </header>

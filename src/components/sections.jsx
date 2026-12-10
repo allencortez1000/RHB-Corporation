@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { JOYCE, STEPS, TICKER } from '../data/facts.js';
 import { cx, useLinks } from '../lib/links.jsx';
-import { Crumbs, Go, Icon, Img, K, R, Ridge } from './ui.jsx';
+import { Crumbs, Go, Icon, Img, K, R, Ridge, RiseNow, Words } from './ui.jsx';
 
 // A photograph band: the photograph full bleed with the ridge line at its foot, and a green panel with the heading
 // rising out of the ground into it. Used for the Home hero, the heading of most inner pages, and a band on Home.
@@ -24,7 +24,8 @@ export function PhotoBand({ pic, h: H = 'h1', id, anchor, title, crumbs, eyebrow
         <div className="pband__panel">
           {crumbs && <Crumbs list={crumbs} />}
           {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-          <H id={id}>{title}</H>
+          {/* at the top of a page the words rise as it opens; further down, as the band comes into view */}
+          {H === 'h1' ? <RiseNow id={id} text={title} /> : <Words as={H} id={id} text={title} />}
           {children}
         </div>
         {card && <div className="pband__card on-light">{card}</div>}

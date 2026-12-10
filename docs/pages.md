@@ -1,6 +1,6 @@
 # Pages
 
-What is on each page, in the order a visitor sees it. Thirteen pages are covered here. A fourteenth, the 3D site map, is outside this documentation.
+What is on each page, in the order a visitor sees it. There are thirteen.
 
 Placeholders are named where they appear. The full list is in [open-items.md](open-items.md).
 
@@ -46,8 +46,7 @@ Title: "Rabino Home Builders Corporation | Property Developer in Bataan"
 5. **Projects, "Our communities."** On green, three cards, one per subdivision: a picture with its label, the name, the place, the lot types and areas, and a link. "See all projects" follows.
 6. **House model, "Meet Joyce."** Two photographs, four figures (69 sqm floor area, 80 sqm lot area, 2 bedrooms, 2 toilet and bath), the two total prices, and a link to House Models.
 7. **About band.** A full-width photograph of the Amica Residences sign with a green panel rising into its lower edge: "In business since 2014.", a short paragraph, and a link to About.
-8. *The 3D site tour sits here. Not covered.*
-9. **How to buy, "Four steps, in order."** The four steps in green circles, joined by a dashed path that draws itself as they enter the screen, and a link to How to Buy.
+8. **How to buy, "Four steps, in order."** The four steps in green circles, joined by a dashed path that draws itself as they enter the screen, and a link to How to Buy.
 
 ## Projects
 
