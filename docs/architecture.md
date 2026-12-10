@@ -62,7 +62,7 @@ _build/build.mjs       the build itself
 |---|---|
 | `SITE_URL` | The site's address, used for canonical links, Open Graph, `sitemap.xml` and `robots.txt`. A placeholder until the real domain is chosen |
 | `TODAY` | The date written as `lastmod` in the sitemap. A fixed text: change it by hand when the content changes |
-| `F` | The company: `name`, `tagline`, `street`, `town`, `province`, `zip`, `phone` (as shown), `tel` (as dialled), `email`, `fb`, `messenger`, `maps` |
+| `F` | The company: `name`, `tagline`, `street`, `town`, `province`, `zip`, `phone` (as shown), `tel` (as dialled), `email`, `hours` (as shown), `open` (the same hours for the structured data), `fb`, `messenger`, `maps` |
 | `PROJECTS` | One entry per subdivision. See below |
 | `JOYCE` | The Joyce house model: `stats`, `features`, and `rows` (the price table) |
 | `NUMBERS` | The company in three numbers, with their labels: the facts band on Home and the building story |

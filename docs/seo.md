@@ -53,7 +53,7 @@ Each page has one JSON-LD block holding a graph of items.
 
 | Item | On | Holds |
 |---|---|---|
-| `Organization` and `LocalBusiness` | Every page | Name, web address, logo, picture, slogan, description, founding date, number of employees, phone, email, postal address, areas served, and the Facebook page |
+| `Organization` and `LocalBusiness` | Every page | Name, web address, logo, picture, slogan, description, founding date, number of employees, phone, email, opening hours (from `F.open`), postal address, areas served, and the Facebook page |
 | `WebSite` | Home | The site's name, address and language |
 | `BreadcrumbList` | Pages with a breadcrumb trail | The trail from Home to the page |
 | `Place` | Each subdivision page | The subdivision's name, description, town and address |
@@ -61,7 +61,7 @@ Each page has one JSON-LD block holding a graph of items.
 
 Keep the structured data true to the page. If a question is removed from the page, it leaves the structured data too, because both come from `FAQ`. The company facts in `schema()` (`src/lib/seo.js`) are written out by hand, so change them there when they change on the pages ([content-guide.md](content-guide.md)).
 
-There is deliberately no review or rating data, no price data for lots, and no opening hours, because none of those are confirmed.
+There is deliberately no review or rating data and no price data for lots, because neither is confirmed.
 
 ## Sitemap and robots
 

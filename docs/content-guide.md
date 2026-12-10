@@ -20,8 +20,6 @@ Do not invent a fact. If a price, size, licence number, address, figure or name 
 2. Replace the whole `<K what="…" />` with the real value.
 3. Rebuild. The summary line should count one placeholder fewer, and `KULANG.md` loses that row.
 
-Office hours appear in three places with the same placeholder: the footer, the About page and the Contact page. Replace all three, or add an `hours` entry to `F` and use `{F.hours}` in each.
-
 ## Change the company's contact details
 
 Most of it is in `F` in `src/data/facts.js`. A few copies are written out elsewhere and must be changed by hand.
@@ -31,6 +29,7 @@ Most of it is in `F` in `src/data/facts.js`. A few copies are written out elsewh
 | Phone | `F.phone` (as shown) and `F.tel` (as dialled, `+63…`) | The description of the Contact page in `PAGES` |
 | Email | `F.email` | `Email` in `src/components/ui.jsx` (same address with wrap points), and `FORM_EMAIL` in `src/settings.js` |
 | Street address | `F.street`, `F.town`, `F.province`, `F.zip` | `Street` in `src/components/ui.jsx` (same address with wrap control), `F.maps` (the search text for Google Maps), the title and description of About and the description of Contact in `PAGES`, the paragraph in the About band in `Home.jsx`, the introduction and the heading "Find us in …" in `About.jsx`, the place in `TICKER` and the hidden sentence in `Ticker` (`sections.jsx`), and the Home hero's description of the picture in `Facade.jsx` |
+| Office hours | `F.hours` (as shown in the footer, on About and on Contact) | `F.open` in the same file: the same days and times for search engines, read by the structured data in `src/lib/seo.js` |
 | Facebook, Messenger | `F.fb`, `F.messenger` | None |
 | Tagline | `F.tagline` | The Home headline is written separately in `Facade.jsx` |
 

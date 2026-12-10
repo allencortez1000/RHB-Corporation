@@ -10,7 +10,6 @@ Each of these shows on the site as a lime box reading `[KULANG: …]`. The text 
 
 | Missing | Search for | Shows on | Count |
 |---|---|---|---|
-| Office hours | `oras ng opisina` | The footer of every page, About, Contact | 1 |
 | DHSUD License to Sell number of each subdivision | `DHSUD License to Sell No. ng` | Projects, and each subdivision page | 3 |
 | Certificate of Registration number of each subdivision | `Certificate of Registration No. ng` | Each subdivision page | 3 |
 | Current price and payment terms of each subdivision | `kasalukuyang presyo at hulog ng` | Each subdivision page | 3 |
@@ -22,11 +21,11 @@ Each of these shows on the site as a lime box reading `[KULANG: …]`. The text 
 | List of requirements for buying | `listahan ng requirements sa pagbili` | How to Buy | 1 |
 | DHSUD registration of the developer | `DHSUD registration ng developer` | About | 1 |
 | Legal review by the client or their lawyer | `legal review ng client` | Privacy Policy, Terms of Use | 1 |
-| | | **Total** | **22** |
+| | | **Total** | **21** |
 
-The build's summary line says 22.
+The build's summary line says 21.
 
-Filled since: the SEC registration number (About), on 10 December 2026, from the company profile the owner supplied that day.
+Filled since, both on 10 December 2026: the SEC registration number (About), from the company profile the owner supplied that day; and the office hours, Monday to Saturday from 9 a.m. to 5 p.m. (the footer, About and Contact), which the owner gave the same day.
 
 The Home hero is the front of the company's office, the RHBC Corporate Building in Orion, which the owner confirmed on 10 December 2026 (`hero-facade`, supplied 9 December 2026 as "Modern Rabino Office Building Facade.png"). Whether it is a photograph of the real building or a render is not confirmed. It carried a placeholder asking that, which the owner had taken off the same day, so the picture now shows with no label; the question stays open. The 3D animation of the same building follows it ([build-story.md](build-story.md)), labelled "3D animation". One thing to ask the client about the animation: the sign on the animated building shows a red square with a white mark, as the old picture did, not the three roofs and leaf of the logo in the header. If the real sign carries the logo, the animation should too.
 

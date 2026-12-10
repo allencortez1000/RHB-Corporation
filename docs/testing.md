@@ -205,6 +205,8 @@ After the change to the Tanawin design, 9 December 2026, in Chrome on Windows, o
 
 After the site went to one font, 10 December 2026, in Chrome on Windows, on the local server: every page checked for fit at 320, 360, 390, 768, 1024, 1280 and 1440 wide; the first screen of every page looked at at 1440 by 900 and 390 by 844; the check scripts run again with the results above. Not checked: Safari, Firefox, and real phones.
 
+After the office hours were filled in, 10 December 2026, in Chrome on Windows, on the local server: the hours looked at in the footer, on About and on Contact at 1440, 390 and 320 wide, where they fit and no time is split from its "a.m." or "p.m."; the build counts 21 placeholders; links (659, none broken), structure (all 13 pages `ok`) and the form test as before.
+
 After the building story went into the Home hero, 9 December 2026, in Chrome on Windows, on the local server: every chapter looked at at 1920 by 1080, 1440 by 900, 1280 by 720, 768 by 1024, 390 by 844 and 360 by 740, the still versions at 1440 and 390, and a tablet turned part-way. Not checked: Safari on macOS and iOS, Android Chrome on a real phone, Firefox, and a real Lighthouse run.
 
 Before that, on the React build in the earlier design, 9 December 2026, in Chrome on Windows, on the local server:

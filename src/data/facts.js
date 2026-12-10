@@ -14,6 +14,9 @@ export const F = {
   town: 'Orion', province: 'Bataan', zip: '2102',
   phone: '(047) 275-0482', tel: '+63472750482',
   email: 'rabinobuildersmrktng.bataan@gmail.com',
+  hours: 'Monday to Saturday, 9 a.m. to 5 p.m.', //  : a time never breaks from its a.m. or p.m.
+  // the same hours for search engines (the structured data in src/lib/seo.js): keep the two in step
+  open: { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '17:00' },
   fb: 'https://www.facebook.com/rabinohomebuilderscorp',
   messenger: 'https://m.me/rabinohomebuilderscorp',
   maps: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('RHBC Corporate Building, Damulog Road, Daang Pare, Orion, Bataan'),

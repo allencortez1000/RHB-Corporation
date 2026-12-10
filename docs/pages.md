@@ -32,7 +32,7 @@ Placeholders are named where they appear. The full list is in [open-items.md](op
   2. Four columns: Projects, Company, Visit (address, Google Maps link, office hours), Reach us (phone, email, Messenger).
   3. A legal line: copyright, Privacy Policy, Terms of Use, and the tagline.
 
-  Contact and Thank you show only parts 2 and 3, because they already hold the form or its answer. Office hours are a placeholder.
+  Contact and Thank you show only parts 2 and 3, because they already hold the form or its answer.
 - **Action bar on phones.** Below 768 pixels, a bar fixed to the bottom of the screen appears after the first screen has been scrolled past: Message, Call, and a red "Site visit" button.
 
 ## Home
@@ -101,7 +101,7 @@ Title: "About Rabino Home Builders Corporation | Orion, Bataan"
 1. **Heading.** A photograph of the Amica Residences sign, "In business since 2014." and an introduction.
 2. **The company, "From one owner to a corporation."** A three-line timeline: 2014, 2020, and 120 employees.
 3. **What we do, "Land and homes."** The three subdivisions and the Joyce model, each with a link.
-4. **The office, "Find us in Orion."** The address of the RHBC Corporate Building, office hours (placeholder), a Google Maps link, and a box with the registrations: the SEC registration number, CS202006720, and the DHSUD registration (placeholder).
+4. **The office, "Find us in Orion."** The address of the RHBC Corporate Building, the office hours, a Google Maps link, and a box with the registrations: the SEC registration number, CS202006720, and the DHSUD registration (placeholder).
 
 ## Contact
 
@@ -109,7 +109,7 @@ Title: "Book a Site Visit | Contact Rabino Home Builders Corporation"
 
 1. **Heading.** A lower photograph of the land at Amica Residences Bataan, "Book a site visit." and an introduction.
 2. **The form, "Request a visit".** Name, mobile number, email (optional), what you would like to see, preferred date (optional), message (optional), and consent. See [behaviour.md](behaviour.md) for what happens when it is sent.
-3. **The office card.** Address, phone, email, office hours (placeholder), a Messenger button, and a Google Maps link.
+3. **The office card.** Address, phone, email, office hours, a Messenger button, and a Google Maps link.
 
 The address `/contact/#visit` jumps to the form. Adding `?about=<name>` selects that subdivision or model in the list.
 

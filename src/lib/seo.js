@@ -16,6 +16,7 @@ export function schema(p) {
     foundingDate: '2014',
     numberOfEmployees: { '@type': 'QuantitativeValue', value: 120 },
     telephone: F.tel, email: F.email,
+    openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: F.open.days, opens: F.open.opens, closes: F.open.closes },
     address: { '@type': 'PostalAddress', streetAddress: F.street, addressLocality: F.town, addressRegion: F.province, postalCode: F.zip, addressCountry: 'PH' },
     areaServed: ['Bagac, Bataan', 'Orion, Bataan', 'Bataan'].map(name => ({ '@type': 'Place', name })),
     sameAs: [F.fb],

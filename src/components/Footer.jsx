@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { F, PROJECTS } from '../data/facts.js';
 import { cx, useLinks } from '../lib/links.jsx';
 import Form from './Form.jsx';
-import { Address, Bg, Email, Icon, K, R, Words } from './ui.jsx';
+import { Address, Bg, Email, Icon, R, Words } from './ui.jsx';
 
 function ActionBar() {
   const { visitUrl } = useLinks();
@@ -71,7 +71,7 @@ export default function Footer({ p }) {
             <h2 className="foot-h">Visit</h2>
             <address><Address /></address>
             <p><a className="link" href={F.maps} rel="noopener">Open in Google Maps</a></p>
-            <p className="foot-hours"><span>Office hours</span> <K what="oras ng opisina" /></p>
+            <p className="foot-hours"><span>Office hours</span> {F.hours}</p>
           </div>
           <div className="foot-col">
             <h2 className="foot-h">Reach us</h2>

@@ -2,7 +2,7 @@
 import { F } from '../data/facts.js';
 import Form from '../components/Form.jsx';
 import { PhotoBand } from '../components/sections.jsx';
-import { Address, Email, Go, Icon, K, R } from '../components/ui.jsx';
+import { Address, Email, Go, Icon, R } from '../components/ui.jsx';
 
 export default function Contact() {
   return (
@@ -23,7 +23,7 @@ export default function Contact() {
               <div><dt>Address</dt><dd><address><Address /></address></dd></div>
               <div><dt>Phone</dt><dd><a href={`tel:${F.tel}`}>{F.phone}</a></dd></div>
               <div><dt>Email</dt><dd><a href={`mailto:${F.email}`}><Email /></a></dd></div>
-              <div><dt>Office hours</dt><dd><K what="oras ng opisina" /></dd></div>
+              <div><dt>Office hours</dt><dd>{F.hours}</dd></div>
             </dl>
             <div className="contact-card__btns">
               <a className="btn btn--light" href={F.messenger} rel="noopener"><span>Message us on Messenger</span><Icon.chat /></a>

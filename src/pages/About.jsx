@@ -58,7 +58,7 @@ export default function About() {
             <p className="eyebrow">The office</p>
             <Words as="h2" id="office-h" text="Find us in Orion." />
             <address className="office"><Address /></address>
-            <p><strong>Office hours:</strong> <K what="oras ng opisina" /></p>
+            <p><strong>Office hours:</strong> {F.hours}</p>
             <p><Go to={F.maps} rel="noopener">Open in Google Maps</Go></p>
           </div>
           <R className="licence">
