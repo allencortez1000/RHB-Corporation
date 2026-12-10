@@ -8,47 +8,51 @@ import { MODELS } from '../data/models.js';
 import { cx, useLinks } from '../lib/links.jsx';
 import { ModelTile, Terms, WalkIn } from '../components/sections.jsx';
 import { Btn, Count, Crumbs, Go, Img, K, R, RiseNow, Words, srcsetOf } from '../components/ui.jsx';
+import { Zoom, useViewer } from '../components/Viewer.jsx';
 
-const Gallery = ({ list, tag }) => (
+// Photographs or renders, four to a row. Each opens in the viewer of its set, as picture from + i.
+const Gallery = ({ list, tag, open, from = 0 }) => (
   <div className="gallery gallery--4">
     {list.map(([f, alt], i) => (
       <R as="figure" kind="cover" key={f} delay={i * 90}>
-        <div className="frame frame--34"><Img file={f} alt={alt} sizes="(min-width: 1000px) 25vw, (min-width: 600px) 50vw, 100vw" /></div>
+        <Zoom file={f} onClick={open(from + i)} label={`Enlarge: ${alt}`}>
+          <div className="frame frame--34"><Img file={f} alt={alt} sizes="(min-width: 1000px) 25vw, (min-width: 600px) 50vw, 100vw" /></div>
+        </Zoom>
         <span className="tag">{tag}</span>
       </R>
     ))}
   </div>
 );
+const pictures = (list, tag) => list.map(([file, alt]) => ({ file, alt, tag }));
 
 // The floor plans, from the architect's sheets (_build/make-plans.mjs). One plan stands beside its words, like a
 // project's site plan; two or three stand side by side under them, at the same scale. Each draws itself from the top
-// as it scrolls into view (CSS: "a house model's floor plans" in site.css), and opens at full size.
+// as it scrolls into view (CSS: "a house model's floor plans" in site.css), and opens on the whole screen (Viewer.jsx).
 const FLOORS = { ground: 'Ground floor', second: 'Second floor', roofdeck: 'Roof deck' };
 const floorNames = plans => plans.map(([f], i) => (i ? FLOORS[f].toLowerCase() : FLOORS[f])).join(', ').replace(/, ([^,]*)$/, ' and $1');
 function Plans({ m, cls }) {
-  const { asset } = useLinks();
   const one = m.plans.length === 1;
+  const file = f => `plan-${m.slug}-${f}.webp`;
+  const view = useViewer(m.plans.map(([f, alt]) => ({ file: file(f), alt, tag: 'Floor plan', caption: one ? '' : FLOORS[f] })),
+    `${one ? 'Floor plan' : 'Floor plans'} of the ${m.name}`);
   const sizes = one ? '(min-width: 900px) 62vw, 100vw' : m.plans.length === 2 ? '(min-width: 700px) 46vw, 100vw' : '(min-width: 900px) 31vw, (min-width: 600px) 46vw, 100vw';
   const head = (
     <>
       <p className="eyebrow">Floor plan</p>
       <Words as="h2" id="plan-h" text={one ? 'Room by room.' : 'Floor by floor.'} />
       <R as="p" className="lede" delay={80}>{one ? 'The architect’s plan, with every room and its measurements in millimetres.' : `The architect’s plans of the ${floorNames(m.plans).toLowerCase()}, with every room and its measurements in millimetres.`}</R>
-      <R as="p" className="note" delay={140}>Open a plan to see it at full size.</R>
+      <R as="p" className="note" delay={140}>Open a plan to see it on the whole screen.</R>
     </>
   );
-  const list = m.plans.map(([f, alt], i) => {
-    const file = `plan-${m.slug}-${f}.webp`;
-    return (
-      <R as="figure" className="plan plan--draw" key={f} delay={i * 120} style={{ '--i': i }}>
-        <a href={asset('img/' + file)} aria-label={`Open the ${FLOORS[f].toLowerCase()} plan of the ${m.name} at full size`}>
-          <Img file={file} srcset={srcsetOf({ file, small: `plan-${m.slug}-${f}-800.webp` })} alt={alt} sizes={sizes} />
-        </a>
-        <span className="tag">Floor plan</span>
-        {!one && <figcaption>{FLOORS[f]}</figcaption>}
-      </R>
-    );
-  });
+  const list = m.plans.map(([f, alt], i) => (
+    <R as="figure" className="plan plan--draw" key={f} delay={i * 120} style={{ '--i': i }}>
+      <Zoom file={file(f)} onClick={view.open(i)} label={`Enlarge the ${FLOORS[f].toLowerCase()} plan of the ${m.name}`}>
+        <Img file={file(f)} srcset={srcsetOf({ file: file(f), small: `plan-${m.slug}-${f}-800.webp` })} alt={alt} sizes={sizes} />
+      </Zoom>
+      <span className="tag">Floor plan</span>
+      {!one && <figcaption>{FLOORS[f]}</figcaption>}
+    </R>
+  ));
   return (
     <section className={cls} id="plan" aria-labelledby="plan-h">
       {one ? (
@@ -62,6 +66,7 @@ function Plans({ m, cls }) {
           <div className={`plans plans--${m.plans.length}`}>{list}</div>
         </div>
       )}
+      {view.viewer}
     </section>
   );
 }
@@ -88,6 +93,10 @@ export default function ModelPage({ m }) {
   const place = m.where && PROJECTS.find(x => x.slug === m.where);
   const [w, h] = SIZES[m.render.file];
   const stats = [[m.floor, 'sqm', 'Floor area'], [m.lot, 'sqm', 'Lot area'], [m.bedrooms, '', 'Bedrooms'], [m.baths, '', m.baths > 1 ? 'Bathrooms' : 'Bathroom']];
+  // the photographs, the wide one first, and the sample interiors each open in a viewer of their own
+  const lead = m.lead ? [{ file: m.lead.file, alt: m.lead.alt, tag: 'Actual photo' }] : [];
+  const photos = useViewer(m.photos ? [...lead, ...pictures(m.photos, 'Actual photo')] : [], `Photographs of a finished ${m.name} house`);
+  const ideas = useViewer(m.ideas ? pictures(m.ideas, '3D render') : [], `Sample interiors for the ${m.name}: 3D renders, not photographs`);
   // the sections after the heading alternate white and mist, whichever of them this model has
   let n = 0;
   const tone = () => cx('section', n++ % 2 && 'section--mist');
@@ -152,13 +161,16 @@ export default function ModelPage({ m }) {
               </header>
               {m.lead && (
                 <R as="figure" kind="cover" className="photos__lead">
-                  <div className="frame frame--1610"><Img file={m.lead.file} srcset={srcsetOf(m.lead)} sizes="(min-width: 1000px) 50vw, 100vw" alt={m.lead.alt} /></div>
+                  <Zoom file={m.lead.file} onClick={photos.open(0)} label={`Enlarge: ${m.lead.alt}`}>
+                    <div className="frame frame--1610"><Img file={m.lead.file} srcset={srcsetOf(m.lead)} sizes="(min-width: 1000px) 50vw, 100vw" alt={m.lead.alt} /></div>
+                  </Zoom>
                   <span className="tag">Actual photo</span>
                 </R>
               )}
             </div>
-            <Gallery list={m.photos} tag="Actual photo" />
+            <Gallery list={m.photos} tag="Actual photo" open={photos.open} from={lead.length} />
           </div>
+          {photos.viewer}
         </section>
       )}
 
@@ -183,8 +195,9 @@ export default function ModelPage({ m }) {
               <Words as="h2" id="ideas-h" text="Ideas for the rooms." />
               <R as="p" className="lede" delay={80}>These four pictures are 3D renders from the developer, not photographs. They show one way the rooms could be furnished.</R>
             </header>
-            <Gallery list={m.ideas} tag="3D render" />
+            <Gallery list={m.ideas} tag="3D render" open={ideas.open} />
           </div>
+          {ideas.viewer}
         </section>
       )}
 

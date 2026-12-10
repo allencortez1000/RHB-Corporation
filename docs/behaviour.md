@@ -128,6 +128,18 @@ In `src/components/Footer.jsx`. Shows the fixed bar of Message, Call and Site vi
 - There are two sets: 1600 by 900, and 960 by 540 when the picture is drawn 1100 device pixels wide or less (a phone). A window made bigger later moves up to the large set.
 - With reduced motion, `?nomotion` or the browser's data saver: each room shows one picture (its `to` in the stops), changing as the visitor scrolls, and only those seven pictures are downloaded.
 
+### Pictures that open on the screen
+
+`src/components/Viewer.jsx`. A house model's floor plans, its photographs and its sample interiors (the Joyce's), and a subdivision's site plan open over the page, whole, on a dark screen, when the visitor clicks or taps them. Each carries a small round mark in its corner that says it opens.
+
+- **It closes** with the X at the top right, Esc, a click or tap beside the picture, or, in Chrome on Android, the back button. The focus goes back to the picture it came from, and the page is where it was. A click on the picture itself leaves it open.
+- **Pictures make sets**: a model's plans, its photographs (the wide one first), its sample interiors. Within a set, the arrows, the left and right arrow keys and a sideways swipe go to the next picture or back, round and round. "2 of 5" shows where the visitor is, and screen readers hear it when it changes.
+- The picture is as large as the screen allows, never cropped and never larger than its file, with its label ("Floor plan", "Actual photo", "3D render", "Site plan") and, for a plan, its floor. It is the full file (`plan-<slug>-<floor>.webp`, not the `-800` one). The pictures either side of it load while it is looked at.
+- While it is open, the page behind cannot be scrolled or reached: it is a modal `<dialog>`, so the keyboard stays inside it, the X first, then the arrows.
+- On a phone held upright, the picture goes from edge to edge and the arrows sit under it, either side of the label. On a phone on its side, the count, the label and the X share one bar at the top. Pinching zooms the picture as it zooms any page; while the page is zoomed in, a swipe moves around it and does not change the picture.
+- Each picture on the page is still a link to its own file, so a click with Ctrl or ⌘ held, or with the middle button, opens the file in a new tab.
+- The picture settles in from slightly smaller; with reduced motion or `?nomotion` it is simply there.
+
 ### The form
 
 `src/components/Form.jsx`. There are two forms: the short one in the footer, and the full one on the Contact page.
@@ -176,5 +188,6 @@ Sending, once `FORM_ENDPOINT` is set:
 - The header stays in place, and the dropdowns still work on hover and focus.
 - The Menu button on phones does nothing. The footer's link columns still reach every page.
 - The walkthrough shows its first picture and says that it needs JavaScript, with a link to the model's page. The room buttons and the rail are not shown.
+- A floor plan, a model's photograph or a site plan opens as its picture file alone, in place of the page, as a plain link does. Back returns to the page.
 - The Home hero shows as it does with the script, without moving. The building story is a still picture of the finished building, with its first panel. The other five panels stay hidden: they repeat sections further down the page.
 - The form falls back to the browser's own behaviour, which opens the email app with the fields as the message. There is no checking in this case, because the forms turn off the browser's built-in checks in favour of the script's messages.

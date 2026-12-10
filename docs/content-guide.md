@@ -16,7 +16,7 @@ Do not invent a fact. If a price, size, licence number, address, figure or name 
 
 ## Fill in a placeholder
 
-1. Search `src/` for the placeholder's text, for example `DHSUD registration ng developer`.
+1. Search `src/` for the placeholder's text, as `KULANG.md` lists it.
 2. Replace the whole `<K what="…" />` with the real value.
 3. Rebuild. The summary line should count one placeholder fewer, and `KULANG.md` loses that row.
 
@@ -100,7 +100,7 @@ The plans on a model's page come from the architect's sheets, which name the own
 2. In `_build/make-plans.mjs`, set the model's floor size in `SIZE` (the same for all its floors, so they show at one scale) and where each floor starts in `PLANS`. Leave out the grid bubbles, the roof plan, the title block and anything with a name or number in it.
 3. Run `node _build/make-plans.mjs <slug>`. It writes `plan-<slug>-<floor>.webp` and `-800.webp` to `public/assets/img/`. Open both and check that every label is whole and nothing private shows.
 4. Add `plans` to the model's entry: `[floor, alt]` for each floor, lowest first, where floor is `'ground'`, `'second'` or `'roofdeck'` and the alt text lists the floor's rooms.
-5. Rebuild. The plans section, the "Floor plan" line under "What it includes." and its link appear by themselves.
+5. Rebuild. The plans section, the "Floor plan" line under "What it includes." and its link appear by themselves. Each plan opens on the whole screen (`Viewer.jsx`), with arrows from floor to floor.
 
 ## Add a walkthrough
 

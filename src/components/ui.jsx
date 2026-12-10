@@ -15,6 +15,7 @@ export const Icon = {
   chat: () => <Svg><path d="M12 2.5C6.5 2.5 2.2 6.5 2.2 11.6c0 2.9 1.4 5.4 3.6 7.1v3.8l3.5-1.9c.9.3 1.8.4 2.7.4 5.5 0 9.8-4 9.8-9.4S17.5 2.5 12 2.5Zm1 12.2-2.5-2.7-4.9 2.7 5.4-5.7 2.6 2.7 4.8-2.7-5.4 5.7Z" fill="currentColor" /></Svg>,
   menu: () => <Svg><path d="M3 6.5h18M3 12h18M3 17.5h18" fill="none" stroke="currentColor" strokeWidth="2.4" /></Svg>,
   close: () => <Svg><path d="m5 5 14 14M19 5 5 19" fill="none" stroke="currentColor" strokeWidth="2.4" /></Svg>,
+  expand: () => <Svg><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" strokeWidth="2.4" /></Svg>,
   chev: () => <Svg cls="i--chev"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.6" /></Svg>,
   pin: () => <Svg><path d="M12 2a7.5 7.5 0 0 0-7.5 7.5C4.5 15 12 22 12 22s7.5-7 7.5-12.5A7.5 7.5 0 0 0 12 2Zm0 10.2a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6Z" fill="currentColor" /></Svg>,
   mail: () => <Svg><path d="M2.5 5h19v14h-19Z" fill="none" stroke="currentColor" strokeWidth="2" /><path d="m3 6 9 7 9-7" fill="none" stroke="currentColor" strokeWidth="2" /></Svg>,

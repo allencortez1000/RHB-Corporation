@@ -201,8 +201,10 @@ A band shows only a strip of its photograph: the panel covers the foot of that s
 | `.spec` | A list of label and value pairs |
 | `.plan` | The site development plan |
 | `.plans`, `.plan--draw` | A house model's floor plans: one beside the heading (`.split--plan`, never taller than the screen), or two or three side by side at one scale, each named under it. Each is a link on white with a thin rule that turns green on hover. Where the browser has scroll-driven animation, each draws itself from the top as it scrolls into view: a mask uncovers it behind a green line with a lime glow, the next one a little later. Still under reduced motion and `?nomotion` |
+| `.zoom` | A picture that opens on the screen (`Viewer.jsx`): the link around it, with a round mark in its top right corner (`.zoom__icon`: white, or green on a plan) and a zoom-in pointer. Its focus ring is drawn inside the picture, ink with a white edge, because the rounded frame clips anything outside |
+| `.viewer` | The picture opened on the screen: a modal `<dialog>` over everything, on `#08130E`. The count at the top left, the X at the top right, round arrows either side, the label (a `.tag`) and the floor under it, and between them the picture, whole (`.viewer__img`, sized to its box by container queries, never larger than its file). On a phone held upright the arrows go under the picture; on its side, one bar at the top holds the count, the label and the X |
 | `.near` | The list of nearby places with travel times |
-| `.licence` | A white card beside the text: the registrations on About, the licences on each subdivision page, financing and requirements on How to Buy |
+| `.licence` | A white card beside the text: the registration on About, the licences on each subdivision page, financing and requirements on How to Buy |
 | `.split` | Text on one side, a picture or a list on the other. `--flip`, `--even`, `--plan`, `--faq` |
 | `.gallery` | A grid of rounded pictures, `--3` or `--4` across |
 | `.ticks` | A list with round lime markers |
@@ -249,6 +251,7 @@ Motion is calm and mostly happens once. Nothing is hidden for good if the motion
 | Numbers | Count up to their value in under a second | Facts band, the heading of each house model, nearby places on a subdivision page, About |
 | Step path | The dashed path between the steps draws itself | Home, How to Buy |
 | Drifting photographs | Pictures behind sections and in project rows move a few percent with the scroll. The About band's photograph on Home keeps still, so its sign is never cut | Browsers that support scroll-driven animation. Others show the pictures still |
+| Picture viewer | The picture settles in from 96% of its size and fades in, over 0.45 seconds | A plan or a photograph opened on the screen |
 | Buttons and links | A fill slides across a button, an underline rises behind a link, an arrow moves 4 px, a card's picture grows a little | Everywhere |
 
 **Reveals.** The `R` component (`<R kind="…" delay={120}>` in `src/components/ui.jsx`) makes an element appear as it enters the screen.

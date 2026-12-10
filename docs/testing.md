@@ -70,6 +70,7 @@ To check another address, such as the hosted site, set `QA_BASE` first (`$env:QA
 | `footstates.mjs` | None | The footer under reduced motion, with JavaScript off, and by keyboard |
 | `story.mjs` | `[<width>x<height> …]` | The Home hero, the building story, at the six test sizes or the ones given: a picture of every chapter in `out/story/`, the frames loaded before scrolling, the frame shown against the frame asked for, hidden panels that can take focus, the last panel against the building; then a tablet turned, the still versions, the keyboard and the ↓ links. See [build-story.md](build-story.md) |
 | `walk.mjs` | `<slug> <width>x<height> [touch] [dpr=N] [nomotion]` | A walkthrough as a visitor uses it: the top, a third and two thirds of the way down, the fourth room button, the end halfway up and the end. For each, a picture in `out/walk/` and the frame on the canvas, the room marked as current and the picture's size and place. Then the pictures downloaded, by set, and any errors |
+| `viewer.mjs` | `<page> <width>x<height> [touch] [dpr=N]` | The pictures that open on the screen, on one page, as a visitor uses them. For each set: opens the first picture and checks the dialog, the focus on the X, that the page behind neither moves nor scrolls, and that the picture loaded, whole, inside the screen and clear of the buttons; next and back by the arrow key, the buttons and (touch) a swipe; Enter and Tab; closing by Esc (the focus back on the picture), the X and a click beside the picture. Then Ctrl+click and the page without JavaScript. Skips the logo entrance. A picture of each set, open, in `out/viewer/` |
 | `cuts.mjs` | `<video.mp4> [step in seconds, default 0.1]` | Finds the cuts in a walkthrough video: steps through it, compares each frame with the one before, and prints the second at which each new shot starts, and the light at each second. Writes only `out/cuts/page.html`. Used to set a walkthrough's stops ([content-guide.md](content-guide.md)) |
 | `perf.mjs` | `[label] [runs]` | Home as a phone on a slow connection with a 4x slower processor, from a fresh start, as a mobile Lighthouse run does: the median LCP and its element, CLS, time spent in long tasks, bytes transferred and bytes of hero frames |
 
@@ -89,6 +90,16 @@ node ../_build/qa/contrast.mjs index.html 1440x900 .facts
 1. **Links.** Every internal link, picture, stylesheet and script on every page must point at a file that exists. It also lists pictures in `assets/img` that no page uses.
 2. **Structure**, per page: exactly one `<h1>`; a title and a description, neither repeated on another page; a canonical link unless the page is `noindex`; the Open Graph tags; the language; alt text and width and height on every picture; structured data that parses; no skipped heading level. A page with a problem is marked `CHECK`, a clean page `ok`.
 3. **The form**, at phone width: arriving with `?about=` selects the right choice; sending it empty shows the three messages and moves focus to the first field; a bad email is caught; a good submission composes the email to the office.
+
+### Results on 10 December 2026, after the pictures began to open on the screen
+
+In Chrome on Windows, on the local server.
+
+- **Build and checks.** 22 pages, 20 addresses in the sitemap, 31 placeholders. Links: 1,751 internal references on 22 pages, none broken. Structure: all 22 pages `ok`. The form test passed.
+- **The picture viewer** (`viewer.mjs`): the Joyce page (two plans, five photographs, four renders) at 1440 by 900, 390 by 844 (touch, 3x) and 844 by 390 (touch, 3x); the Athena's three plans at 768 by 1024 (touch, 2x); the Hera's at 1920 by 1080; the Melvin's one plan at 1280 by 720; the site plans of Amica Residences Orion at 1440 by 900, Amica Residences Bataan at 1280 by 720 and D’Landsource Ville at 390 by 844 (touch, 3x). Every check passed, with no errors.
+- With the sizing for browsers without container queries (Safari on iOS 15) forced on, the pictures came out the same size at 1440 by 900, 390 by 844 and 844 by 390.
+- **Looked at:** the open viewer at every size above; the round marks on the Joyce's plans and photographs at 1440 and 390; the focus ring on a photograph; the registration box on About, with the SEC registration alone.
+- **Not checked:** Safari, Firefox and a real phone, so neither a real swipe nor Android's back button.
 
 ### Results on 10 December 2026, after the second flyers, the floor plans and the scrolling walkthrough
 

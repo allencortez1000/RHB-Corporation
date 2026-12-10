@@ -67,7 +67,7 @@ One page per entry in `PROJECTS`, all from `src/pages/ProjectPage.jsx`.
 
 1. **Heading.** On green: place, name, an introduction, and "Book a site visit". The button opens the Contact form with this subdivision already chosen. Beside the text, the project's picture with its label.
 2. **The project at a glance.** A white card over the heading's lower edge: location, lot types, lot area, price and terms (placeholder), status (placeholder), and a placeholder line for the site plan or the photographs when the project has none. When the project has no photograph (its only picture is its site plan, or it has no picture yet), this card stands beside the text in the picture's place instead.
-3. **Site development plan, "Where the lots are."** Only when there is a plan: the plan as published by the developer, with a link to open it at full size.
+3. **Site development plan, "Where the lots are."** Only when there is a plan: the plan as published by the developer. The plan, and the link beside it, open it on the whole screen.
 4. **Pictures.** Only when the project has an extra picture with text.
 5. **Nearby, "What is close by."** Only when travel times are known.
 6. **Paying for a lot, "Reserve, then pay monthly."** How lots are paid for in general, the current price list (placeholder), and a box with the DHSUD License to Sell and Certificate of Registration numbers and the note "Issued by DHSUD Region 3." Amica Residences Bataan's box still holds placeholders.
@@ -96,11 +96,11 @@ One page per entry in `MODELS`, all from `src/pages/ModelPage.jsx`. Title: "<Nam
 
 1. **Heading.** On green: the breadcrumb, "House model" ("New house model" for the Hera), the name, an introduction, the price ("Total contract price", or "Starting at" when the flyer says so), "Ask about <Name>", which opens the form with that model chosen, and, for the Melvin, "Walk through it". Beside the text, the developer's render, whole, labelled "3D render". Below, four figures that count up: floor area, lot area, bedrooms, bathrooms.
 2. **The house, "What it includes."** Where it is built (a link to the subdivision, or a placeholder), the floors of the plan ("Single storey", or "Ground floor, second floor and roof deck"), a link down to the plans, and what the house includes, as the flyer lists it.
-3. **The floor plans.** The architect's plan of each floor, with every room and its measurements in millimetres, labelled "Floor plan". The Melvin's one plan stands beside the heading "Room by room."; the others have two or three plans side by side under "Floor by floor.", each named under it. Each plan draws itself from the top as it scrolls into view, and opens at full size.
+3. **The floor plans.** The architect's plan of each floor, with every room and its measurements in millimetres, labelled "Floor plan". The Melvin's one plan stands beside the heading "Room by room."; the others have two or three plans side by side under "Floor by floor.", each named under it. Each plan draws itself from the top as it scrolls into view, and opens on the whole screen, where arrows go from floor to floor.
 4. **Melvin only, "Step inside the Melvin."** As on House Models.
-5. **Joyce only, the finished house, "Outside and in."** A wide photograph of the carport side beside the heading, then four photographs: the front, the living area twice, the hallway. All labelled "Actual photo".
+5. **Joyce only, the finished house, "Outside and in."** A wide photograph of the carport side beside the heading, then four photographs: the front, the living area twice, the hallway. All labelled "Actual photo". Each opens on the whole screen, where arrows go through all five.
 6. **Price and terms, "Pay it in-house."** A line made from the terms ("Pay the down payment over 12 months, then pay the balance to the developer over 5 or 10 years."), the total price and the financing, then the stages: the reservation (the Joyce only), the down payment with its monthly amounts, and the balance with its monthly amounts for each term. Then a note that prices and terms can change.
-7. **Joyce only, sample interiors, "Ideas for the rooms."** Four pictures, each labelled "3D render", with a sentence saying they are renders and not photographs.
+7. **Joyce only, sample interiors, "Ideas for the rooms."** Four pictures, each labelled "3D render", with a sentence saying they are renders and not photographs. Each opens on the whole screen.
 8. **"The other models."** The other five as tiles, then "All house models".
 
 The sections after the heading alternate white and pale grey, in the order they come.
@@ -142,7 +142,7 @@ Title: "About Rabino Home Builders Corporation | Orion, Bataan"
 1. **Heading.** A photograph of the entrance of Amica Residences 2, its gate and sign, "In business since 2014." and an introduction.
 2. **The company, "From one owner to a corporation."** A three-line timeline: 2014, 2020, and 158 employees.
 3. **What we do, "Land and homes."** The five subdivisions and the six house models, each with a link, three to a row.
-4. **The office, "Find us in Orion."** The address of the RHBC Corporate Building, the office hours, a Google Maps link, and a box with the registrations: the SEC registration number, CS202006720, and the DHSUD registration (placeholder).
+4. **The office, "Find us in Orion."** The address of the RHBC Corporate Building, the office hours, a Google Maps link, and a box with the registration: the SEC registration number, CS202006720.
 
 ## Contact
 

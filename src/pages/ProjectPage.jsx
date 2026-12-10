@@ -4,11 +4,14 @@
 // place. The site plan has a section of its own when there is one; without it, the card holds a placeholder.
 import { cx, useLinks } from '../lib/links.jsx';
 import { Btn, Count, Crumbs, Go, Img, K, R, RiseNow, Words, nos } from '../components/ui.jsx';
+import { Zoom, useViewer } from '../components/Viewer.jsx';
 
 export default function ProjectPage({ x }) {
   const { asset, visitUrl } = useLinks();
   const photo = !!x.card && !x.card.plan;
   const planUrl = x.plan && asset('img/' + x.plan.img);
+  // the site plan opens on the whole screen, from the picture or from the link beside it
+  const planView = useViewer(x.plan ? [{ file: x.plan.img, alt: x.plan.alt, tag: 'Site plan' }] : [], `Site development plan of ${x.name}`);
   const glance = (
     <aside className={cx('glance on-light', photo && 'glance--below')} aria-labelledby="pp-h">
       <h2 id="pp-h">The project at a glance</h2>
@@ -51,15 +54,16 @@ export default function ProjectPage({ x }) {
               <p className="eyebrow">Site development plan</p>
               <Words as="h2" id="plan-h" text="Where the lots are." />
               <p>The plan as published by the developer. It shows the inner, corner and commercial lots, the roads and the open spaces.</p>
-              <p><Go to={planUrl}>Open the plan at full size</Go></p>
+              <p><Go to={planUrl} onClick={planView.open(0)}>See the plan on the whole screen</Go></p>
             </header>
             <R as="figure" kind="cover" className="plan">
-              <a href={planUrl} aria-label={`Open the site development plan of ${x.name} at full size`}>
+              <Zoom file={x.plan.img} onClick={planView.open(0)} label={`Enlarge the site development plan of ${x.name}`}>
                 <Img file={x.plan.img} alt={x.plan.alt} sizes="(min-width: 900px) 60vw, 100vw" eager={!photo} />
-              </a>
+              </Zoom>
               <span className="tag">Site plan</span>
             </R>
           </div>
+          {planView.viewer}
         </section>
       )}
 

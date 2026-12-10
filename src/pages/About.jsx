@@ -1,7 +1,7 @@
 import { F, PROJECTS } from '../data/facts.js';
 import { useLinks } from '../lib/links.jsx';
 import { PhotoBand } from '../components/sections.jsx';
-import { Address, Count, Go, K, R, Words } from '../components/ui.jsx';
+import { Address, Count, Go, R, Words } from '../components/ui.jsx';
 
 export default function About() {
   const { page } = useLinks();
@@ -63,10 +63,9 @@ export default function About() {
             <p><Go to={F.maps} rel="noopener">Open in Google Maps</Go></p>
           </div>
           <R className="licence">
-            <h3>Registrations</h3>
+            <h3>Registration</h3>
             <dl className="spec">
               <div><dt>SEC registration</dt><dd>CS202006720</dd></div>
-              <div><dt>DHSUD registration</dt><dd><K what="DHSUD registration ng developer" /></dd></div>
             </dl>
           </R>
         </div>

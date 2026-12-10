@@ -52,7 +52,7 @@ src/
   lib/walk.js          the engine of a walkthrough: the scroll picks the picture, room jumps, cross-fades
   lib/seo.js           the <head> of every page, and the structured data
   components/ui.jsx    small parts: icons, pictures, buttons, placeholders
-  components/*.jsx     Intro, Header, Facade (the Home hero), BuildStory (the story after it), Footer, Form, sections
+  components/*.jsx     Intro, Header, Facade (the Home hero), BuildStory (the story after it), Footer, Form, sections, Viewer (a picture opened over the page)
   pages/*.jsx          one file per page, or per kind of page
   App.jsx              the frame of every page
   entry-server.jsx     used by the build to render a page to HTML

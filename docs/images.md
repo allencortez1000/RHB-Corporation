@@ -73,6 +73,7 @@ Writing the alt text: say what the picture shows, in a sentence, as you would to
 - **Real photographs and the developer's own renders and plans only.** No cartoon illustration.
 - **Label what kind of picture it is.** Every content picture carries a `.tag`: "Actual photo", "3D render", "Virtual walkthrough" (a still from a walkthrough video, whose furniture is virtual staging), "Site plan" or "Floor plan". A render must never pass for a photograph.
 - **No other company's logo.** Two of the client's interior renders show streaming-service logos on a television and are not used for that reason.
+- **A picture that opens on the screen shows at most at its file's own size**: the floor plans, a model's photographs and sample interiors, and the site plans. A small file stays small there; the plans are 1400 pixels wide for that reason, while the Amica Residences Orion site plan, at 930, shows smaller than the others.
 - **Stock photography** was allowed by the owner (from Unsplash) but none is used. Every picture on the site comes from the client.
 
 ## What each picture is and where it is used
@@ -122,7 +123,7 @@ Floor plans, labelled "Floor plan", made by `_build/make-plans.mjs` and not by `
 
 | File | Used |
 |---|---|
-| `plan-<slug>-<floor>.webp` (up to 1400 pixels wide) and `-800.webp`, for each model and each floor: `ground`, `second` (all but the Melvin), `roofdeck` (Athena and Hera). Thirteen floors, 20 to 131 KB each | The model's page, "Room by room." or "Floor by floor.". A click opens the large one |
+| `plan-<slug>-<floor>.webp` (up to 1400 pixels wide) and `-800.webp`, for each model and each floor: `ground`, `second` (all but the Melvin), `roofdeck` (Athena and Hera). Thirteen floors, 20 to 131 KB each | The model's page, "Room by room." or "Floor by floor.". A click opens the large one on the whole screen (`Viewer.jsx`) |
 
 They are cut from the architect's sheets (PDFs, kept in `client-photos/model-houses/floor-plans/` and not published), which also carry the owner's name, the architect's and engineers' names and licence numbers, and a lot's address. The cuts take the drawing of each floor alone. The lines are redrawn in the site's ink green on white, a little darker than on the sheet so thin lines survive the smaller size.
 

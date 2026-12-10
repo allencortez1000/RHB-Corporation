@@ -19,11 +19,10 @@ Each of these shows on the site as a lime box reading `[KULANG: …]`. The text 
 | Site development plan of Amica Residences 2 and Amica North Residences | `site development plan ng` | Their pages | 2 |
 | Real photographs of D’Landsource Ville and Amica North Residences | `totoong larawan ng` | Their pages; for Amica North Residences also its card on Home and its row on Projects | 2 |
 | Which subdivision each house model is built in, all but the Melvin | `saang project itinatayo ang` | The pages of the Joyce, Kasandra, Karla, Athena and Hera | 5 |
-| DHSUD registration of the developer | `DHSUD registration ng developer` | About | 1 |
 | Legal review by the client or their lawyer | `legal review ng client` | Privacy Policy, Terms of Use | 1 |
-| | | **Total** | **32** |
+| | | **Total** | **31** |
 
-The build's summary line says 32. It rose from 15 to 28 on 10 December 2026, when Amica Residences 2 and Amica North Residences were added: their pages carry placeholders for everything the DHSUD certificates did not give. It rose to 42 the same day, when each of the six house models got a page of its own: the flyers gave no floor plans, said where only the Melvin is built (through its video), and gave no terms for three of them. It fell to 32 the same day, when the architect's floor plans of all six came, and the developer's second flyers gave the terms of the Kasandra, Karla, Athena and Hera.
+The build's summary line says 31. It rose from 15 to 28 on 10 December 2026, when Amica Residences 2 and Amica North Residences were added: their pages carry placeholders for everything the DHSUD certificates did not give. It rose to 42 the same day, when each of the six house models got a page of its own: the flyers gave no floor plans, said where only the Melvin is built (through its video), and gave no terms for three of them. It fell to 32 the same day, when the architect's floor plans of all six came, and the developer's second flyers gave the terms of the Kasandra, Karla, Athena and Hera. It fell to 31 the same day, when the line for the developer's DHSUD registration on About, which only ever held a placeholder, was taken off at the owner's word.
 
 Filled since, both on 10 December 2026: the SEC registration number (About), from the company profile the owner supplied that day; and the office hours, Monday to Saturday from 9 a.m. to 5 p.m. (the footer, About and Contact), which the owner gave the same day.
 

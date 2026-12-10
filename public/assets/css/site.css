@@ -1035,8 +1035,60 @@ html:not(.js) .walk__rooms,html:not(.js) .walk__rail,html:not(.js) .walk__hint,h
   .walk__rail,.walk__hint{display:none}
 }
 
+/* ---------- pictures that open on the screen (Viewer.jsx): a house model's plans and photographs, a site plan ---------- */
+/* on the page, each is a link, with a round mark in its corner that says it opens */
+.zoom{position:relative;display:block;border-radius:inherit;cursor:zoom-in}
+.zoom__icon{position:absolute;right:12px;top:12px;z-index:5;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;color:var(--ink);transition:transform .25s var(--ease)}
+.zoom__icon .i{width:18px;height:18px}
+.zoom:hover .zoom__icon{transform:scale(1.12)}
+.plan .zoom__icon{background:var(--green);color:#fff}
+/* its focus ring is drawn inside the picture, as the rounded frame around it cuts off anything outside */
+.zoom:focus-visible{outline:none}
+.zoom:focus-visible::before{content:"";position:absolute;inset:0;z-index:7;border-radius:inherit;box-shadow:inset 0 0 0 3px var(--ink),inset 0 0 0 6px #fff;pointer-events:none}
+/* the viewer covers the screen, dark, with the picture as large as fits but never larger than its file. Three rows:
+   the count and the X; the arrows either side of the picture; its label and caption. The page behind cannot scroll.
+   The dark is solid, the walkthrough's, and comes at once: as the page's scroll bar goes, the page moves, unseen */
+.viewer{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#08130E;color:#fff;overflow:hidden}
+.viewer::backdrop{background:none}
+.viewer[open]{display:grid;grid-template:"count count x" 72px "prev pic next" minmax(0,1fr) "cap cap cap" 72px / 96px minmax(0,1fr) 96px}
+html:has(.viewer[open]){overflow:hidden}
+.viewer :focus-visible{outline-color:var(--lime)}
+.viewer__count{grid-area:count;align-self:center;margin:0 0 0 clamp(20px,3vw,36px);font:600 .9375rem/1 var(--text);font-variant-numeric:tabular-nums;color:var(--soft-on-dark)}
+.viewer__x,.viewer__go{display:grid;place-items:center;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:rgb(255 255 255 / .12);color:#fff;cursor:pointer;transition:background .2s}
+.viewer__x:hover,.viewer__go:hover{background:rgb(255 255 255 / .26)}
+.viewer__x{grid-area:x;align-self:center;justify-self:end;margin-right:clamp(12px,2.4vw,28px)}
+.viewer__go{align-self:center;justify-self:center}
+.viewer__go--prev{grid-area:prev}
+.viewer__go--next{grid-area:next}
+.viewer__x .i,.viewer__go .i{width:22px;height:22px}
+.viewer__go--prev .i{transform:scaleX(-1)}
+.viewer__stage{grid-area:pic;container-type:size;display:grid;place-items:center;min-width:0;min-height:0}
+/* sized by the box it stands in; where the browser cannot (before container queries, such as Safari on iOS 15), by
+   the screen less the bars above and below it (--bars), near enough */
+.viewer{--bars:144px}
+.viewer__img{width:min(100%,(100vh - var(--bars)) * var(--ar),var(--w) * 1px);height:auto;aspect-ratio:var(--ar);border-radius:8px;background:rgb(255 255 255 / .07)}
+@supports (width:1cqh){.viewer__img{width:min(100cqw,100cqh * var(--ar),var(--w) * 1px)}}
+.viewer__cap{grid-area:cap;align-self:center;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;margin:0;padding:0 12px;font:600 1rem/1.3 var(--text);text-align:center}
+.viewer__cap .tag{position:static}
+/* a phone held upright: the picture from edge to edge, and under it the arrows either side of the label */
+@media (max-width:699px) and (min-height:501px){
+  .viewer{--bars:152px}
+  .viewer[open]{grid-template:"count count x" 64px "pic pic pic" minmax(0,1fr) "prev cap next" 88px / 76px minmax(0,1fr) 76px}
+  .viewer__img{border-radius:0}
+}
+/* a phone on its side: one bar on top, with the count, the label and the X */
+@media (max-height:500px){
+  .viewer{--bars:68px}
+  .viewer[open]{grid-template:"count cap x" 56px "prev pic next" minmax(0,1fr) / 84px minmax(0,1fr) 84px;padding-bottom:12px}
+  .viewer__x,.viewer__go{width:44px;height:44px}
+  .viewer__x{margin-right:16px}
+  .viewer__count{margin-left:20px}
+}
+
 /* ---------- motion that runs by itself ---------- */
 @media (prefers-reduced-motion:no-preference){
+  /* a picture opened on the screen settles in from slightly smaller */
+  html:not(.nomotion) .viewer__img{animation:viewer-in .45s var(--ease) both}
   /* the first photograph of a page settles slowly from slightly enlarged */
   html:not(.nomotion) .pband:not(.pband--band) .pband__img img{animation:settle-in 16s cubic-bezier(.2,.6,.2,1) both}
   /* the walkthrough's "Scroll to walk through" points down, gently */
@@ -1045,6 +1097,7 @@ html:not(.js) .walk__rooms,html:not(.js) .walk__rail,html:not(.js) .walk__hint,h
   html:not(.nomotion) .walk__now > span{animation:rise-in .5s var(--ease) both}
 }
 @keyframes settle-in{from{transform:scale(1.1)}to{transform:none}}
+@keyframes viewer-in{from{opacity:0;transform:scale(.96)}}
 @keyframes nudge{50%{transform:translateY(3px)}}
 @keyframes rise-in{from{opacity:0;transform:translateY(10px)}}
 
