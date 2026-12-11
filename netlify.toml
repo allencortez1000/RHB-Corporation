@@ -1,14 +1,27 @@
 # Netlify settings for the Rabino Home Builders website.
 # The pages in site/ are already built (npm run build) and committed, so there is no build command:
 # Netlify publishes that folder exactly as it is.
+# The site visit form is handled by Netlify Forms: form detection must be on for this site, and the email
+# notification set to the office's inbox, both in the Netlify dashboard (docs/deployment.md).
 
 [build]
   publish = "site"
 
-# STAGING ONLY. Keeps search engines from listing the site while it still has
-# placeholders and no final domain.
-# REMOVE THIS WHOLE BLOCK AT LAUNCH, after the real domain is set in
-# src/data/facts.js (SITE_URL) and the pages are rebuilt.
+# Amica Residences Bataan was renamed Amica Residences Parang (4PH) on 11 December 2026: its old address
+# leads to the new one.
+[[redirects]]
+  from = "/projects/amica-residences-bataan"
+  to = "/projects/amica-residences-parang-4ph/"
+  status = 301
+
+[[redirects]]
+  from = "/projects/amica-residences-bataan/*"
+  to = "/projects/amica-residences-parang-4ph/:splat"
+  status = 301
+
+# STAGING ONLY. Keeps search engines from listing the site before launch.
+# REMOVE THIS WHOLE BLOCK AT LAUNCH, when the site goes on rabinohomebuilders.estate (SITE_URL in
+# src/data/facts.js) with the owner's go-ahead, after the launch checks in docs/deployment.md.
 [[headers]]
   for = "/*"
   [headers.values]

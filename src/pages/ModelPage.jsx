@@ -1,13 +1,14 @@
 // One house model. Rendered once for each entry in MODELS (src/data/models.js).
 // The heading is a green band with the model's render beside the text, whole, and its four numbers below it. Then:
-// what the house includes, the walkthrough when there is one, photographs of a finished house (Joyce), the price and
-// terms, sample interiors (Joyce), and the other models. The sections alternate white and mist in the order they come.
+// what the house includes and where it is offered, the floor plans, the walkthrough when there is one, photographs of
+// a finished house (Joyce), the price section (no prices: the approved lines, ASK in facts.js), sample interiors
+// (Joyce), and the other models. The sections alternate white and mist in the order they come.
 import SIZES from '../data/img-sizes.json';
-import { PROJECTS } from '../data/facts.js';
+import { ASK, PROJECTS } from '../data/facts.js';
 import { MODELS } from '../data/models.js';
 import { cx, useLinks } from '../lib/links.jsx';
-import { ModelTile, Terms, WalkIn } from '../components/sections.jsx';
-import { Btn, Count, Crumbs, Go, Img, K, R, RiseNow, Words, srcsetOf } from '../components/ui.jsx';
+import { ModelTile, PriceAsk, WalkIn } from '../components/sections.jsx';
+import { Btn, Count, Crumbs, Go, Img, K, Pending, R, RiseNow, Words, srcsetOf } from '../components/ui.jsx';
 import { Zoom, useViewer } from '../components/Viewer.jsx';
 
 // Photographs or renders, four to a row. Each opens in the viewer of its set, as picture from + i.
@@ -71,28 +72,21 @@ function Plans({ m, cls }) {
   );
 }
 
-const TITLES = { 'in-house': 'Pay it in-house.', 'pag-ibig': 'With a Pag-IBIG loan.' };
-// The line under the title, from the terms themselves: 'Pay the down payment over 12 months, then the balance to the
-// developer over 5 or 10 years.'
-const span = (list, unit) => {
-  const n = list.map(([t]) => parseInt(t, 10));
-  return `${n.length > 1 ? `${n[0]} to ${n[n.length - 1]}` : n[0]} ${unit}`;
+// The storeys, from the plans: [number, label]. A roof deck is not a storey, but the label says it is there.
+const storeys = plans => {
+  const n = plans.filter(([f]) => f !== 'roofdeck').length;
+  return [n, (n > 1 ? 'Storeys' : 'Storey') + (plans.some(([f]) => f === 'roofdeck') ? ' and a roof deck' : '')];
 };
-const lede = p => {
-  const first = p.reservation ? 'Reserve, pay the down payment' : 'Pay the down payment';
-  const over = p.downMonths ? ` over ${span(p.downMonths, 'months')}` : '';
-  const years = p.balanceTerms.map(([t]) => parseInt(t, 10));
-  return p.kind === 'pag-ibig'
-    ? `${first}${over}, then pay the rest through a Pag-IBIG housing loan over ${span(p.balanceTerms, 'years')}.`
-    : `${first}${over}, then pay the balance to the developer over ${years.join(' or ')} years.`;
-};
+// The projects where the six models are offered (models: true in PROJECTS)
+const OFFERED = PROJECTS.filter(x => x.models);
 
 export default function ModelPage({ m }) {
   const { page, visitUrl } = useLinks();
   const ask = `${m.name} house model`;
   const place = m.where && PROJECTS.find(x => x.slug === m.where);
   const [w, h] = SIZES[m.render.file];
-  const stats = [[m.floor, 'sqm', 'Floor area'], [m.lot, 'sqm', 'Lot area'], [m.bedrooms, '', 'Bedrooms'], [m.baths, '', m.baths > 1 ? 'Bathrooms' : 'Bathroom']];
+  const [floors, floorsLabel] = storeys(m.plans);
+  const stats = [[m.floor, 'sqm', 'Floor area'], [floors, '', floorsLabel], [m.bedrooms, '', 'Bedrooms'], [m.baths, '', m.baths > 1 ? 'Bathrooms' : 'Bathroom']];
   // the photographs, the wide one first, and the sample interiors each open in a viewer of their own
   const lead = m.lead ? [{ file: m.lead.file, alt: m.lead.alt, tag: 'Actual photo' }] : [];
   const photos = useViewer(m.photos ? [...lead, ...pictures(m.photos, 'Actual photo')] : [], `Photographs of a finished ${m.name} house`);
@@ -109,7 +103,7 @@ export default function ModelPage({ m }) {
             <p className="eyebrow">{m.isNew ? 'New house model' : 'House model'}</p>
             <RiseNow id="m-h" text={`${m.name}.`} />
             <p className="lede">{m.intro}</p>
-            <p className="mband__price"><span>{m.from ? 'Starting at' : 'Total contract price'}</span> <strong className="peso">{m.price}</strong></p>
+            <p className="mband__price"><span>Price and terms</span> <a href={visitUrl(ask)}>{ASK.price}</a></p>
             <div className="mband__cta">
               <Btn to={visitUrl(ask)}>Ask about {m.name}</Btn>
               {m.walk && <Btn to={page(`house-models/${m.slug}/walkthrough`)} cls="btn--clear">Walk through it</Btn>}
@@ -138,9 +132,12 @@ export default function ModelPage({ m }) {
             <p className="eyebrow">The house</p>
             <Words as="h2" id="in-h" text="What it includes." />
             <dl className="spec">
-              <div><dt>Where it is built</dt><dd>{place ? <><a className="link" href={page('projects/' + place.slug)}>{place.name}</a>, {place.where}</> : <K what={`saang project itinatayo ang ${m.name}`} />}</dd></div>
+              <div><dt>Offered in</dt><dd><ul className="offered">{OFFERED.map(x => <li key={x.slug}><a className="link" href={page('projects/' + x.slug)}>{x.name}</a></li>)}</ul></dd></div>
               <div><dt>Floor plan</dt><dd>{m.plans ? <a className="link" href="#plan">{m.plans.length > 1 ? floorNames(m.plans) : 'Single storey'}</a> : <K what={`floor plan ng ${m.name}`} />}</dd></div>
             </dl>
+            <p className="note">A model offered in a project is not a promise of a unit ready now. Ask our marketing department which units are available.</p>
+            {!m.walk && <Pending what={`walkthrough video ng ${m.name}`} />}
+            <Pending what={`floor area ng ${m.name}: wala sa floor plan, galing sa flyer (${m.floor} sqm)`} />
           </div>
           <ul className="ticks">{m.rooms.map(r => <li key={r}>{r}</li>)}</ul>
         </div>
@@ -174,18 +171,8 @@ export default function ModelPage({ m }) {
         </section>
       )}
 
-      <section className={tone()} aria-labelledby="price-h">
-        <div className="container">
-          <header className="section__head">
-            <p className="eyebrow">Price and terms</p>
-            <Words as="h2" id="price-h" text={m.pay ? TITLES[m.pay.kind] : 'Ask for the computation.'} />
-            <R as="p" className="lede" delay={80}>{m.pay ? lede(m.pay) : `The office gives the down payment and the monthly amounts for the ${m.name} on request.`}</R>
-          </header>
-          <Terms m={m} />
-          <p className="note">Prices and terms can change. Ask the office for the current computation before you reserve.</p>
-          {!m.pay && <p className="terms__ask"><Btn to={visitUrl(ask)} cls="btn--ghost">Ask for the computation</Btn></p>}
-        </div>
-      </section>
+      <PriceAsk about={ask} keys={['price', 'reservation']} cls={n++ % 2 && 'section--mist'}
+        text={`Prices, payment terms and reservation fees for the ${m.name} are handled by our marketing department, as is which units are available now.`} />
 
       {m.ideas && (
         <section className={tone()} aria-labelledby="ideas-h">

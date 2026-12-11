@@ -1,9 +1,10 @@
-// Pieces shared between pages: the photograph band, the ticker, the project cards and rows, the house model tiles,
-// a house model's payment terms, the way into a walkthrough, the four steps.
+// Pieces shared between pages: the photograph band, the ticker, the project cards and rows, a project's status, the
+// house model tiles, the price section with the approved words and the marketing department's channels, the way into
+// a walkthrough, the four steps.
 import { useEffect, useRef, useState } from 'react';
-import { STEPS, TICKER } from '../data/facts.js';
+import { ASK, F, STATUS, STEPS, TICKER } from '../data/facts.js';
 import { cx, useLinks } from '../lib/links.jsx';
-import { Btn, Crumbs, Go, Icon, Img, K, R, Ridge, RiseNow, Words, nos, srcsetOf } from './ui.jsx';
+import { Btn, Crumbs, Email, Go, Icon, Img, Pending, R, Ridge, RiseNow, Words, nos, srcsetOf } from './ui.jsx';
 
 // A photograph band: the photograph full bleed with the ridge line at its foot, and a green panel with the heading
 // rising out of the ground into it. Used for the Home hero, the heading of most inner pages, and a band on Home.
@@ -45,16 +46,33 @@ export function Ticker() {
   const items = TICKER.map((t, i) => <li key={i} className={i % 2 ? 'is-outline' : undefined}><Icon.ridge /><span>{t}</span></li>);
   return (
     <section ref={ref} className={cx('ticker on-dark', paused && 'is-paused')} aria-label="Projects and places">
-      <p className="sr-only">Amica Residences Orion in Sabatan, Orion. Amica Residences 2 in Daang Pare, Orion. Amica Residences Bataan in Parang, Bagac. Amica North Residences in Atilano Ricardo, Bagac. D’Landsource Ville in Nag-ilog, Bagac. Six house models. Inner, corner and commercial lots. Based in Orion, Bataan. In business since 2014.</p>
+      <p className="sr-only">Amica Residences Orion in Sabatan, Orion. Amica Residences 2 in Daan Pare, Orion. Amica Residences Parang (4PH) in Parang, Bagac. Amica North Residences in Atilano Ricardo, Bagac. D’Landsource Ville in Nag-ilog, Bagac. Six house models. In business since 2014.</p>
       {/* --n sets the time of one pass, so the line keeps its speed when words are added */}
       <div className="ticker__track" aria-hidden="true" style={{ '--n': TICKER.length }}><ul>{items}</ul><ul>{items}</ul></div>
     </section>
   );
 }
 
-// A project's picture on its card and its row, with its label. A project with no picture yet shows a placeholder.
+// A project's development status (STATUS in facts.js), as a small label.
+export const Status = ({ x }) => <span className={`status status--${x.status}`}>{STATUS[x.status]}</span>;
+
+// One of the approved lines in place of a price or a lot (ASK in facts.js): a link to the site visit form, with the
+// project or model already chosen in it.
+export function AskLink({ k, about }) {
+  const { visitUrl } = useLinks();
+  return <a className="link" href={visitUrl(about)}>{ASK[k]}</a>;
+}
+
+// A project's picture on its card and its row, with its label. A project with no picture yet shows its name on a
+// plain ground, and waits for the owner's photographs.
 function ProjectPic({ x, sizes }) {
-  if (!x.card) return <div className="frame frame--43 frame--none"><K what={`totoong larawan ng ${x.name}`} /></div>;
+  if (!x.card) {
+    return (
+      <Pending what={`totoong larawan ng ${x.name}`}>
+        <div className="frame frame--43 frame--none"><p className="frame__wait"><Icon.ridge /><span>Photographs to follow</span></p></div>
+      </Pending>
+    );
+  }
   return (
     <>
       <div className={cx('frame frame--43', x.card.plan && 'frame--plan')}>
@@ -65,8 +83,7 @@ function ProjectPic({ x, sizes }) {
   );
 }
 
-// A project card on Home: the picture, the name and the facts. The whole card is the link.
-// While its lots are not known the card leaves that line out; its own page shows the placeholders.
+// A project card on Home: the picture, the name, the place and the status. The whole card is the link.
 export function ProjectCard({ x, i }) {
   const { page } = useLinks();
   return (
@@ -75,7 +92,7 @@ export function ProjectCard({ x, i }) {
       <div className="pcard__body">
         <h3 className="pcard__name">{x.name}</h3>
         <p className="pcard__where"><Icon.pin />{x.where}</p>
-        {x.lotTypes && <p className="pcard__lots">{x.lotTypes}: {x.lotArea}.</p>}
+        <p className="pcard__status"><Status x={x} /></p>
         <Go to={page('projects/' + x.slug)}>See {x.name}</Go>
       </div>
     </R>
@@ -92,9 +109,10 @@ export function ProjectRow({ x, i }) {
         <h2 className="prow__name">{x.name}</h2>
         <p className="prow__where"><Icon.pin />{x.where}</p>
         <dl className="spec">
-          <div><dt>Lot types</dt><dd>{x.lotTypes || <K what={`lot types ng ${x.name}`} />}</dd></div>
-          <div><dt>Lot area</dt><dd>{x.lotArea || <K what={`lot area ng ${x.name}`} />}</dd></div>
-          <div><dt>DHSUD {Array.isArray(x.dhsud?.lts) ? 'Licenses' : 'License'} to Sell</dt><dd>{x.dhsud ? nos(x.dhsud.lts) : <K what={`DHSUD License to Sell No. ng ${x.name}`} />}</dd></div>
+          <div><dt>Status</dt><dd>{STATUS[x.status]}</dd></div>
+          <div><dt>Lot types</dt><dd><AskLink k="types" about={x.name} /></dd></div>
+          <div><dt>Lot sizes</dt><dd><AskLink k="sizes" about={x.name} /></dd></div>
+          <div><dt>DHSUD {Array.isArray(x.dhsud?.lts) ? 'Licenses' : 'License'} to Sell</dt><dd>{x.dhsud ? nos(x.dhsud.lts) : <Pending what={`DHSUD License to Sell No. ng ${x.name}`}>Not posted yet</Pending>}</dd></div>
         </dl>
         <Go to={page('projects/' + x.slug)}>See {x.name}</Go>
       </R>
@@ -102,8 +120,8 @@ export function ProjectRow({ x, i }) {
   );
 }
 
-// A house model's tile: its render cropped square (m.render.pos keeps the house in it), with the name, the size and
-// the price straight on the picture, over a shade that rises from its foot. The whole tile is one link.
+// A house model's tile: its render cropped square (m.render.pos keeps the house in it), with the name and the size
+// straight on the picture, over a shade that rises from its foot. The whole tile is one link.
 // h is the level of the name: h2 on House Models, h3 where the tiles sit under a section heading.
 export function ModelTile({ m, i = 0, sizes, eager, h: H = 'h2' }) {
   const { page } = useLinks();
@@ -118,7 +136,6 @@ export function ModelTile({ m, i = 0, sizes, eager, h: H = 'h2' }) {
           <p className="mtile__facts">
             {m.floor} sqm<span aria-hidden="true"> · </span>{m.bedrooms} bedrooms<span aria-hidden="true"> · </span>{m.baths} {m.baths > 1 ? 'baths' : 'bath'}
           </p>
-          <p className="mtile__price">{m.from && <span>From </span>}<strong className="peso">{m.price}</strong></p>
         </div>
         <Icon.arrow />
       </a>
@@ -126,54 +143,42 @@ export function ModelTile({ m, i = 0, sizes, eager, h: H = 'h2' }) {
   );
 }
 
-// A house model's payment terms, as its flyer gives them: the total contract price, then the reservation (when the
-// flyer gives one), the down payment and the balance (or the Pag-IBIG loan), each with its monthly amounts. Without
-// published terms: the price and a placeholder.
-const num = s => Number(String(s).replace(/[^\d.]/g, ''));
-export function Terms({ m }) {
-  const p = m.pay;
-  const ibig = p?.kind === 'pag-ibig';
-  // the share of the price paid before the balance, named only when it is a whole percentage (20 for every model)
-  const share = p && ((num(p.reservation || 0) + num(p.down)) * 100) / num(m.price);
-  const shareText = !Number.isInteger(share) ? 'Paid in monthly instalments.'
-    : p.reservation ? `With the reservation, ${share}% of the price. Pay it monthly over:` : `${share}% of the price, paid monthly over:`;
-  const stages = p ? [
-    p.reservation && { name: 'Reservation', amount: p.reservation, text: 'Holds the house you have chosen.' },
-    { name: 'Down payment', amount: p.down, text: shareText, list: p.downMonths,
-      missing: <p><K what={`ilang buwan ang hulog ng down payment ng ${m.name}`} /></p> },
-    { name: ibig ? 'Pag-IBIG loan' : 'Balance', amount: p.balance,
-      text: ibig ? 'The loan, paid monthly to Pag-IBIG over:' : 'Paid monthly over:', list: p.balanceTerms },
-  ].filter(Boolean) : [];
+// The marketing department's phone, email and Messenger, as a list. who: say under the number whom it rings.
+export function Reach({ who = true }) {
   return (
-    <div className="terms">
-      <p className="terms__total">
-        <span className="terms__l">{m.from ? 'Starting at' : 'Total contract price'}</span>
-        <strong className="peso">{m.price}</strong>
-        {p && <span className="terms__fin">{ibig ? 'Pag-IBIG financing' : 'In-house financing'}</span>}
-      </p>
-      {p ? (
-        <ol className="terms__steps" style={{ '--n': stages.length }}>
-          {stages.map((s, i) => <Stage key={s.name} n={i + 1} {...s} />)}
-        </ol>
-      ) : (
-        <p className="terms__none">The payment terms for {m.name} are not published yet. <K what={`hulog at financing ng ${m.name}`} /></p>
-      )}
-    </div>
+    <dl className="spec">
+      <div><dt>Phone</dt><dd><a className="link" href={`tel:${F.tel}`}>{F.phone}</a>{who && <span className="spec__more">{F.phoneTo}</span>}</dd></div>
+      <div><dt>Email</dt><dd><a className="link" href={`mailto:${F.email}`}><Email /></a></dd></div>
+      <div><dt>Messenger</dt><dd><a className="link" href={F.messenger} rel="noopener">Send a message</a></dd></div>
+    </dl>
   );
 }
-function Stage({ n, name, amount, text, list, missing }) {
+
+// The price section of a project, a house model and How to Buy. The owner had prices, payment terms and reservation
+// fees taken off (11 December 2026): in their place, the approved lines (keys of ASK) as wide links to the site visit
+// form, about this project or model. Beside them, the marketing department's channels, and anything else given as aside.
+export function PriceAsk({ about, keys, text, cls, aside }) {
+  const { visitUrl } = useLinks();
   return (
-    <R as="li" className="terms__stage" delay={(n - 1) * 110}>
-      <span className="terms__n" aria-hidden="true">{n}</span>
-      <h3>{name}</h3>
-      <p className="terms__amt peso">{amount}</p>
-      <p className="terms__text">{text}</p>
-      {list ? (
-        <dl className="terms__opts">
-          {list.map(([t, a]) => <div key={t}><dt>{t}</dt><dd><span className="peso">{a}</span> a month</dd></div>)}
-        </dl>
-      ) : missing}
-    </R>
+    <section className={cx('section', cls)} aria-labelledby="price-h">
+      <div className="container split split--even">
+        <div className="split__text">
+          <p className="eyebrow">Price and terms</p>
+          <Words as="h2" id="price-h" text="Ask our marketing department." />
+          <p>{text}</p>
+          <ul className="ask">
+            {keys.map((k, i) => (
+              <R as="li" key={k} delay={i * 90}><a className="ask__a" href={visitUrl(about)}><span>{ASK[k]}</span><Icon.arrow /></a></R>
+            ))}
+          </ul>
+        </div>
+        <R className="licence">
+          <h3>{F.phoneTo}</h3>
+          <Reach who={false} />
+          {aside}
+        </R>
+      </div>
+    </section>
   );
 }
 

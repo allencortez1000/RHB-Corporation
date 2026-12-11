@@ -1,7 +1,8 @@
-// The two legal pages. Both are drafts: they carry a placeholder asking for a legal review,
-// and "Last updated" is fixed text. When the client's lawyer approves the text, remove the placeholder and set the date.
+// The two legal pages. The owner approved both drafts for publication on 11 December 2026 (an approval, not a lawyer's
+// review). "Last updated" is fixed text: set it by hand when the text changes. "How it reaches us" must say how the
+// form really sends a request (src/components/Form.jsx).
 import { F } from '../data/facts.js';
-import { Crumbs, Email, K, Street } from '../components/ui.jsx';
+import { Crumbs, Email, Street } from '../components/ui.jsx';
 
 function Legal({ h1, crumb, children }) {
   return (
@@ -10,8 +11,7 @@ function Legal({ h1, crumb, children }) {
         <header className="legal__head">
           <Crumbs list={[crumb]} />
           <h1>{h1}</h1>
-          <p className="legal__date">Last updated December 1, 2026</p>
-          <p><K what="legal review ng client o ng kanilang abogado" /></p>
+          <p className="legal__date">Last updated December 11, 2026</p>
         </header>
         <div className="legal__body prose">{children}</div>
       </div>
@@ -32,7 +32,7 @@ export function Privacy() {
       <h2>Why we collect it</h2>
       <p>To answer your request: to contact you, arrange a site visit, and give you the information you asked for about our projects and house models. We do not sell your information, and we do not use it for anything you did not ask for.</p>
       <h2>How it reaches us</h2>
-      <p>For now, sending the form opens your own email app with your request written out. Your request reaches us only when you press send, and travels as an ordinary email to our office address.</p>
+      <p>When you send the form, your request goes through our website host, Netlify, which keeps a copy of it, checks it for spam and passes it on to our office’s email inbox. Netlify handles it only to deliver it to us.</p>
       <p>Our website host may keep standard server records, such as the time of a visit and the address of the device that made it, to keep the site secure.</p>
       <h2>Who sees it</h2>
       <p>Only the staff of {F.name} who handle site visits and enquiries. We share it with no one else, unless the law requires it.</p>

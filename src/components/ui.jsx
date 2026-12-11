@@ -99,7 +99,7 @@ export const Street = () => (
   <>RHBC Corporate Bldg., Damulog Road, Brgy.{' '}<span className="nowrap">Daang Pare</span></>
 );
 export const Address = () => <><Street />,<br />{F.town}, {F.province} {F.zip}</>;
-export const Email = () => <>rabinobuildersmrktng.<wbr />bataan<wbr />@gmail.com</>;
+export const Email = () => <>admin@<wbr />rabinohomebuilders<wbr />.estate</>;
 
 // A licence number, or a list of them: "No. 0001404 and No. 0001405".   keeps each number with its "No.".
 export const nos = v => [].concat(v).map(n => 'No. ' + n).join(' and ');
@@ -110,8 +110,15 @@ export const nos = v => [].concat(v).map(n => 'No. ' + n).join(' and ');
 const collected = () => (globalThis.__rhbKulang ||= []);
 export const takeKulang = () => collected().splice(0);
 export function K({ what }) {
-  if (typeof window === 'undefined') collected().push(what);
+  if (typeof window === 'undefined') collected().push({ what, shown: true });
   return <span className="kulang">{`[KULANG: ${what}]`}</span>;
+}
+// Something the owner has decided to leave off the site until it comes (a photograph, a site plan, a licence number).
+// The visitor sees only children, words that promise nothing, or nothing at all; the build still lists it in
+// KULANG.md, under its own heading, so it is not forgotten.
+export function Pending({ what, children = null }) {
+  if (typeof window === 'undefined') collected().push({ what, shown: false });
+  return children;
 }
 
 /* ---------- reveals ---------- */

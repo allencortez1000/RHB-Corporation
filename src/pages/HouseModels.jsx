@@ -1,12 +1,19 @@
 // House Models: the six models as tiles, each leading to its own page (ModelPage.jsx); the way into the walkthrough;
-// and the models side by side. The models and their facts are in src/data/models.js.
+// and the models side by side. The models and their facts are in src/data/models.js. No prices: the approved line
+// stands in their place (ASK in facts.js).
 import { PROJECTS } from '../data/facts.js';
 import { MODELS } from '../data/models.js';
 import { useLinks } from '../lib/links.jsx';
-import { ModelTile, WalkIn } from '../components/sections.jsx';
+import { AskLink, ModelTile, WalkIn } from '../components/sections.jsx';
 import { Btn, Crumbs, RiseNow, Words } from '../components/ui.jsx';
 
-const FINANCING = { 'in-house': 'In-house', 'pag-ibig': 'Pag-IBIG' };
+// 'Two and a roof deck', from the plans
+const COUNT = ['', 'One', 'Two', 'Three'];
+const floors = m => {
+  const n = m.plans.filter(([f]) => f !== 'roofdeck').length;
+  return COUNT[n] + (m.plans.some(([f]) => f === 'roofdeck') ? ' and a roof deck' : '');
+};
+const offered = PROJECTS.filter(x => x.models).map(x => x.name).join(', ').replace(/, ([^,]*)$/, ' and $1');
 
 export default function HouseModels() {
   const { page, visitUrl } = useLinks();
@@ -23,7 +30,7 @@ export default function HouseModels() {
               <RiseNow id="models-h" text="Six houses to choose from." />
             </div>
             <div className="mhead__side">
-              <p className="lede">From the {first.name}, {first.floor} sqm with {first.bedrooms} bedrooms, to the {last.name}, {last.floor} sqm with {last.bedrooms}. Choose one to see its rooms, its price and how to pay.</p>
+              <p className="lede">From the {first.name}, {first.floor} sqm with {first.bedrooms} bedrooms, to the {last.name}, {last.floor} sqm with {last.bedrooms}. Choose one to see its rooms and its floor plans.</p>
               <Btn to={visitUrl()}>Book a site visit</Btn>
             </div>
           </div>
@@ -45,26 +52,25 @@ export default function HouseModels() {
           </header>
           <div className="compare" role="region" aria-labelledby="side-h" tabIndex={0}>
             <table>
-              <caption className="sr-only">The six house models: sizes, rooms, price and financing</caption>
+              <caption className="sr-only">The six house models: floor area, storeys and rooms</caption>
               <thead>
-                <tr><th scope="col">Model</th><th scope="col">Floor area</th><th scope="col">Lot area</th><th scope="col">Bedrooms</th><th scope="col">Bathrooms</th><th scope="col">Price</th><th scope="col">Financing</th></tr>
+                <tr><th scope="col">Model</th><th scope="col">Floor area</th><th scope="col">Storeys</th><th scope="col">Bedrooms</th><th scope="col">Bathrooms</th></tr>
               </thead>
               <tbody>
                 {MODELS.map(m => (
                   <tr key={m.slug}>
                     <th scope="row"><a className="link" href={page('house-models/' + m.slug)}>{m.name}</a></th>
                     <td>{m.floor} sqm</td>
-                    <td>{m.lot} sqm</td>
+                    <td>{floors(m)}</td>
                     <td>{m.bedrooms}</td>
                     <td>{m.baths}</td>
-                    <td>{m.from && 'From '}<span className="peso">{m.price}</span></td>
-                    <td>{m.pay ? FINANCING[m.pay.kind] : 'Ask the office'}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p className="note">Prices are total contract prices from the developer’s flyers of December 2026, and can change. Ask the office for the current computation before you reserve.</p>
+          <p className="note">Rooms and storeys as the architect’s floor plans give them. All six are offered in {offered}; ask our marketing department which units are available now.</p>
+          <p className="section__more"><AskLink k="price" /></p>
         </div>
       </section>
     </>

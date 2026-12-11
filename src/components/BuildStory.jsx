@@ -93,7 +93,7 @@ export default function BuildStory() {
         <ul className="story__places">
           {PROJECTS.map((x, k) => (
             <In as="li" key={x.slug} i={1 + k}>
-              <a href={page('projects/' + x.slug)}><strong>{x.name}</strong><span className="story__where">{x.place}</span>{x.size && <span className="story__size">{x.size}</span>}</a>
+              <a href={page('projects/' + x.slug)}><strong>{x.name}</strong><span className="story__where">{x.place}</span><span className="story__size">{x.status === 'rfo' ? 'RFO' : 'Under development'}</span></a>
             </In>
           ))}
         </ul>

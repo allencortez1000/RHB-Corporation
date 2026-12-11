@@ -56,14 +56,13 @@ export default function Home() {
           <div className="model__text">
             <p className="eyebrow">House models</p>
             <Words as="h2" id="models-h" text="Six house models." />
-            <R as="p" className="lede" delay={80}>From {MODELS[0].floor} to {MODELS[MODELS.length - 1].floor} sqm, with two to four bedrooms. Each has its own page, with its rooms, its price and how to pay.</R>
+            <R as="p" className="lede" delay={80}>From {MODELS[0].floor} to {MODELS[MODELS.length - 1].floor} sqm, with two to four bedrooms. Each has its own page, with its rooms and its floor plans.</R>
             <ul className="mlist">
               {MODELS.map((m, i) => (
                 <R as="li" key={m.slug} delay={i * 60}>
                   <a href={page('house-models/' + m.slug)}>
                     <span className="mlist__name">{m.name}</span>
-                    <span className="mlist__facts">{m.floor} sqm, {m.bedrooms} bedrooms</span>
-                    <span className="mlist__price">{m.from && <small>From </small>}<span className="peso">{m.price}</span></span>
+                    <span className="mlist__facts">{m.floor} sqm, {m.bedrooms} bedrooms, {m.baths} {m.baths > 1 ? 'baths' : 'bath'}</span>
                     <Icon.arrow />
                   </a>
                 </R>

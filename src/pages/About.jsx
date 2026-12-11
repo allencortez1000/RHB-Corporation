@@ -1,6 +1,6 @@
 import { F, PROJECTS } from '../data/facts.js';
 import { useLinks } from '../lib/links.jsx';
-import { PhotoBand } from '../components/sections.jsx';
+import { PhotoBand, Status } from '../components/sections.jsx';
 import { Address, Count, Go, R, Words } from '../components/ui.jsx';
 
 export default function About() {
@@ -39,14 +39,15 @@ export default function About() {
               <R as="li" key={x.slug} delay={i * 80}>
                 <span className="dolist__k">Subdivision</span>
                 <h3>{x.name}</h3>
-                <p>{x.where}.{x.lotTypes && ` ${x.lotTypes}.`}</p>
+                <p>{x.where}.</p>
+                <p><Status x={x} /></p>
                 <Go to={page('projects/' + x.slug)}>See {x.name}</Go>
               </R>
             ))}
             <R as="li" delay={240}>
               <span className="dolist__k">House models</span>
               <h3>Six models</h3>
-              <p>From the Melvin, 51.6 sqm with 2 bedrooms, to the Hera, 206 sqm with 4, on lots of 80 to 120 sqm.</p>
+              <p>From the Melvin, 51.6 sqm with 2 bedrooms, to the Hera, 206 sqm with 4.</p>
               <Go to={page('house-models')}>See the house models</Go>
             </R>
           </ul>

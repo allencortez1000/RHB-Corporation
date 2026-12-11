@@ -1,9 +1,14 @@
 // The site visit form: the short one in the footer, and the full one on Contact. See docs/behaviour.md.
-// Without JavaScript it falls back to the browser's own mailto behaviour.
+// It is sent through Netlify Forms (settings.js), straight to the office's inbox: nothing opens the visitor's email app.
+// With JavaScript the fields are checked here, the request is posted in the background, and the Thank you page opens
+// only when Netlify has taken it; if not, the form says so and keeps what was typed. Without JavaScript the browser
+// checks the required fields, posts the form itself, and Netlify shows the Thank you page.
+// The hidden form-name field tells Netlify which form a request belongs to; bot-field is a trap for spam robots
+// (a person never sees it, so a request with it filled in is dropped by Netlify).
 import { useEffect, useRef, useState } from 'react';
 import { F, PROJECTS } from '../data/facts.js';
 import { MODELS } from '../data/models.js';
-import { FORM_EMAIL, FORM_ENDPOINT } from '../settings.js';
+import { FORM_ACTION, FORM_NAMES } from '../settings.js';
 import { cx, useLinks } from '../lib/links.jsx';
 import { Icon } from './ui.jsx';
 
@@ -25,9 +30,13 @@ export default function Form({ kind }) {
   const [touched, setTouched] = useState({});
   const [status, setStatus] = useState({ text: '', tone: '' });
   const [sending, setSending] = useState(false);
+  // the browser's own checks stay on until this script runs, for a visitor without JavaScript
+  const [js, setJs] = useState(false);
+  const name = FORM_NAMES[kind];
 
   // ?about=<name> selects that subdivision or model in the list.
   useEffect(() => {
+    setJs(true);
     const about = new URLSearchParams(location.search).get('about');
     const sel = ref.current && ref.current.elements.interest;
     if (!about || !sel) return;
@@ -56,28 +65,19 @@ export default function Form({ kind }) {
       bad[0].focus();
       return;
     }
-    const data = new FormData(form);
-    const get = n => String(data.get(n) || '').trim();
-
-    if (!FORM_ENDPOINT) {
-      // Temporary: write the email for the visitor and open their email app. Nothing is sent by the website itself.
-      const lines = [['Name', get('name')], ['Mobile number', get('mobile')], ['Email', get('email')], ['Would like to see', get('interest')], ['Preferred date', get('date')], ['Message', get('message')]]
-        .filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`);
-      const body = `${lines.join('\n')}\n\nI agree to be contacted about this request.`;
-      location.href = `mailto:${FORM_EMAIL}?subject=${encodeURIComponent(`Site visit request - ${get('name')}`)}&body=${encodeURIComponent(body)}`;
-      setStatus({ text: 'Your email app should open with your request written out. Press send there to reach our office. If nothing opened, call the office or send a message on Messenger.', tone: 'ok' });
-      return;
-    }
-
     setSending(true);
     setStatus({ text: '', tone: '' });
     try {
-      const res = await fetch(FORM_ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+      const res = await fetch(form.getAttribute('action'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(form)).toString(),
+      });
       if (!res.ok) throw new Error(String(res.status));
       location.href = page('thank-you');
     } catch {
       setSending(false);
-      setStatus({ text: 'Sorry, the request did not go through. Please try again, or send us a message on Messenger.', tone: 'error' });
+      setStatus({ text: `Sorry, your request did not go through. Please try again, call our ${F.phoneTo.toLowerCase()} on ${F.phone}, or send us a message on Messenger.`, tone: 'error' });
     }
   }
 
@@ -92,8 +92,10 @@ export default function Form({ kind }) {
   const a11y = name => ({ id: id(name), name, 'aria-describedby': `${id(name)}-err`, 'aria-invalid': errors[name] ? true : undefined, onBlur, onChange });
 
   return (
-    <form ref={ref} className={`form form--${kind}`} data-form="" noValidate onSubmit={onSubmit}
-      action={`mailto:${F.email}?subject=${encodeURIComponent('Site visit request')}`} method="post" encType="text/plain">
+    <form ref={ref} className={`form form--${kind}`} data-form="" name={name} method="post" action={FORM_ACTION}
+      data-netlify="true" netlify-honeypot="bot-field" noValidate={js} onSubmit={onSubmit}>
+      <input type="hidden" name="form-name" value={name} />
+      <p className="form__trap" hidden><label>Leave this empty: <input name="bot-field" tabIndex={-1} autoComplete="off" /></label></p>
       <div className="form__grid">
         {field('name', 'Your name', <input {...a11y('name')} type="text" autoComplete="name" required />)}
         {field('mobile', 'Mobile number', <input {...a11y('mobile')} type="tel" inputMode="tel" autoComplete="tel" required />)}
@@ -109,7 +111,7 @@ export default function Form({ kind }) {
       </div>
       <button className="btn btn--block" type="submit" disabled={sending}><span>{sending ? 'Sending…' : 'Book a site visit'}</span><Icon.arrow /></button>
       <p className={cx('form__status', status.tone && `is-${status.tone}`)} role="status" aria-live="polite">{status.text}</p>
-      <p className="form__note">Sending opens your email app with your request written out. Press send there and it reaches our office.</p>
+      <p className="form__note">Your request goes straight to our office’s inbox, and we will get in touch to arrange your visit.</p>
     </form>
   );
 }

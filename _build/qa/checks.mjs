@@ -53,11 +53,20 @@ for (const file of pages) {
   console.log(`${problems.length ? 'CHECK' : 'ok   '} ${name.padEnd(48)} title ${String(title.length).padStart(2)}  desc ${String(desc.length).padStart(3)}  ${problems.join('; ')}`);
 }
 
-/* 3. the form: errors in words, then the email is written for the visitor */
+/* 3. the form: errors in words, then the request is posted to Netlify Forms in the background.
+   Netlify is not there under npm run preview, so its answer is played here: first a refusal (the form must say so and
+   stay), then an acceptance (the Thank you page must open). The request itself is read to see what Netlify would get. */
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
-const page = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage();
-await page.goto(BASE + 'contact/?about=' + encodeURIComponent('Amica Residences Bataan'), { waitUntil: 'load' });
+const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+await ctx.addInitScript(() => sessionStorage.setItem('rhb-intro', '1'));
+const page = await ctx.newPage();
+await page.goto(BASE + 'contact/?about=' + encodeURIComponent('Amica Residences Parang (4PH)'), { waitUntil: 'load' });
 const preselected = await page.inputValue('#full-interest');
+const markup = await page.$eval('form.form--full', f => ({
+  name: f.getAttribute('name'), action: f.getAttribute('action'), method: f.getAttribute('method'), netlify: f.getAttribute('data-netlify'),
+  honeypot: f.getAttribute('netlify-honeypot'), formName: f.elements['form-name']?.value, trapHidden: f.querySelector('.form__trap')?.hidden,
+  novalidate: f.noValidate,
+}));
 await page.click('button[type="submit"]');
 await page.waitForTimeout(300);
 const errors = await page.$$eval('.field.has-error .error', els => els.map(e => e.textContent));
@@ -68,19 +77,32 @@ await page.fill('#full-name', 'Juan Dela Cruz'); await page.fill('#full-mobile',
 await page.click('button[type="submit"]'); await page.waitForTimeout(200);
 const emailError = await page.$$eval('.field.has-error .error', els => els.map(e => e.textContent));
 await page.fill('#full-email', 'juan@example.com'); await page.fill('#full-message', 'Weekend visit please.'); await page.check('input[name="consent"]');
-// catch the mailto: navigation instead of following it
-await page.evaluate(() => { window.__nav = null; const d = Object.getOwnPropertyDescriptor(Location.prototype, 'href'); Object.defineProperty(window, '__probe', { value: true }); });
-let mailto = null;
-page.on('request', r => { if (r.url().startsWith('mailto:')) mailto = r.url(); });
-page.on('framenavigated', f => { if (f.url().startsWith('mailto:')) mailto = f.url(); });
-const [popup] = await Promise.all([page.waitForEvent('requestfailed', { timeout: 3000 }).catch(() => null), page.click('button[type="submit"]')]);
-await page.waitForTimeout(600);
-const status2 = await page.textContent('.form__status');
+let posted = null, answer = 404, mailto = false;
+page.on('request', r => { if (r.url().startsWith('mailto:')) mailto = true; });
+await page.route('**/thank-you/', async route => {
+  if (route.request().method() !== 'POST') return route.continue();
+  posted = { url: route.request().url(), type: route.request().headers()['content-type'], body: route.request().postData() };
+  await route.fulfill({ status: answer, contentType: 'text/html', body: answer === 200 ? '<p>ok</p>' : 'Not found' });
+});
+await page.click('button[type="submit"]'); await page.waitForTimeout(800);
+const refused = { status: await page.textContent('.form__status'), url: page.url(), kept: await page.inputValue('#full-name'), button: await page.textContent('button[type="submit"]') };
+answer = 200;
+await Promise.all([page.waitForURL(/thank-you/, { timeout: 5000 }).catch(() => null), page.click('button[type="submit"]')]);
+const accepted = page.url();
 console.log('\nform test:');
 console.log('  arriving with ?about= preselects: ' + preselected);
+console.log('  the form as Netlify reads it: ' + JSON.stringify(markup));
 console.log('  empty submit -> errors: ' + JSON.stringify(errors));
 console.log('  status: "' + status1 + '", focus moved to: ' + focused);
 console.log('  bad email -> ' + JSON.stringify(emailError));
-console.log('  valid submit -> status: "' + (status2 || '').slice(0, 90) + '..."');
-console.log('  mailto seen by the browser: ' + (mailto ? decodeURIComponent(mailto).slice(0, 220).replace(/\n/g, ' / ') : (popup ? decodeURIComponent(popup.url()).slice(0, 220).replace(/\n/g, ' / ') : 'not captured')));
+console.log('  posted: ' + (posted ? `${posted.url} (${posted.type}): ${decodeURIComponent(posted.body).replace(/\+/g, ' ')}` : 'nothing'));
+console.log('  Netlify refuses -> status: "' + refused.status + '", still on ' + refused.url.replace(BASE, '/') + ', name kept: ' + refused.kept + ', button: ' + refused.button);
+console.log('  Netlify accepts -> ' + accepted.replace(BASE, '/'));
+console.log('  email app opened: ' + (mailto ? 'YES (wrong)' : 'no'));
+
+/* 4. without JavaScript the browser checks the required fields itself, and posts the form to Netlify */
+const nojs = await (await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } })).newPage();
+await nojs.goto(BASE + 'contact/', { waitUntil: 'load' });
+const nojsForm = await nojs.$eval('form.form--full', f => ({ novalidate: f.noValidate, action: f.action, valid: f.checkValidity() }));
+console.log('  without JavaScript: ' + JSON.stringify(nojsForm));
 await browser.close();

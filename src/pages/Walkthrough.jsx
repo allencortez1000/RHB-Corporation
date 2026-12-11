@@ -83,7 +83,7 @@ export default function Walkthrough({ m }) {
       <section className="walk__end" aria-labelledby="walk-end">
         <p className="eyebrow">Virtual walkthrough</p>
         <h2 id="walk-end">That was the {m.name}.</h2>
-        <p>{m.floor} sqm of floor area, {m.bedrooms} bedrooms, <span className="peso">{m.price}</span>{m.pay?.kind === 'in-house' ? ' with in-house financing' : ''}.</p>
+        <p>{m.floor} sqm of floor area, {m.bedrooms} bedrooms, {m.baths} {m.baths > 1 ? 'toilet and baths' : 'toilet and bath'}.</p>
         <div className="walk__end-cta">
           <Btn to={visit}>Book a site visit</Btn>
           <a className="btn btn--clear" href={model}><span>Back to the {m.name}</span><Icon.arrow /></a>

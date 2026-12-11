@@ -8,7 +8,7 @@ import { Icon, Img } from './ui.jsx';
 // The two menu items with a panel: the page of the section, and each of its pages. [path, name, line under it]
 const PANELS = {
   projects: { sr: 'Show the subdivisions', all: 'The subdivisions, side by side', list: PROJECTS.map(x => ['projects/' + x.slug, x.name, x.where]) },
-  'house-models': { sr: 'Show the house models', all: 'Six models, side by side', list: MODELS.map(m => ['house-models/' + m.slug, m.name, `${m.floor} sqm, ${m.bedrooms} bedrooms, ${m.from ? 'from ' : ''}${m.price}`]) },
+  'house-models': { sr: 'Show the house models', all: 'Six models, side by side', list: MODELS.map(m => ['house-models/' + m.slug, m.name, `${m.floor} sqm, ${m.bedrooms} bedrooms, ${m.baths} ${m.baths > 1 ? 'baths' : 'bath'}`]) },
 };
 
 function Dropdown({ slug, label, href, current, here }) {

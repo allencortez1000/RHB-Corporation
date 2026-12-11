@@ -1,47 +1,34 @@
 // The house models, smallest first. Each has a tile on House Models and a page of its own at house-models/<slug>/
-// (src/pages/ModelPage.jsx). The facts are from the developer's flyers of December 2026, kept with their 3D renders in
-// client-photos/model-houses/. A fact the flyers do not give is left out, and the page shows a placeholder instead.
+// (src/pages/ModelPage.jsx). Its specifications follow the architect's floor plans (client-photos/model-houses/
+// floor-plans/, not published): where a flyer of December 2026 differs from the plans, the plans win, as the owner
+// decided on 11 December 2026. The plans print no floor area, so floor comes from the flyers (KULANG.md lists it).
+// No prices, payment terms or reservation fees: the owner had them taken off on 11 December 2026 (ASK in facts.js).
 //   intro      the first paragraph of the model's page
 //   render     the developer's 3D render of the outside: file (up to 1400 px wide), small (720 px), alt,
 //              pos = which part a tile keeps when it crops the picture square (CSS object-position)
-//   floor, lot areas in sqm, as text: a range is written '100–120'
-//   bedrooms, baths   numbers; baths counts the toilet and baths, a powder room is only listed in rooms
-//   rooms      what the house includes, in the flyer's words
-//   price      the total contract price; from: true when the flyer says "starting at"
-//   pay        the published payment terms, or null when the flyer gives none:
-//                kind        'in-house' or 'pag-ibig' (financing)
-//                reservation the reservation fee, or null when the flyer gives none
-//                down        the down payment (after the reservation, when there is one)
-//                downMonths  [term, monthly amount] for the down payment, or null when not known for certain
-//                balance     what is left after the down payment: the balance, or the Pag-IBIG loan
-//                balanceTerms  [term, monthly amount] for it
+//   floor      the floor area in sqm, as text, from the flyer
+//   bedrooms, baths   numbers, counted on the plans; baths counts the toilet and baths, a powder room is only listed
+//              in rooms
+//   rooms      what the house includes: the plans' rooms, in the flyer's words where the two agree
 //   plans      the floor plans, from the architect's sheets: [floor, alt] for each floor, lowest first. floor is
 //              'ground', 'second' or 'roofdeck'; the pictures are plan-<slug>-<floor>.webp and -800.webp in
-//              public/assets/img, made by _build/make-plans.mjs
-//   where      the slug of the project in PROJECTS where a finished house of this model stands, when known
+//              public/assets/img, made by _build/make-plans.mjs. They also give the number of storeys.
+//   where      the slug of the project in PROJECTS where the finished house of the walkthrough stands
 //   isNew      the flyer announces the model as newly launched
-//   walk       the virtual walkthrough (src/pages/Walkthrough.jsx), when there is one: see below
-//   photos, ideas   Joyce only: photographs of a finished house, and sample interiors (3D renders)
+//   walk       the virtual walkthrough (src/pages/Walkthrough.jsx), when there is one: see below. The Melvin's is the
+//              only one; the other five are waited for and show none (KULANG.md)
+//   photos, ideas   Joyce only: photographs of a finished house (the owner confirmed them on 11 December 2026), and
+//              sample interiors (3D renders)
 //   lead       Joyce only: a wide photograph (16:10; file, small, alt) shown beside the heading of the photographs
 //
-// Prices and terms: the developer's second set of flyers, of 10 December 2026, for the Melvin, Kasandra, Karla, Athena
-// and Hera. All five are "in-house financing program": a 20% down payment over 12 months, then the 80% balance over
-// 5 years at 0% or 10 years at 12% (12% a year on the balance, flat: balance x 2.2 / 120 a month). They print no
-// reservation fee and no "starting at". Every amount was checked against the price. Karla's price and terms are the
-// same as Athena's, as printed. The Joyce has no new flyer and keeps the terms of the first one.
+// Where each model is offered is in PROJECTS (facts.js, models: true): every project but Amica Residences Parang (4PH).
 export const MODELS = [
   {
     slug: 'melvin', name: 'Melvin',
-    intro: 'Melvin has 51.6 sqm of floor area on an 80 sqm lot: two bedrooms, a toilet and bath, a living area, a dining area, a kitchen and a carport.',
+    intro: 'Melvin is a single-storey house with 51.6 sqm of floor area: two bedrooms, a toilet and bath, a living area, a dining area, a kitchen, a service area and a carport.',
     render: { file: 'model-melvin.jpg', small: 'model-melvin-720.jpg', pos: '38% 50%', alt: '3D render of the Melvin house model at dusk: a single-storey house with a carport, a white car and a wood-panelled gate' },
-    floor: '51.6', lot: '80', bedrooms: 2, baths: 1,
-    rooms: ['2 bedrooms', '1 toilet and bath', 'Living area', 'Dining area', 'Kitchen', 'Carport'],
-    price: '₱2,950,000',
-    pay: {
-      kind: 'in-house', reservation: null,
-      down: '₱590,000', downMonths: [['12 months', '₱49,166.67']],
-      balance: '₱2,360,000', balanceTerms: [['5 years at 0%', '₱39,333.33'], ['10 years at 12%', '₱43,266.67']],
-    },
+    floor: '51.6', bedrooms: 2, baths: 1,
+    rooms: ['2 bedrooms', '1 toilet and bath', 'Living area', 'Dining area', 'Kitchen', 'Service area', 'Carport'],
     plans: [
       ['ground', 'Floor plan of the Melvin, with measurements in millimetres: the carpark, the service area, the kitchen, the dining area, the living room, the common toilet and bath, and bedrooms 1 and 2'],
     ],
@@ -63,16 +50,10 @@ export const MODELS = [
   },
   {
     slug: 'joyce', name: 'Joyce',
-    intro: 'Joyce has 69 sqm of floor area on an 80 sqm lot: two bedrooms, two toilet and bath, a carport, a terrace and a fence, with stainless steel railings and gutters.',
+    intro: 'Joyce has 69 sqm of floor area on two floors: two bedrooms, two toilet and bath, a carport, a terrace and a fence, with stainless steel railings and gutters.',
     render: { file: 'model-joyce.jpg', small: 'model-joyce-720.jpg', pos: '50% 42%', alt: '3D render of the Joyce house model at dusk: a two-storey house with a balcony, behind a steel gate and fence' },
-    floor: '69', lot: '80', bedrooms: 2, baths: 2,
+    floor: '69', bedrooms: 2, baths: 2,
     rooms: ['2 bedrooms', '2 toilet and bath', 'Living area', 'Dining area', 'Kitchen', 'Carport', 'Terrace', 'Fence', 'Stainless steel gutter', 'Stainless steel railing', 'Stainless steel fence'],
-    price: '₱3,600,000',
-    pay: {
-      kind: 'in-house', reservation: '₱50,000',
-      down: '₱670,000', downMonths: [['6 months', '₱111,667'], ['12 months', '₱55,834'], ['24 months', '₱27,917']],
-      balance: '₱2,880,000', balanceTerms: [['5 years at 0%', '₱48,000'], ['10 years at 7.1%', '₱34,273.08']],
-    },
     plans: [
       ['ground', 'Ground floor plan of the Joyce, with measurements in millimetres: the carpark, the kitchen, the common toilet and bath, the dining room, the living room and the stairs'],
       ['second', 'Second floor plan of the Joyce, with measurements in millimetres: bedroom 1, the master’s bedroom, the common toilet and bath, the stairs and the balcony'],
@@ -94,16 +75,10 @@ export const MODELS = [
   },
   {
     slug: 'kasandra', name: 'Kasandra',
-    intro: 'Kasandra has 85 sqm of floor area on an 80 sqm lot: two bedrooms, two toilet and bath, a living area, a dining area, a kitchen, a balcony, a garden area and a carport.',
+    intro: 'Kasandra has 85 sqm of floor area on two floors: two bedrooms, two toilet and bath, a living area, a dining area, a kitchen, a balcony, a garden area and a carport.',
     render: { file: 'model-kasandra.jpg', small: 'model-kasandra-720.jpg', pos: '62% 50%', alt: '3D render of the Kasandra house model: a two-storey house with a long balcony, behind a gate, among tall trees' },
-    floor: '85', lot: '80', bedrooms: 2, baths: 2,
+    floor: '85', bedrooms: 2, baths: 2,
     rooms: ['2 bedrooms', '2 toilet and bath', 'Living area', 'Dining area', 'Kitchen', 'Carport', 'Balcony', 'Garden area'],
-    price: '₱4,950,000',
-    pay: {
-      kind: 'in-house', reservation: null,
-      down: '₱990,000', downMonths: [['12 months', '₱82,500']],
-      balance: '₱3,960,000', balanceTerms: [['5 years at 0%', '₱66,000'], ['10 years at 12%', '₱72,600']],
-    },
     plans: [
       ['ground', 'Ground floor plan of the Kasandra, with measurements in millimetres: the carpark, the kitchen, the dining room, the living room, a toilet and bath, and the stairs'],
       ['second', 'Second floor plan of the Kasandra, with measurements in millimetres: bedroom 1, the master’s bedroom, a toilet and bath, the stairs and the balcony'],
@@ -112,16 +87,10 @@ export const MODELS = [
   },
   {
     slug: 'karla', name: 'Karla',
-    intro: 'Karla has 124 sqm of floor area on a lot of 100 to 120 sqm: three bedrooms, three bathrooms, a spacious living area, a modern kitchen, a balcony, a fence and gate, and a vault-type door.',
+    intro: 'Karla has 124 sqm of floor area on two floors: three bedrooms, three bathrooms, a spacious living area, a modern kitchen, a service area, a balcony, a fence and gate, and a vault-type door.',
     render: { file: 'model-karla.jpg', small: 'model-karla-720.jpg', pos: '50% 40%', alt: '3D render of the Karla house model at dusk: a two-storey house with a glass balcony, behind a fence clad in white marble' },
-    floor: '124', lot: '100–120', bedrooms: 3, baths: 3,
-    rooms: ['3 bedrooms', '3 bathrooms', 'Spacious living area', 'Dining area', 'Modern kitchen', 'Carport', 'Balcony', 'Garden area', 'Fence and gate', 'Vault-type door'],
-    price: '₱6,950,000',
-    pay: {
-      kind: 'in-house', reservation: null,
-      down: '₱1,390,000', downMonths: [['12 months', '₱115,833.33']],
-      balance: '₱5,560,000', balanceTerms: [['5 years at 0%', '₱92,666.67'], ['10 years at 12%', '₱101,933.33']],
-    },
+    floor: '124', bedrooms: 3, baths: 3,
+    rooms: ['3 bedrooms', '3 bathrooms', 'Spacious living area', 'Dining area', 'Modern kitchen', 'Service area', 'Carport', 'Balcony', 'Garden area', 'Fence and gate', 'Vault-type door'],
     plans: [
       ['ground', 'Ground floor plan of the Karla, with measurements in millimetres: the carpark and carport, the kitchen, the dining area, the living room, the common toilet and bath, the service area and the stairs'],
       ['second', 'Second floor plan of the Karla, with measurements in millimetres: the master’s bedroom with its own toilet and bath, bedrooms 1 and 2, a second living room, a second common toilet and bath, two balconies and the stairs'],
@@ -130,16 +99,10 @@ export const MODELS = [
   },
   {
     slug: 'athena', name: 'Athena',
-    intro: 'Athena has 162 sqm of floor area on an 80 sqm lot: three bedrooms, two common toilet and bath, a living room, a dining area, a carport and a roof deck.',
+    intro: 'Athena has 162 sqm of floor area on two floors and a roof deck: three bedrooms, three toilet and bath, a living room, a dining area and a carport.',
     render: { file: 'model-athena.jpg', small: 'model-athena-720.jpg', pos: '50% 38%', alt: '3D render of the Athena house model at dusk: a narrow house of three floors with wooden screens, a roof deck and a car in its carport' },
-    floor: '162', lot: '80', bedrooms: 3, baths: 2,
-    rooms: ['3 bedrooms', '2 common toilet and bath', 'Living room', 'Dining area', 'Kitchen', 'Carport', 'Balcony', 'Garden area', 'Roof deck'],
-    price: '₱6,950,000',
-    pay: {
-      kind: 'in-house', reservation: null,
-      down: '₱1,390,000', downMonths: [['12 months', '₱115,833.33']],
-      balance: '₱5,560,000', balanceTerms: [['5 years at 0%', '₱92,666.67'], ['10 years at 12%', '₱101,933.33']],
-    },
+    floor: '162', bedrooms: 3, baths: 3,
+    rooms: ['3 bedrooms', '3 toilet and bath', 'Living room', 'Dining area', 'Kitchen', 'Carport', 'Balcony', 'Garden area', 'Roof deck'],
     plans: [
       ['ground', 'Ground floor plan of the Athena, with measurements in millimetres: the garage, the living area, the dining area, the kitchen counter, the common toilet and bath, and the stairs'],
       ['second', 'Second floor plan of the Athena, with measurements in millimetres: bedrooms 1 and 2, the master’s bedroom, the common toilet and bath, a second toilet and bath, and the stairs'],
@@ -149,16 +112,10 @@ export const MODELS = [
   },
   {
     slug: 'hera', name: 'Hera',
-    intro: 'Hera is the largest of the six and newly launched: 206 sqm of floor area on a lot of 100 to 120 sqm, with four bedrooms, two common toilet and bath, a powder room, a carport, and a fence and gate.',
+    intro: 'Hera is the largest of the six and newly launched: 206 sqm of floor area on two floors and a roof deck, with four bedrooms, three toilet and bath, a powder room, a carport, and a fence and gate.',
     render: { file: 'model-hera.jpg', small: 'model-hera-720.jpg', pos: '46% 50%', alt: '3D render of the Hera house model at dusk: a white house with an arched window and a curved balcony, behind a gate with the number 28' },
-    floor: '206', lot: '100–120', bedrooms: 4, baths: 2,
-    rooms: ['4 bedrooms', '2 common toilet and bath', '1 powder room', 'Living area', 'Dining area', 'Kitchen', 'Carport', 'Balcony', 'Garden area', 'Fence and gate'],
-    price: '₱8,300,000',
-    pay: {
-      kind: 'in-house', reservation: null,
-      down: '₱1,660,000', downMonths: [['12 months', '₱138,333.33']],
-      balance: '₱6,640,000', balanceTerms: [['5 years at 0%', '₱110,666.67'], ['10 years at 12%', '₱121,733.33']],
-    },
+    floor: '206', bedrooms: 4, baths: 3,
+    rooms: ['4 bedrooms', '3 toilet and bath', '1 powder room', 'Living area', 'Dining area', 'Kitchen', 'Carport', 'Balcony', 'Garden area', 'Fence and gate'],
     plans: [
       ['ground', 'Ground floor plan of the Hera, with measurements in millimetres: the garage, the living area, the dining area, the kitchen, bedroom 1, a toilet and bath, the powder room and the stairs'],
       ['second', 'Second floor plan of the Hera, with measurements in millimetres: the master’s bedroom, bedrooms 2 and 3, two toilet and baths, the balcony and the stairs'],

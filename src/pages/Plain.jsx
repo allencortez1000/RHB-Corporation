@@ -11,7 +11,7 @@ export function ThankYou() {
         <div className="plain__text">
           <p className="eyebrow">Request sent</p>
           <RiseNow text="Thank you." />
-          <p className="lede">Your request has reached our office, and we will get in touch to arrange your visit. If it is urgent, call <a className="link nowrap" href={`tel:${F.tel}`}>{F.phone}</a>.</p>
+          <p className="lede">Your request has reached our office, and we will get in touch to arrange your visit. If it is urgent, call our marketing department on <a className="link nowrap" href={`tel:${F.tel}`}>{F.phone}</a>.</p>
           <div className="plain__links">
             <Btn to={page('projects')}>View projects</Btn>
             <Btn to={page('house-models')} cls="btn--ghost">See the house models</Btn>

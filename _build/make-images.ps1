@@ -134,10 +134,10 @@ Make 'real-photos\02_amica-bataan_aerial-land_with-text.jpg' @(40, 330, 1360, 85
 Make 'real-photos\02_amica-bataan_aerial-land_with-text.jpg' @(40, 800, 1360, 600) 1360 'facts-palms.jpg' 46
 
 # ---- projects ---------------------------------------------------------------------------------
-Make 'real-photos\02_amica-bataan_aerial-land_with-text.jpg' @(40, 330, 1360, 850) 1360 'amica-bataan-aerial.jpg' 70
-Make 'renders\25_amica-bataan_entrance-gate_render.jpg'    @(30, 34, 900, 496)    900 'amica-bataan-entrance-render.jpg' 84
+Make 'real-photos\02_amica-bataan_aerial-land_with-text.jpg' @(40, 330, 1360, 850) 1360 'amica-parang-aerial.jpg' 70
+Make 'renders\25_amica-bataan_entrance-gate_render.jpg'    @(30, 34, 900, 496)    900 'amica-parang-entrance-render.jpg' 84
 Make 'renders\14_amica-orion_entrance_render.jpg'          @(30, 34, 900, 496)    900 'amica-orion-entrance-render.jpg' 84
-Make 'flyers-and-site-plans\08_amica-bataan_site-map-update.jpg' @(30, 395, 1535, 812) 1535 'amica-bataan-site-plan.jpg' 84 @(1295, 0, 240, 60, 1052, 0)
+Make 'flyers-and-site-plans\08_amica-bataan_site-map-update.jpg' @(30, 395, 1535, 812) 1535 'amica-parang-site-plan.jpg' 84 @(1295, 0, 240, 60, 1052, 0)
 Make 'flyers-and-site-plans\15_amica-orion_site-plan.jpg'  @(15, 20, 930, 372)    930 'amica-orion-site-plan.jpg' 86
 Make 'flyers-and-site-plans\03_dlandsource-ville_site-plan.jpg' @(120, 585, 1510, 665) 1510 'dlandsource-ville-site-plan.jpg' 84
 

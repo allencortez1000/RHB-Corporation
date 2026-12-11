@@ -8,7 +8,7 @@ export default function Contact() {
   return (
     <>
       <PhotoBand cls="pband--short" id="contact-h" crumbs={[['Contact', 'contact']]} title="Book a site visit." eager
-        pic={{ file: 'footer-aerial.jpg', alt: 'Aerial photograph of coconut trees and a mountain at the Amica Residences Bataan site in Parang, Bagac', tag: 'Actual photo' }}>
+        pic={{ file: 'footer-aerial.jpg', alt: 'Aerial photograph of coconut trees and a mountain at the Amica Residences Parang (4PH) site in Parang, Bagac', tag: 'Actual photo' }}>
         <p className="lede">Tell us what you would like to see and when. The office will get back to you to arrange the visit.</p>
       </PhotoBand>
       <section className="section section--tight-top" id="visit" aria-labelledby="form-h">
@@ -21,7 +21,7 @@ export default function Contact() {
             <h2 id="office-h">The office</h2>
             <dl className="spec">
               <div><dt>Address</dt><dd><address><Address /></address></dd></div>
-              <div><dt>Phone</dt><dd><a href={`tel:${F.tel}`}>{F.phone}</a></dd></div>
+              <div><dt>Phone</dt><dd><a href={`tel:${F.tel}`}>{F.phone}</a><span className="spec__more">{F.phoneTo}</span></dd></div>
               <div><dt>Email</dt><dd><a href={`mailto:${F.email}`}><Email /></a></dd></div>
               <div><dt>Office hours</dt><dd>{F.hours}</dd></div>
             </dl>

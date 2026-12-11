@@ -12,7 +12,7 @@
 //   immersive the page is <main> alone, with no header, footer or logo entrance (a walkthrough)
 //   share     a different sharing picture (none set yet)
 //   schema    extra structured data for this page
-import { FAQ, PROJECTS } from './facts.js';
+import { PROJECTS } from './facts.js';
 import { MODELS } from './models.js';
 import { canonical } from '../lib/links.jsx';
 
@@ -21,14 +21,9 @@ const place = x => ({
   address: { '@type': 'PostalAddress', addressLocality: x.town, addressRegion: 'Bataan', addressCountry: 'PH' },
   url: canonical(`projects/${x.slug}/index.html`),
 });
-// A house model's search description: its size, rooms and price, from its data.
-const FINANCED = { 'in-house': ' with in-house financing', 'pag-ibig': ' with Pag-IBIG financing' };
-const modelDesc = m => `The ${m.name} house model by Rabino Home Builders Corporation: ${m.floor} sqm of floor area on a lot of ${m.lot} sqm, `
-  + `${m.bedrooms} bedrooms. ${m.from ? 'From ' : ''}${m.price}${m.pay ? FINANCED[m.pay.kind] : ''}.`;
-const faqPage = {
-  '@type': 'FAQPage',
-  mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
-};
+// A house model's search description: its size and rooms, from its data. No price: the site gives none.
+const modelDesc = m => `The ${m.name} house model by Rabino Home Builders Corporation: ${m.floor} sqm of floor area, ${m.bedrooms} bedrooms `
+  + `and ${m.baths} toilet and ${m.baths > 1 ? 'baths' : 'bath'}. See its rooms and its floor plans.`;
 
 export const PAGES = [
   {
@@ -40,7 +35,7 @@ export const PAGES = [
     path: 'projects/index.html', module: 'src/pages/ProjectsIndex.jsx', load: () => import('../pages/ProjectsIndex.jsx').then(m => m.default),
     section: 'projects', crumbs: [['Projects', 'projects']],
     title: 'Projects in Bagac and Orion, Bataan | Rabino Home Builders',
-    desc: 'The subdivisions of Rabino Home Builders Corporation in Bagac and Orion, Bataan: where each one is, its lots and licences, and how to book a site visit.',
+    desc: 'The subdivisions of Rabino Home Builders Corporation in Bagac and Orion, Bataan: where each one is, its status and licences, and how to book a site visit.',
   },
   ...PROJECTS.map(x => ({
     path: `projects/${x.slug}/index.html`, module: 'src/pages/ProjectPage.jsx', load: () => import('../pages/ProjectPage.jsx').then(m => m.default),
@@ -51,7 +46,7 @@ export const PAGES = [
     path: 'house-models/index.html', module: 'src/pages/HouseModels.jsx', load: () => import('../pages/HouseModels.jsx').then(m => m.default),
     section: 'house-models', crumbs: [['House Models', 'house-models']],
     title: 'House Models from 51.6 to 206 sqm | Rabino Home Builders',
-    desc: 'Six house models by Rabino Home Builders Corporation, from the Melvin at 51.6 sqm to the Hera at 206 sqm. See each one’s rooms, price and payment terms.',
+    desc: 'Six house models by Rabino Home Builders Corporation, from the Melvin at 51.6 sqm to the Hera at 206 sqm. See each one’s rooms and floor plans.',
   },
   ...MODELS.map(m => ({
     path: `house-models/${m.slug}/index.html`, module: 'src/pages/ModelPage.jsx', load: () => import('../pages/ModelPage.jsx').then(x => x.default),
@@ -68,7 +63,7 @@ export const PAGES = [
   })),
   {
     path: 'how-to-buy/index.html', module: 'src/pages/HowToBuy.jsx', load: () => import('../pages/HowToBuy.jsx').then(m => m.default),
-    section: 'how-to-buy', crumbs: [['How to Buy', 'how-to-buy']], schema: [faqPage],
+    section: 'how-to-buy', crumbs: [['How to Buy', 'how-to-buy']],
     title: 'How to Buy a Lot or House | Rabino Home Builders Corporation',
     desc: 'How to buy a lot or a house from Rabino Home Builders Corporation: visit the site, reserve, pay the down payment, then pay the balance monthly.',
   },
@@ -82,7 +77,7 @@ export const PAGES = [
     path: 'contact/index.html', module: 'src/pages/Contact.jsx', load: () => import('../pages/Contact.jsx').then(m => m.default),
     formless: true, crumbs: [['Contact', 'contact']],
     title: 'Book a Site Visit | Contact Rabino Home Builders Corporation',
-    desc: 'Book a site visit with Rabino Home Builders Corporation. Call (047) 275-0482, send a message, or visit the office at the RHBC Corporate Building in Orion.',
+    desc: 'Book a site visit with Rabino Home Builders Corporation. Call (047) 643-0266, send a message, or visit the office at the RHBC Corporate Building in Orion.',
   },
   {
     path: 'thank-you/index.html', module: 'src/pages/Plain.jsx', load: () => import('../pages/Plain.jsx').then(m => m.ThankYou),

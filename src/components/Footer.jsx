@@ -39,7 +39,7 @@ export default function Footer({ p }) {
                 <Words as="h2" id="foot-h" className="foot-cta__h" text="Come see it for yourself." />
                 <p className="lede">Walk the land, see the lots and ask your questions on site. Tell us what you would like to see, and we will arrange a time.</p>
                 <ul className="foot-cta__reach">
-                  <li><a href={`tel:${F.tel}`}><Icon.phone /><span><small>Call the office</small>{F.phone}</span></a></li>
+                  <li><a href={`tel:${F.tel}`}><Icon.phone /><span><small>Call our {F.phoneTo.toLowerCase()}</small>{F.phone}</span></a></li>
                   <li><a href={F.messenger} rel="noopener"><Icon.chat /><span><small>Send a message</small>Messenger</span></a></li>
                 </ul>
               </div>
@@ -76,7 +76,7 @@ export default function Footer({ p }) {
           <div className="foot-col">
             <h2 className="foot-h">Reach us</h2>
             <ul className="foot-reach">
-              <li><a href={`tel:${F.tel}`}><Icon.phone /><span>{F.phone}</span></a></li>
+              <li><a href={`tel:${F.tel}`}><Icon.phone /><span>{F.phone}<small>{F.phoneTo}</small></span></a></li>
               <li><a href={`mailto:${F.email}`}><Icon.mail /><span><Email /></span></a></li>
               <li><a href={F.messenger} rel="noopener"><Icon.chat /><span>Messenger</span></a></li>
             </ul>

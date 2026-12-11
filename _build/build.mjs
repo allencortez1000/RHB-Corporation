@@ -5,7 +5,7 @@
 //  2. Builds the browser code with Vite (React, hydrated on each page) into site/assets/js.
 //  3. Builds a server copy of the same React components, and renders every page in PAGES to static HTML.
 //  4. Writes sitemap.xml and robots.txt, warns about long or repeated titles and descriptions,
-//     and writes KULANG.md (local only) with every placeholder.
+//     and writes KULANG.md (local only) with every placeholder, and everything the site is still waiting for.
 //
 // The result is plain HTML, CSS and JavaScript: site/ is the whole website, and the host needs no build command.
 import { createHash } from 'node:crypto';
@@ -93,7 +93,7 @@ const write = (p, text) => { const f = join(OUT, p); mkdirSync(dirname(f), { rec
 const kulang = [];
 for (const p of PAGES) {
   const { html, kulang: found } = await render(p);
-  found.forEach(what => kulang.push({ page: p.path, what }));
+  found.forEach(k => kulang.push({ page: p.path, ...k }));
   const pageChunks = chunkFiles(p.module).filter(f => f !== entry.file);
   write(p.path, documentHtml(p, html, {
     css: `assets/css/site.css?v=${cssVer}`,
@@ -124,12 +124,18 @@ for (const p of PAGES) {
   }
 }
 
-// Every placeholder, grouped, then the hand-written notes from _build/kulang-notes.md. Stays on the working computer.
-const groups = new Map();
-for (const k of kulang) {
-  if (!groups.has(k.what)) groups.set(k.what, new Set());
-  groups.get(k.what).add(k.page);
-}
+// Every placeholder (<K>, shown on the page) and everything waited for (<Pending>, not shown), each grouped, then the
+// hand-written notes from _build/kulang-notes.md. Stays on the working computer.
+const groupOf = list => {
+  const g = new Map();
+  for (const k of list) {
+    if (!g.has(k.what)) g.set(k.what, new Set());
+    g.get(k.what).add(k.page);
+  }
+  return g;
+};
+const groups = groupOf(kulang.filter(k => k.shown));
+const waiting = groupOf(kulang.filter(k => !k.shown));
 const pretty = p => '/' + p.replace(/index\.html$/, '');
 const where = pages => (pages.size > 8
   ? `footer ng bawat page, at ${[...pages].filter(p => /^(about|contact)\//.test(p)).map(pretty).join(', ')}`
@@ -138,14 +144,22 @@ const notesFile = join(ROOT, '_build', 'kulang-notes.md');
 const notes = existsSync(notesFile) ? readFileSync(notesFile, 'utf8') : '';
 writeFileSync(join(ROOT, 'KULANG.md'), `# KULANG
 
-Ginawa ng \`npm run build\`. Huwag i-edit dito: palitan ang \`<K what="…" />\` sa \`src/\`, tapos i-build ulit.
+Ginawa ng \`npm run build\`. Huwag i-edit dito: palitan ang \`<K what="…" />\` o \`<Pending what="…">\` sa \`src/\`, tapos i-build ulit.
 
-## A. Mga placeholder sa site (${groups.size})
+## A. Mga placeholder na nakikita sa site (${groups.size})
 
-| # | Kulang | Nasaan |
+${groups.size ? `| # | Kulang | Nasaan |
 |---|---|---|
-${[...groups].map(([what, pages], i) => `| ${i + 1} | ${what} | ${where(pages)} |`).join('\n')}
+${[...groups].map(([what, pages], i) => `| ${i + 1} | ${what} | ${where(pages)} |`).join('\n')}` : 'Wala. Walang \`[KULANG: …]\` na makikita ng bisita.'}
+
+## A.2 Hinihintay pa, hindi nakikita sa site (${waiting.size})
+
+Wala ito sa page, o may pangungusap na walang ipinapangako (gaya ng "Not posted yet"). Kapag dumating, ilagay sa \`src/data/\` at alisin ang \`<Pending>\`.
+
+| # | Hinihintay | Page |
+|---|---|---|
+${[...waiting].map(([what, pages], i) => `| ${i + 1} | ${what} | ${where(pages)} |`).join('\n')}
 
 ${notes}`, 'utf8');
 
-console.log(`wrote ${PAGES.length} pages, sitemap.xml (${indexable.length} URLs), robots.txt, KULANG.md (${groups.size} placeholders)`);
+console.log(`wrote ${PAGES.length} pages, sitemap.xml (${indexable.length} URLs), robots.txt, KULANG.md (${groups.size} placeholders shown, ${waiting.size} things waited for)`);
