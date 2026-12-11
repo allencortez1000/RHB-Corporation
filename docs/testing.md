@@ -89,7 +89,17 @@ node ../_build/qa/contrast.mjs index.html 1440x900 .facts
 
 1. **Links.** Every internal link, picture, stylesheet and script on every page must point at a file that exists. It also lists pictures in `assets/img` that no page uses.
 2. **Structure**, per page: exactly one `<h1>`; a title and a description, neither repeated on another page; a canonical link unless the page is `noindex`; the Open Graph tags; the language; alt text and width and height on every picture; structured data that parses; no skipped heading level. A page with a problem is marked `CHECK`, a clean page `ok`.
-3. **The form**, at phone width: arriving with `?about=` selects the right choice; sending it empty shows the three messages and moves focus to the first field; a bad email is caught; a good submission composes the email to the office.
+3. **The form**, at phone width, on the Contact page: arriving with `?about=` selects the right choice; it prints what Netlify Forms will read in the form (its `name`, `method`, `action`, `data-netlify`, the honeypot and the hidden `form-name`); sending it empty shows the three messages and moves focus to the first field; a bad email is caught. Then a good submission. Netlify is not there on the local server, so the script plays its answer (Playwright's `page.route` on the POST to `/thank-you/`) and reads the request itself: first a refusal (404), where the form must say so, stay on the page and keep what was typed; then an acceptance (200), where the Thank you page must open. It also watches for a `mailto:` request: the email app must never open.
+4. **The form without JavaScript**: the browser's own checks stay on (`novalidate` is off) and the form posts to Netlify by itself.
+
+### Results on 11 December 2026, after the owner's update requirements
+
+The content now follows the owner's requirements of 11 December 2026: new phone and email, no prices or lots, a status for each subdivision, Amica Residences Bataan renamed Amica Residences Parang (4PH), house model specifications from the floor plans, no questions on How to Buy, approved legal pages, and the form sent through Netlify Forms. In Chrome on Windows, on the local server.
+
+- **Build and checks.** 22 pages, 20 addresses in the sitemap, 0 placeholders shown, 22 things waited for. Links: 1,923 internal references on 22 pages, none broken. Structure: all 22 pages `ok`.
+- **The form test passed.** Arriving with `?about=Amica Residences Parang (4PH)` selects it. The request is posted as an ordinary form (`application/x-www-form-urlencoded`) with `form-name=site-visit`. On the refusal the form shows the error, stays on the page and keeps the name; on the acceptance it goes to `/thank-you/index.html`. The email app was not opened. Without JavaScript `novalidate` is off, so the browser checks the required fields.
+- **Looked at:** screenshots at 1280 and 390 wide.
+- **Not checked:** a real request through Netlify (it needs the deployed site and the steps in the dashboard, [deployment.md](deployment.md)); the other widths (320, 768, 1440 and wider); `story.mjs` with the status words in the communities panel; the contrast of the new status labels and the lime "Contact Us" links; Safari, Firefox and a real phone.
 
 ### Results on 10 December 2026, after the pictures began to open on the screen
 
@@ -230,7 +240,7 @@ During the first build the pages were also swept by scripts from the website-bui
 
 Flags that were looked at and accepted as correct:
 
-- The questions section on How to Buy reports a negative bottom gap. The closed answers have a size of zero, which the sweep misreads.
+- The questions section on How to Buy reported a negative bottom gap. The closed answers have a size of zero, which the sweep misreads. That section is gone since 11 December 2026.
 - The 404 page reports a lonely block. The large "404" beside it is decoration and is hidden from the sweep.
 - In the design before 9 December, the About band's navy plate hung below its photograph. In the current design the green panel of each photograph heading rises into the photograph, and on a subdivision page with a photograph the facts card overlaps the foot of the heading. Those overlaps are the design.
 - Short last lines remain only in the long legal text.
@@ -289,7 +299,7 @@ The logo entrance was added on 5 December 2026 in a separate working session, an
 - **Real phones.** Phone widths were checked in Chrome on the computer, with a phone-sized window and touch switched on, not on a device.
 - **Speed on mobile data.**
 - **The Messenger link.** It was built from the address of the Facebook page and never opened.
-- **The phone number and the email address.** They were taken from the company's published material and not called or written to.
-- **The form in a real email app.** The test confirms the right message is composed and handed to the browser. It does not confirm an email app opens and sends it.
+- **The phone number and the email address.** They are the details the owner approved on 11 December 2026, and were not called or written to.
+- **The form through Netlify.** The test plays Netlify's answer on the local server. A real request reaching `admin@rabinohomebuilders.estate` can only be checked on the deployed site, once form detection and the email notification are set ([deployment.md](deployment.md)).
 - **Structured data and social previews** in Google's and Facebook's own testers. These need the public address.
 - **The hosted site.** Nothing in this documentation confirms how the Netlify copy looks or behaves.

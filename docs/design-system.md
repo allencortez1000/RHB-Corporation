@@ -1,6 +1,6 @@
 # Design system
 
-The visual rules of the site, and the parts it is built from. Everything here lives in one file: `public/assets/css/site.css`, about 700 lines, written by hand, with a comment heading above each part.
+The visual rules of the site, and the parts it is built from. Everything here lives in one file: `public/assets/css/site.css`, about 1,100 lines, written by hand, with a comment heading above each part.
 
 The design before this one, "Tatlong Bubong" (three roofs in the logo's navy, green and red), was replaced on 9 December 2026. A copy of its stylesheet, source and docs is in `_backups/2026-12-09_1411_bago-tanawin/` on the working computer.
 
@@ -33,7 +33,7 @@ Defined once as CSS variables at the top of the stylesheet.
 |---|---|---|
 | `--green` | `#123D2B` | Coconut green. The ground of every dark band: photograph bands, the projects band on Home, the House Models heading and the heading of each model, the footer, the phone menu, plates |
 | `--green-2` | `#1C5A3E` | Cards on green, the back hill of the ridge, small labels and rules on white |
-| `--lime` | `#A6E22E` | Sunlight: accents on green, link underlines, the facts band on Home, the total of a model's terms, placeholder boxes |
+| `--lime` | `#A6E22E` | Sunlight: accents on green, link underlines, the facts band on Home, the approved "Contact Us" links, the "Ready for Occupancy" label, placeholder boxes |
 | `--red` | `#D4361C` | Buttons |
 | `--red-dark` | `#B02C15` | A button under the pointer |
 | `--ink` | `#10241B` | Text on light grounds |
@@ -59,14 +59,14 @@ One family, Plus Jakarta Sans, an open-source font from Google Fonts (SIL Open F
 
 | Role | Weight | Variable |
 |---|---|---|
-| Display: `h1`, `h2`, buttons, large numerals, prices | 800 (buttons and `h3`: 700). `h1` and `h2` are set at −0.04em | `--display` |
+| Display: `h1`, `h2`, buttons, large numerals, the approved "Contact Us" links | 800 (buttons and `h3`: 700). `h1` and `h2` are set at −0.04em | `--display` |
 | Text: everything else | 400, 500, 600 | `--text` |
 
 `--display` names the same family as `--text`. It stays a separate variable so that headings could take another family again with one line. The hero and the story's panels name `--story-font`, which is `--text` as well.
 
 The family is one variable file covering every weight, in two parts, `latin` and `latin-ext`; the browser downloads only the parts a page needs. Every page preloads the `latin` part (`src/lib/seo.js`), so headings do not change shape as the page loads.
 
-**The peso sign.** Plus Jakarta Sans has its own `₱`, so a price is all one font. Keep `.peso` on any new place that shows a price.
+**No prices.** The site shows no prices since 11 December 2026, and the `.peso` class went with them. Plus Jakarta Sans has its own `₱`, should one ever be needed again.
 
 **The full stop.** At weight 800 this font sets a full stop a little apart from the letter before it ("Joyce.", "possibilities."). That is how the font is drawn, not a fault in the page.
 
@@ -101,10 +101,10 @@ Widths where the layout changes:
 | 560 px | Form fields pair up |
 | 600 px | Steps, galleries, tick lists and the model tiles go to two columns; "The other models." to three |
 | 768 px | The facts sit side by side. The phone action bar goes away |
-| 900 px | Photograph bands put the panel and the card side by side, and the panel rises further into the photograph. Most two-column layouts begin: project cards and rows, the house models on Home, a model's heading and the three stages of its terms, the footer's form half, a subdivision's heading, legal pages |
+| 900 px | Photograph bands put the panel and the card side by side, and the panel rises further into the photograph. Most two-column layouts begin: project cards and rows, the house models on Home, a model's heading, the price section (`PriceAsk`), the footer's form half, a subdivision's heading, legal pages |
 | 960 px | The full menu replaces the Menu button |
 | 1000 px | Steps and galleries go to four columns, and the steps are joined across the top. The model tiles go to three. The Contact page goes to two columns |
-| 1100 px | "The other models." go to five in a row |
+| 1100 px | "The other models." go to five in a row, and the six models on a subdivision page to six in a row (`.mtiles--six`) |
 
 The site was designed and checked at 320, 390, 768, 960, 1024 by 768, 1280 by 720, 1366 by 768, 1440, 1536 by 864, 1920 by 1080 and 2560 by 1440 pixels.
 
@@ -135,8 +135,9 @@ Class names, grouped by where they are used. The context classes come first, bec
 | `.go` | A bold link with an arrow and a lime underline, used under cards and sections |
 | `.link` | A link inside text: a lime underline that rises into a highlight |
 | `.tag` | The white label on a picture that says what it is: "Actual photo", "3D render", "Virtual walkthrough" (a still from a walkthrough video), "Site plan", and "Floor plan", which is green |
-| `.kulang` | A visible placeholder |
-| `.frame` | A rounded box that crops a picture to a ratio: `--43`, `--34`, `--1610`, `--169`. `--plan` shows a whole site plan on white. `--none` holds a placeholder in the middle while a project has no picture |
+| `.kulang` | A visible placeholder (`K`). No page shows one now |
+| `.frame` | A rounded box that crops a picture to a ratio: `--43`, `--34`, `--1610`, `--169`. `--plan` shows a whole site plan on white. `--none` is the empty frame of a project with no picture yet, holding `.frame__wait` in the middle: the ridge mark, faint, over "Photographs to follow" |
+| `.status` | A project's development status as a small pill (`Status` in `sections.jsx`): `--rfo`, "Ready for Occupancy (RFO)", on lime; `--dev`, "Under Development", outlined in the text colour (white on green) |
 | `.ridge` | The ridge line of the hills, drawn by the `Ridge` component |
 
 **Site chrome**
@@ -174,8 +175,8 @@ A band shows only a strip of its photograph: the panel covers the foot of that s
 |---|---|
 | `.ticker` | The moving line of names, on green |
 | `.facts`, `.fact` | The band of three large numbers, in sunlight: a photograph of palms under a lime tint |
-| `.pcards`, `.pcard` | The project cards on the green band, three to a row from 900 pixels wide. The whole card is the link |
-| `.model`, `.mlist` | "Six house models.": two renders, and the models as a list, each row a link with its size and price |
+| `.pcards`, `.pcard` | The project cards on the green band, three to a row from 900 pixels wide, each with its status (`.pcard__status`). The whole card is the link |
+| `.model`, `.mlist` | "Six house models.": two renders, and the models as a list, each row a link with its floor area, bedrooms and bathrooms |
 | `.steps`, `.step` | The four steps in green circles, joined by a dashed path |
 
 **House models**
@@ -183,10 +184,10 @@ A band shows only a strip of its photograph: the panel covers the foot of that s
 | Class | What it is |
 |---|---|
 | `.mhead` | The House Models heading: green, running under the clear header, with no photograph. The heading and the tiles sit straight on it |
-| `.mtiles`, `.mtile` | The model tiles: the render cropped square at the point set by `pos` in `models.js`, the name, size and price straight on it, and a lime arrow. The whole tile is the link. The shade belongs to the words (`.mtile__text::before`): dark behind them and fading out above them over `--fade`, so they read as well on a small tile, where they fill half of it, as on a large one. `.mtile__new` is the lime "New" label. `.mtiles--more` makes them smaller and 3:4, for "The other models."; under 400 px those show only the name and the price |
+| `.mtiles`, `.mtile` | The model tiles: the render cropped square at the point set by `pos` in `models.js`, the name and its floor area, bedrooms and bathrooms straight on it, and a lime arrow. The whole tile is the link. The shade belongs to the words (`.mtile__text::before`): dark behind them and fading out above them over `--fade`, so they read as well on a small tile, where they fill half of it, as on a large one. `.mtile__new` is the lime "New" label. `.mtiles--more` makes them smaller and 3:4, for "The other models." and the six on a subdivision page; under 400 px those show only the name. `.mtiles--six` puts six in a row from 1100 px, for a subdivision page |
 | `.compare` | The models side by side: a table on white that scrolls sideways on a narrow screen, with the names held in view |
-| `.mband` | A model's heading: green, with the render whole beside the text in its own shape (`--ar`), never taller than 78% of the screen. The price in lime, the four figures (`.stats`) below |
-| `.terms` | A model's price and terms: the total on a band of sunlight with the financing on a green pill, then the three stages (reservation, down payment, balance or loan), each under a green rule with its number in a green circle, side by side from 900 px |
+| `.mband` | A model's heading: green, with the render whole beside the text in its own shape (`--ar`), never taller than 78% of the screen. "Price and terms" with the approved line as a lime underlined link (`.mband__price`), the four figures (`.stats`) below |
+| `.ask`, `.ask__a` | The price section (`PriceAsk` in `sections.jsx`) on a subdivision page, a model page and How to Buy: each approved "Contact Us for …" line as a wide link on a band of sunlight, with an arrow, turning green on hover. Beside them, the marketing department's card (`.licence`) |
 | `.walkin` | The way into a walkthrough: a 16:9 still with a red circle and an arrow (not a play button: the walkthrough is not a video), beside the text |
 | `.photos__top`, `.photos__lead` | A wide photograph beside the heading of a gallery. From 1000 px they share the gallery's four columns, so the edges line up |
 | `.walk` | The walkthrough page, on `#08130E`. A tall track (`.walk__track`) scrolls past a stage that stays on screen (`.walk__stage`, sticky): a bar at the top (back to the model, the title, the room buttons as outlined pills with the room on screen filled white, a small "Book a site visit"), the picture whole in the middle (`.walk__view`, 16:9, never cropped, so the video's own words stay whole), and on the right a rail with a lime dot for each stop that fills as the visitor goes. "Scroll to walk through" on a dark pill until they start. Narrower screens put the rooms under the picture; a phone held upright puts the room's name large above it and the rooms three to a row under it, with the rail across; a phone on its side puts the rooms in a column beside it. The end (`.walk__end`) rises over the last picture on a shade that deepens from the top, and the bar, rooms and rail fade out (`data-end`) |
@@ -196,22 +197,19 @@ A band shows only a strip of its photograph: the panel covers the foot of that s
 | Class | What it is |
 |---|---|
 | `.crumbs` | The breadcrumb trail |
-| `.sband`, `.glance` | A subdivision's heading: green, with its picture beside the text, and its facts on a white card that overlaps the band's lower edge (`.glance--below`). A subdivision with only a site plan shows the card in the picture's place (`.sband--card`) |
+| `.sband`, `.glance` | A subdivision's heading: green, with its picture beside the text, and its facts on a white card that overlaps the band's lower edge (`.glance--below`). A subdivision with only a site plan shows the card in the picture's place (`.sband--card`). `.sband__status` holds the status label under the name |
 | `.prows`, `.prow` | The project rows on Projects: a picture and a green plate. `.prow--flip` swaps the sides |
-| `.spec` | A list of label and value pairs |
+| `.spec` | A list of label and value pairs. `.spec__more` is a small line under a value, such as "Marketing Department" under the phone number. `.offered` is the list of subdivisions under "Offered in" on a model page |
 | `.plan` | The site development plan |
 | `.plans`, `.plan--draw` | A house model's floor plans: one beside the heading (`.split--plan`, never taller than the screen), or two or three side by side at one scale, each named under it. Each is a link on white with a thin rule that turns green on hover. Where the browser has scroll-driven animation, each draws itself from the top as it scrolls into view: a mask uncovers it behind a green line with a lime glow, the next one a little later. Still under reduced motion and `?nomotion` |
 | `.zoom` | A picture that opens on the screen (`Viewer.jsx`): the link around it, with a round mark in its top right corner (`.zoom__icon`: white, or green on a plan) and a zoom-in pointer. Its focus ring is drawn inside the picture, ink with a white edge, because the rounded frame clips anything outside |
 | `.viewer` | The picture opened on the screen: a modal `<dialog>` over everything, on `#08130E`. The count at the top left, the X at the top right, round arrows either side, the label (a `.tag`) and the floor under it, and between them the picture, whole (`.viewer__img`, sized to its box by container queries, never larger than its file). On a phone held upright the arrows go under the picture; on its side, one bar at the top holds the count, the label and the X |
-| `.near` | The list of nearby places with travel times |
-| `.licence` | A white card beside the text: the registration on About, the licences on each subdivision page, financing and requirements on How to Buy |
-| `.split` | Text on one side, a picture or a list on the other. `--flip`, `--even`, `--plan`, `--faq` |
+| `.licence` | A card beside the text: the registration on About; in the price section, the marketing department's phone, email and Messenger and, on a subdivision page, its licences |
+| `.split` | Text on one side, a picture or a list on the other. `--flip`, `--even`, `--plan` |
 | `.gallery` | A grid of rounded pictures, `--3` or `--4` across |
 | `.ticks` | A list with round lime markers |
 | `.timeline` | The company timeline on About |
 | `.dolist` | The cards under "Land and homes." on About, one per subdivision and one for the house models, three to a row from 1000 pixels wide |
-| `.pills` | Lime pills: the kinds of financing on How to Buy |
-| `.faq` | Questions that open and close, built on `<details>` |
 | `.legal` | The two-column legal layout |
 | `.contact-grid`, `.contact-card` | The Contact page |
 | `.plain` | The simple layout of Thank you and 404 |
@@ -235,7 +233,7 @@ Built by the `Bg` component (`<Bg file="…" tint="…" />` in `src/components/u
 | `mist` | Mist at 90% | The steps on Home |
 | `green` | Green at 82% | The footer's call to action |
 
-A different picture can be given for phones with the `mobile` option. Inner pages below their heading are mostly plain on purpose: tables, forms and questions are easier to read on a plain ground.
+A different picture can be given for phones with the `mobile` option. Inner pages below their heading are mostly plain on purpose: tables and forms are easier to read on a plain ground.
 
 ## Motion
 
@@ -248,7 +246,7 @@ Motion is calm and mostly happens once. Nothing is hidden for good if the motion
 | First photograph | Settles from 110% to its real size over 16 seconds, and sinks a little as the page scrolls away from it | Every page that opens on a photograph band |
 | Ticker | One line moving left on a 48-second loop. Pauses under the pointer and off screen | Home |
 | Reveals | See below | Every page |
-| Numbers | Count up to their value in under a second | Facts band, the heading of each house model, nearby places on a subdivision page, About |
+| Numbers | Count up to their value in under a second | Facts band, the heading of each house model, About |
 | Step path | The dashed path between the steps draws itself | Home, How to Buy |
 | Drifting photographs | Pictures behind sections and in project rows move a few percent with the scroll. The About band's photograph on Home keeps still, so its sign is never cut | Browsers that support scroll-driven animation. Others show the pictures still |
 | Picture viewer | The picture settles in from 96% of its size and fades in, over 0.45 seconds | A plan or a photograph opened on the screen |

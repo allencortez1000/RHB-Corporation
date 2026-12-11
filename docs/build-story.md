@@ -59,7 +59,7 @@ The panels are in `src/components/BuildStory.jsx`, in `content`, one entry per c
 | 1 `intro` | "From plan to building", "Every building starts as a plan." | Written in `BuildStory.jsx` |
 | 2 `since2014` | "Since 2014", "Built on solid ground.", one sentence | Written in `BuildStory.jsx`. The sentence repeats the start of the About band on Home |
 | 3 `numbers` | 2014, 2020, 158 and their labels | `NUMBERS` in `facts.js`, shared with the facts band on Home |
-| 4 `communities` | The subdivisions, their place and, where known, their lot size (five fit at 1280 by 720 and at 360 by 740) | `PROJECTS` in `facts.js` |
+| 4 `communities` | The subdivisions, their place, and their status, shortened to "RFO" or "Under development" (five fitted at 1280 by 720 and at 360 by 740 with the lot sizes it showed before; not measured again with the status words) | `PROJECTS` in `facts.js`; the short status words are written in `BuildStory.jsx` |
 | 5 `steps` | "Four steps, in order." and the four step titles | `STEPS` in `facts.js` |
 | 6 `visit` | "Come see it for yourself." and the button | Written in `BuildStory.jsx` |
 

@@ -18,7 +18,7 @@ The owner decided that the public repository holds **the website only**. Everyth
 |---|---|
 | `site/`: the built website | `intake.md`: the project's intake notes |
 | `src/`: the pages, components and facts, in React | `design-prd.md`: the approved design brief |
-| `public/`: the stylesheet, pictures and fonts | `KULANG.md` and `_build/kulang-notes.md`: placeholders and open questions |
+| `public/`: the stylesheet, pictures and fonts | `KULANG.md` and `_build/kulang-notes.md`: what is still missing or waited for, and open questions |
 | `_build/build.mjs`, the image scripts, `logo-outline.json`, `qa/` | `node_modules/`: installed packages, made again by `npm install` |
 | `package.json`, `package-lock.json`, `vite.config.js` | `src/data/img-sizes.json` and `_build/.ssr/`: made by every build |
 | `netlify.toml`, `.gitignore`, `README.md` | |
@@ -72,7 +72,7 @@ The Netlify site's address is not recorded in this repository. Ask the owner for
 
 | Applies to | Header | Why |
 |---|---|---|
-| Every page | `X-Robots-Tag: noindex` | **Staging only.** Keeps search engines from listing the site while it has placeholders and no final domain. Remove at launch |
+| Every page | `X-Robots-Tag: noindex` | **Staging only.** Keeps search engines from listing the staging site before launch. Remove at launch, when the site goes on `rabinohomebuilders.estate` |
 | Every page | `X-Content-Type-Options: nosniff` | Browsers must not guess a file's type |
 | Every page | `X-Frame-Options: SAMEORIGIN` | Other sites cannot show this one inside a frame |
 | Every page | `Referrer-Policy: strict-origin-when-cross-origin` | Other sites learn only the domain a visitor came from, not the page |
@@ -82,11 +82,24 @@ The Netlify site's address is not recorded in this repository. Ask the owner for
 
 Everything else uses Netlify's default caching, where the browser checks with the server on each visit. The stylesheet also carries a fingerprint in its link ([architecture.md](architecture.md)), so a changed file is always fetched.
 
-### What Netlify does not do yet
+### Redirects
 
-- **The form.** It is not connected to Netlify Forms or to any other service. It opens the visitor's email app ([behaviour.md](behaviour.md)).
-- **Redirects.** There are none. The company's old website address is no longer in use, and nothing points from it to this site.
-- **A custom domain.** Not set.
+One, in `netlify.toml`: Amica Residences Bataan was renamed Amica Residences Parang (4PH) on 11 December 2026, so `/projects/amica-residences-bataan/` (and anything under it) leads to `/projects/amica-residences-parang-4ph/` with a permanent (301) redirect. The company's old website address is no longer in use, and nothing points from it to this site.
+
+### The site visit form: Netlify Forms
+
+The two forms ([behaviour.md](behaviour.md)) are sent through Netlify Forms. The code is ready; four things are still to be done in the Netlify dashboard, by whoever manages the Netlify site:
+
+1. **Turn on form detection** for this site, in its Forms settings. Netlify does not look for forms until it is on.
+2. **Deploy again**, after turning it on and with the version of the site that holds the Netlify form: Netlify finds forms only while it deploys. The Forms page should then list `site-visit` (Contact) and `site-visit-short` (the footer).
+3. **Add an email notification** to `admin@rabinohomebuilders.estate` for both forms, in the Forms notification settings. This is what delivers each request to the office's inbox. The address lives only in the dashboard, not in the code.
+4. **Send a real test** from the deployed site, once from each form: it must show under Forms in the dashboard, arrive in `admin@rabinohomebuilders.estate` (look in the spam folder too), and the page must go to Thank you. Delete the test entries afterwards.
+
+Requests are kept in the dashboard as well as emailed. Check the Netlify plan's allowance for form requests. Netlify drops requests that fill the hidden trap field and runs its own spam filter; there is no other server-side checking.
+
+### The domain
+
+The official domain is **`rabinohomebuilders.estate`**, given by the owner on 11 December 2026. It is already in `SITE_URL` (`src/data/facts.js`), so every canonical link, the sharing tags, `sitemap.xml` and `robots.txt` name it. The site is **not published there yet**, as the owner confirmed the same day, and the staging site still sends `noindex`. Connecting the domain and HTTPS is done in the Netlify dashboard and at the domain's registrar, as part of going live (below).
 
 ## Publishing a change
 
@@ -106,4 +119,41 @@ Any static host works. Point it at the `site/` folder with no build command. Two
 
 ## Going live
 
-The steps are in [open-items.md](open-items.md).
+The site goes on `rabinohomebuilders.estate` only after the checks below and the owner's word to release it. Review happens on the staging site first. What is still open is in [open-items.md](open-items.md).
+
+Content
+
+- [ ] The owner has reviewed the staging site, page by page.
+- [ ] The built pages show no price, payment term, reservation fee, lot size or lot type, and no old contact detail. A quick check: search the HTML in `site/` for `₱`, `Pag-IBIG`, `275-0482` and `gmail`, and for `KULANG`: none should be found.
+- [ ] Every status label is the one the owner gave, and no DHSUD number that is not confirmed is shown or implied (Amica Residences Parang (4PH) says "Not posted yet").
+- [ ] The pictures, site plans and floor plans show, and none of the architect's sheets or the client's originals is reachable from the site.
+- [ ] The original logo is in place, if supplied, and the favicons and sharing picture were made again from it.
+
+Form
+
+- [ ] The four Netlify Forms steps above are done, and a real test from each form reached `admin@rabinohomebuilders.estate` and landed on the Thank you page.
+- [ ] A failed send keeps the visitor's words and says so (`checks.mjs` plays this; [testing.md](testing.md)).
+
+Domain and search
+
+- [ ] `TODAY` in `src/data/facts.js` holds the launch date, and the pages are rebuilt.
+- [ ] The staging `noindex` block is removed from `netlify.toml`.
+- [ ] The owner has given the go-ahead to release.
+- [ ] `rabinohomebuilders.estate` points at the Netlify site, and HTTPS works.
+
+Checking
+
+- [ ] Every page at 320, 390, 768, 1440 and wider, after the last change.
+- [ ] A real iPhone and a real Android phone. Safari and Firefox on a computer.
+- [ ] The Messenger link opens the right page. The phone number rings the marketing department, and the email address receives mail.
+- [ ] `checks.mjs` reports no broken links, every page `ok` and the form test passed.
+
+After the first public deploy
+
+- [ ] The pages at `rabinohomebuilders.estate` look right, and a made-up address shows the 404 page.
+- [ ] `/projects/amica-residences-bataan/` leads to the Parang (4PH) page.
+- [ ] The response headers no longer include `noindex`.
+- [ ] One more real test of the form, from the live domain.
+- [ ] A shared link shows the sharing picture on Facebook and in Messenger.
+- [ ] The structured data passes Google's Rich Results Test.
+- [ ] The sitemap is submitted in Google Search Console.

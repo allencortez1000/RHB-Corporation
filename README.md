@@ -28,10 +28,10 @@ npm run preview    serves site/ at http://127.0.0.1:5173/
 
 ## Before launch
 
-- The site carries 23 visible `[KULANG: …]` boxes where a fact is still missing. "Kulang" is Filipino for "missing". Nothing was guessed ([docs/open-items.md](docs/open-items.md)).
-- `SITE_URL` in `src/data/facts.js` is a placeholder until the real domain is chosen.
-- `netlify.toml` asks search engines not to list the site. Remove that block at launch.
-- The form opens the visitor's email app until a form service is connected (`FORM_ENDPOINT` in `src/settings.js`).
+- The content follows the owner's approved update requirements of 11 December 2026. No visible `[KULANG: …]` box is left ("kulang" is Filipino for "missing"). What is still waited for, such as new photographs and five walkthrough videos, is left off the pages and listed in `KULANG.md`. Nothing was guessed ([docs/open-items.md](docs/open-items.md)).
+- The official domain is `https://rabinohomebuilders.estate` (`SITE_URL` in `src/data/facts.js`). The site is not published there yet: that waits for the launch checks and the owner's go-ahead.
+- `netlify.toml` asks search engines not to list the staging site. Remove that block at launch.
+- The site visit form is sent through Netlify Forms (`src/settings.js`). Form detection and the email notification to the office's inbox still have to be set in the Netlify dashboard, and a real test sent ([docs/deployment.md](docs/deployment.md)).
 
 ## Documentation
 
@@ -45,5 +45,5 @@ npm run preview    serves site/ at http://127.0.0.1:5173/
 | [images.md](docs/images.md) | How the pictures are made |
 | [seo.md](docs/seo.md) | Search and sharing |
 | [testing.md](docs/testing.md) | How to check the site, and what has been checked |
-| [deployment.md](docs/deployment.md) | The repository and hosting |
-| [open-items.md](docs/open-items.md) | What is missing, and the launch checklist |
+| [deployment.md](docs/deployment.md) | The repository, hosting, the form on Netlify, and going live |
+| [open-items.md](docs/open-items.md) | What is decided, what is still waited for, and what is still open |

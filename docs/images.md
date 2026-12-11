@@ -44,7 +44,7 @@ Make '<original, under client-photos>' @(x, y, width, height) <output width> '<o
 | Output name | The file name in `public/assets/img/` |
 | Quality | JPEG quality, 0 to 100. Default 80 |
 
-A sixth, optional part covers a rectangle of the output with a clean patch copied from elsewhere in the same picture. It is used once, on the Amica Residences Bataan site plan, to hide out-of-date contact details printed in the corner of the published plan.
+A sixth, optional part covers a rectangle of the output with a clean patch copied from elsewhere in the same picture. It is used once, on the Amica Residences Parang (4PH) site plan, to hide out-of-date contact details printed in the corner of the published plan, so they are never shown as the company's current details.
 
 A seventh, optional part gives a picture more light and colour: `@(lift, gamma, vibrance, warmth, contrast)`. It is used only on the office picture, `@(1.15, 0.99, 0.50, 0.015, 0.10)`:
 
@@ -82,19 +82,23 @@ Photographs:
 
 | File | Shows | Used |
 |---|---|---|
-| `hero-facade-1672.jpg`, `-960.jpg`, `-phone.jpg` | The front of the company's office, the RHBC Corporate Building in Orion: three storeys, glass balconies, the company's sign above the entrance, no cars. From `client-photos/office/Modern Rabino Office Building Facade.png`, supplied 9 December 2026, as supplied (no tone). `-phone` is its middle 784 pixels, centred on the sign and the entrance, for screens taller than 4:5, which show only the middle (139 KB instead of 272). Not confirmed to be a photograph rather than a render; shown with no label at the owner's request | The Home hero |
+| `hero-facade-1672.jpg`, `-960.jpg`, `-phone.jpg` | The front of the company's office, the RHBC Corporate Building in Orion: three storeys, glass balconies, the company's sign above the entrance, no cars. From `client-photos/office/Modern Rabino Office Building Facade.png`, supplied 9 December 2026, as supplied (no tone). `-phone` is its middle 784 pixels, centred on the sign and the entrance, for screens taller than 4:5, which show only the middle (139 KB instead of 272). The owner confirmed on 11 December 2026 that it is a photograph of the real building. Shown with no label, at the owner's request | The Home hero |
 | `hero-entrance-1600.jpg`, `-960.jpg` | The entrance of Amica Residences 2: its gate, and its sign, which reads "Amica Residences 2" | Amica Residences 2: its card on Home, its row on Projects and the heading of its page. Also the headings of Projects and of About, where its whole sign fits between the menu and the green panel |
 | `hero-interior-1600.jpg`, `-960.jpg` | Living area and stairs | How to Buy heading |
 | `hero-signage-1600.jpg`, `-960.jpg` | The steel letters of the Amica Residences 2 sign, with planting. The letters run from 10% to 65% of its height and from 19% to 94% of its width | Home, the About band, which is made as tall as the letters need (`.pband--band`), with `pos` `100% 0%`. "At the entrance." on the page of Amica Residences 2, with `pos` centring its letters in the 4:3 frame. Also the photograph in the sharing picture. Not for the heading of a page or a row on Projects: its letters fill the picture, so a heading band cuts off their tops and hides the rest behind the panel, and a row hides some behind its plate |
 | `facts-palms.jpg` | Palm crowns from above | Home, behind the facts band, under a lime tint |
-| `footer-aerial.jpg` | Land from the air (the same crop as `amica-bataan-aerial.jpg`, more compressed) | Behind the footer, under a green tint. Contact heading |
+| `footer-aerial.jpg` | Land from the air at the Amica Residences Parang (4PH) site (the same crop as `amica-parang-aerial.jpg`, more compressed) | Behind the footer, under a green tint. Contact heading |
 | `bagac-land-aerial.jpg` | Tree-covered land in Bagac with hills behind | Home, behind the steps, under a mist tint. Thank you. Behind the footer on phones |
-| `amica-bataan-aerial.jpg` | Coconut trees and a mountain at the site | Amica Residences Bataan: its card, its row and its page |
+| `amica-parang-aerial.jpg` | Coconut trees and a mountain at the site | Amica Residences Parang (4PH): its card, its row and its page |
 | `joyce-courtyard-1536.jpg`, `-960.jpg` | A finished Joyce house from inside the gate: the carport under the three upper windows, and the balcony over the front door (16:10). Until 10 December 2026 the House Models heading, as `hero-house-*` | The Joyce page, "Outside and in.", beside the heading |
 | `joyce-front.jpg` | Front of the Joyce house | The Joyce page, "Outside and in." |
 | `joyce-living-2.jpg` | Living area from the far end | The Joyce page, "Outside and in." |
 | `joyce-living.jpg` | Living area and stairs | The Joyce page, "Outside and in." |
 | `joyce-hallway.jpg` | Hallway beside the stairs | The Joyce page, "Outside and in." |
+
+The five Joyce photographs were confirmed by the owner on 11 December 2026 as real photographs of a finished Joyce house, approved for the site.
+
+The three `amica-parang-*` pictures were called `amica-bataan-*` until 11 December 2026, when the project was renamed Amica Residences Parang (4PH). Their originals under `client-photos/` keep their names. The owner is sending new photographs of every subdivision; until they come, the pictures above stay, and `KULANG.md` lists them as waited for.
 
 Renders, always labelled "3D render":
 
@@ -102,7 +106,7 @@ Renders, always labelled "3D render":
 |---|---|
 | `model-melvin.jpg`, `model-joyce.jpg`, `model-kasandra.jpg`, `model-karla.jpg`, `model-athena.jpg`, `model-hera.jpg`, each with a `-720` version | The developer's render of each house model, from its flyer of December 2026, whole (up to 1400 pixels wide). Its tile on House Models and under "The other models." on the other model pages, cropped square or 3:4 by CSS at the point set by `pos` in `src/data/models.js`. The heading of its own page, whole. Athena (3:4) and Hera (4:3) also on Home, "Six house models." |
 | `amica-orion-entrance-render.jpg` | Amica Residences Orion: its card, its row and its page |
-| `amica-bataan-entrance-render.jpg` | Amica Residences Bataan page, "The planned entrance." |
+| `amica-parang-entrance-render.jpg` | Amica Residences Parang (4PH) page, "The planned entrance." |
 | `interior-bedroom-render.jpg`, `interior-bedroom-2-render.jpg`, `interior-dining-render.jpg`, `interior-bathroom-render.jpg` | The Joyce page, "Ideas for the rooms." |
 
 Stills from the Melvin walkthrough video, labelled "Virtual walkthrough" where they show as pictures:
@@ -116,7 +120,7 @@ Site plans:
 | File | Used |
 |---|---|
 | `amica-orion-site-plan.jpg` | Amica Residences Orion page |
-| `amica-bataan-site-plan.jpg` | Amica Residences Bataan page |
+| `amica-parang-site-plan.jpg` | Amica Residences Parang (4PH) page |
 | `dlandsource-ville-site-plan.jpg` | D’Landsource Ville: its card, its row and its page |
 
 Floor plans, labelled "Floor plan", made by `_build/make-plans.mjs` and not by `make-images.ps1` ([content-guide.md](content-guide.md)):
@@ -125,7 +129,7 @@ Floor plans, labelled "Floor plan", made by `_build/make-plans.mjs` and not by `
 |---|---|
 | `plan-<slug>-<floor>.webp` (up to 1400 pixels wide) and `-800.webp`, for each model and each floor: `ground`, `second` (all but the Melvin), `roofdeck` (Athena and Hera). Thirteen floors, 20 to 131 KB each | The model's page, "Room by room." or "Floor by floor.". A click opens the large one on the whole screen (`Viewer.jsx`) |
 
-They are cut from the architect's sheets (PDFs, kept in `client-photos/model-houses/floor-plans/` and not published), which also carry the owner's name, the architect's and engineers' names and licence numbers, and a lot's address. The cuts take the drawing of each floor alone. The lines are redrawn in the site's ink green on white, a little darker than on the sheet so thin lines survive the smaller size.
+The owner asked on 11 December 2026 for the floor plans to be published, in copies without the architect's personal details, licence numbers and property addresses. These are those copies. They are cut from the architect's sheets (PDFs, kept in `client-photos/model-houses/floor-plans/` and not published), which also carry the owner's name, the architect's and engineers' names and licence numbers, and a lot's address. The cuts take the drawing of each floor alone. The lines are redrawn in the site's ink green on white, a little darker than on the sheet so thin lines survive the smaller size.
 
 Brand:
 

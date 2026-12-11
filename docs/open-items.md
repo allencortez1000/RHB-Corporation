@@ -1,129 +1,89 @@
 # Open items
 
-What is still missing or temporary, as of 10 December 2026, and what has to happen before launch.
+What is decided, what is still waited for, and what is still open, as of 11 December 2026.
 
-The working list is `KULANG.md` in the project root. It is rebuilt by every build and stays on the working computer. This page is the publishable summary of it.
+The working list is `KULANG.md` in the project root. It is rebuilt by every build and stays on the working computer. This page is the publishable summary of it. The steps to go live, with the launch checklist, are in [deployment.md](deployment.md).
 
-## 1. Placeholders on the pages
+## 1. Decided on 11 December 2026
 
-Each of these shows on the site as a lime box reading `[KULANG: …]`. The text inside the box is in Filipino, as written in the `<K what="…" />` placeholders in `src/`. Search `src/` for that text to find the line.
+The owner approved the "Website Update Requirements" on 11 December 2026. They win over the old flyers and over anything on the site before. The site now follows them:
 
-| Missing | Search for | Shows on | Count |
-|---|---|---|---|
-| DHSUD License to Sell number of Amica Residences Bataan | `DHSUD License to Sell No. ng` | Projects, and its page | 1 |
-| Certificate of Registration number of Amica Residences Bataan | `Certificate of Registration No. ng` | Its page | 1 |
-| Current price and payment terms of each subdivision | `kasalukuyang presyo at hulog ng` | Each subdivision page | 5 |
-| Development status of each subdivision | `status ng development ng` | Each subdivision page | 5 |
-| Current price list of each subdivision | `price list ng` | Each subdivision page | 5 |
-| Lot types and lot area of Amica Residences 2 and Amica North Residences | `lot types ng`, `lot area ng` | Projects, and their pages | 4 |
-| Site development plan of Amica Residences 2 and Amica North Residences | `site development plan ng` | Their pages | 2 |
-| Real photographs of D’Landsource Ville and Amica North Residences | `totoong larawan ng` | Their pages; for Amica North Residences also its card on Home and its row on Projects | 2 |
-| Which subdivision each house model is built in, all but the Melvin | `saang project itinatayo ang` | The pages of the Joyce, Kasandra, Karla, Athena and Hera | 5 |
-| Legal review by the client or their lawyer | `legal review ng client` | Privacy Policy, Terms of Use | 1 |
-| | | **Total** | **31** |
+- **Contact.** Phone (047) 643-0266, which rings the Marketing Department; email `admin@rabinohomebuilders.estate`; Messenger `m.me/rabinohomebuilderscorp`, as before; 158 employees, as before. The earlier phone number and marketing email are gone from every page.
+- **Status of each subdivision.** Amica Residences Orion, Amica Residences 2 and Amica North Residences: Ready for Occupancy (RFO). Amica Residences Parang (4PH) and D’Landsource Ville: Under Development. The status shows on each subdivision's page, its card on Home, its row on Projects, About and the communities panel of the building story on Home.
+- **Amica Residences Parang (4PH)**, called Amica Residences Bataan until that day: renamed everywhere, and its old address redirects to the new one. Its nearby places and travel times are taken off and not replaced by estimates. Its DHSUD numbers stay blank ("Not posted yet") until confirmed. None of the six house models is offered there. Its site plan still hides the out-of-date contact details printed on it ([images.md](images.md)).
+- **Amica Residences 2.** Its barangay is spelled "Daan Pare".
+- **Amica Coast** is left off the site.
+- **No prices, payment terms, reservation fees, lot sizes or lot types**, for any subdivision or house model. In their place: "Contact Us for Pricing and Payment Terms", "Contact Us for Available Lot Sizes", "Contact Us for Available Lot Types" and "Contact Us for Reservation Fees", each a link to the site visit form, beside the marketing department's phone, email and Messenger. Lots, prices and terms are for the marketing department to give.
+- **Where the house models are offered.** All six in every subdivision except Amica Residences Parang (4PH). Each model's page and the House Models table say that offered is not a promise of a unit ready now.
+- **House model specifications follow the architect's floor plans.** The Athena has three toilet and baths (its flyer said two), the Hera three and a powder room (its flyer said two and a powder room); the Melvin and the Karla list a service area. Lot areas are taken off. The floor plans are published, cut to the drawing of each floor alone, without the names, licence numbers and lot address on the architect's sheets.
+- **Walkthroughs.** The Melvin's stays. The other five are waited for, and nothing is shown in their place.
+- **Pictures kept.** The logo; the office building on Home, which the owner confirmed is a real photograph; the five photographs of the Joyce, confirmed as real photographs of a finished Joyce house and approved for the site. The subdivision pictures stay until the owner's new ones come.
+- **The four buying steps** stay as they were.
+- **Site visit form.** Each request goes straight to `admin@rabinohomebuilders.estate`, without opening the visitor's email app. Done with Netlify Forms ([behaviour.md](behaviour.md)); the steps in the Netlify dashboard are still to do ([deployment.md](deployment.md)).
+- **Privacy Policy and Terms of Use** approved by the owner for publication, with "Last updated December 11, 2026". This is the owner's approval, not a lawyer's review: it does not certify legal or regulatory compliance.
+- **Deferred, not on the site:** testimonials, a team or officers section, the questions on How to Buy, and a section on what sets the company apart. A chatbot to answer questions is planned later, outside this update.
+- **The official domain** is `rabinohomebuilders.estate`. The site is not published there yet.
 
-The build's summary line says 31. It rose from 15 to 28 on 10 December 2026, when Amica Residences 2 and Amica North Residences were added: their pages carry placeholders for everything the DHSUD certificates did not give. It rose to 42 the same day, when each of the six house models got a page of its own: the flyers gave no floor plans, said where only the Melvin is built (through its video), and gave no terms for three of them. It fell to 32 the same day, when the architect's floor plans of all six came, and the developer's second flyers gave the terms of the Kasandra, Karla, Athena and Hera. It fell to 31 the same day, when the line for the developer's DHSUD registration on About, which only ever held a placeholder, was taken off at the owner's word.
+Decided before, and still in force: the office is the RHBC Corporate Building in Orion (10 December 2026); the DHSUD numbers of the four other subdivisions were read from the certificates the owner showed on 10 December 2026, and only the numbers are on the site (the photographs of the certificates were deleted at the owner's request, because they also show tax numbers, receipts and the landowners' names); the SEC registration number and the office hours are on the site.
 
-Filled since, both on 10 December 2026: the SEC registration number (About), from the company profile the owner supplied that day; and the office hours, Monday to Saturday from 9 a.m. to 5 p.m. (the footer, About and Contact), which the owner gave the same day.
+With all this, no visible `[KULANG: …]` placeholder is left on the site: the count went from 31 to 0.
 
-Also filled on 10 December 2026: the DHSUD License to Sell and Certificate of Registration numbers of Amica Residences Orion (0001407 and 0001365) and D’Landsource Ville (0001408 and 0001367), from photographs of the certificates the owner supplied that day. Only the numbers were taken. The photographs also show tax numbers, receipts and the landowners' names, so at the owner's request they were deleted once the numbers were on the site.
+## 2. Still waited for
 
-Taken off the same day, at the owner's word: the accepted financing and the list of requirements on How to Buy. The page now tells the visitor to ask the marketing team about both, with the phone, email and Messenger.
+Each of these is left off the page until it comes: no placeholder shows, and nothing is broken. The build lists them in `KULANG.md` under "A.2 Hinihintay pa, hindi nakikita sa site" and counts them in its summary line: 22. How to put one in when it comes is in [content-guide.md](content-guide.md).
 
-The Home hero is the front of the company's office, the RHBC Corporate Building in Orion, which the owner confirmed on 10 December 2026 (`hero-facade`, supplied 9 December 2026 as "Modern Rabino Office Building Facade.png"). Whether it is a photograph of the real building or a render is not confirmed. It carried a placeholder asking that, which the owner had taken off the same day, so the picture now shows with no label; the question stays open. The 3D animation of the same building follows it ([build-story.md](build-story.md)), labelled "3D animation". One thing to ask the client about the animation: the sign on the animated building shows a red square with a white mark, as the old picture did, not the three roofs and leaf of the logo in the header. If the real sign carries the logo, the animation should too.
+| Waited for | Where it goes | Rows |
+|---|---|---|
+| New photographs of each subdivision, from the owner | Each subdivision's page, and its card and row | 5 |
+| A real photograph of Amica North Residences, which has no picture yet | Its card on Home ("Photographs to follow" until then), its row on Projects, its page | 1 |
+| A real photograph of D’Landsource Ville, whose only picture is its site plan | Its page | 1 |
+| The site development plans of Amica Residences 2 and Amica North Residences | Their pages | 2 |
+| The DHSUD License to Sell and Certificate of Registration numbers of Amica Residences Parang (4PH) | Projects and its page ("Not posted yet" until then) | 2 |
+| The walkthrough videos of the Joyce, Kasandra, Karla, Athena and Hera | Each model's page, and a walkthrough page of its own | 5 |
+| The floor area of each model, confirmed: the plans print none, so the flyers' figures stand | Each model's page | 6 |
+| | **Total** | **22** |
 
-How to fill one in is in [content-guide.md](content-guide.md). If a line turns out not to apply, remove the whole line from the page with the owner's agreement. Do not leave a placeholder and do not fill it with a guess.
+Also waited for, and not counted there:
 
-## 2. Shown on the site, still to be confirmed by the client
+- A clean copy of the Amica Residences Parang (4PH) site plan, if the owner wants one in place of the patched one.
+- The original logo, as a vector file or a clean transparent PNG.
 
-The company profile and the 2026 business permit, supplied on 10 December 2026, give the office as the RHBC Corporate Building in Orion. The owner confirmed the same day that the office is now there, and that it is the building in the Home hero, so the site gives that address instead of the earlier office in Pilar. The two documents also give different phone numbers and a different email from the ones on the site. The site keeps its number and email until the owner says which to show; the places to change are listed in [content-guide.md](content-guide.md). The profile also lists six projects: Amica Residences 1 and 2, Amica Residences Parang, Amica North Residences, D Landsource Ville and Amica Coast. The DHSUD certificates shown the same day place Amica Residences 2 in Brgy. Daan Pare, Orion, and Amica North Residences in Brgy. Atilano Ricardo, Bagac. At the owner's word both were added the same day, so the site now shows five subdivisions. Their pages give only the location and the DHSUD numbers; the rest is placeholders. The certificates spell the barangay "Daan Pare"; the site writes "Daang Pare", as in the office's address. Still to ask the client: whether "Amica Residences 1" is Amica Residences Orion and "Amica Residences Parang" is the site's Amica Residences Bataan, as seems likely; and what Amica Coast is. None of the certificates is for a project in Brgy. Parang under the name Amica Residences Bataan, so that project's numbers are still missing.
+## 3. Still open
 
-Every fact on the site was taken from the company's own published material and approved by the owner. The client has not yet confirmed the pages line by line. The list of what to put in front of them is in section B of `KULANG.md`.
+Questions and steps for the owner:
 
-The six house models come from the developer's flyers of December 2026 (kept in `client-photos/model-houses/`). The first set came on 10 December 2026. A second set came the same day for the Melvin, Kasandra, Karla, Athena and Hera, and the site now follows it: all five are in-house financing, a 20% down payment over 12 months, then the balance over 5 years at 0% or 10 years at 12%. Every amount in them was checked against the price and adds up. Three things in them to put to the owner:
+1. **The office's barangay.** Amica Residences 2 is now "Daan Pare", but the office's address still says "Daang Pare": in the footer, on About and Contact, in the structured data and in the Google Maps search. Its page also says it is in the same barangay as the office. Which spelling does the office's address take? Where to change it is in [content-guide.md](content-guide.md).
+2. **Checking requests on the server.** The requirements recommend a server-side form handler or mail service, with checking of the fields on the server, a verified sender and spam protection. Netlify Forms gives spam filtering and the hidden trap field, and sends the email from Netlify's own service. The fields are checked only in the visitor's browser, so a request that bypasses the page could arrive with empty or malformed fields. To decide: whether that is enough, or whether a small server function should check each request first.
+3. **The Netlify dashboard.** Form detection on, a new deploy, the email notification to `admin@rabinohomebuilders.estate`, and a real test that arrives ([deployment.md](deployment.md)). The staging site is `rabinohomebuilder.netlify.app`.
+4. **Release.** The owner's review of the staging site, then the word to publish on `rabinohomebuilders.estate`, after the launch checks.
 
-- **Karla and Athena** have the same price, ₱6,950,000, and the same terms, as printed, though the Karla has 124 sqm and the Athena 162.
-- **No reservation fee.** The second flyers give none, so the site shows none for those five. The Joyce, which has no second flyer, keeps its ₱50,000.
-- **Bathrooms.** The architect's plans show more than the flyers: the Athena has three toilet and baths on its plans and two on its flyer; the Hera, three and a powder room on its plans, two and a powder room on its flyer. The site gives the flyers' numbers.
+Smaller things to confirm when convenient:
 
-Gone from the site since the second flyers: the Kasandra's Pag-IBIG terms (₱4,100,000, with a down payment whose months did not add up, and a 30-year payment higher than the 25-year one), "Starting at" for the Karla and Athena, and the corrections made to the first Melvin flyer. The Joyce's earlier terms are gone too: house only ₱3,000,000, house and lot ₱3,800,000, and the discounts for spot cash (5%) and for a 50% down payment (2.5%). Its flyer gives one total contract price, ₱3,600,000, and no discounts. Where the Melvin is built, Amica Residences 2, is taken from the title of its walkthrough video.
+- Where the Melvin of the walkthrough stands, Amica Residences 2, is taken from the title of its video.
+- The sign on the building in the 3D animation on Home shows a red square with a white mark, not the three roofs and leaf of the logo ([build-story.md](build-story.md)). If the real sign carries the logo, the animation should too.
+- The look of the whole site was changed on 9 December 2026 to the direction called "Tanawin" ([design-system.md](design-system.md)). Two other directions, "Plano" and "Bloke", are kept as local mockups in `_design-directions/`, and the look before the change in `_backups/2026-12-09_1411_bago-tanawin/`.
 
-The floor plans, from the architect's sheets of 10 December 2026, show only the drawing of each floor. The sheets also carry the owner's name, the architect's and engineers' names and licence numbers, and a lot's address, which are left out. Still to confirm with the owner: that the plans may be shown to the public.
-
-## 3. Temporary solutions
+## 4. Temporary solutions
 
 | What | Now | Needed |
 |---|---|---|
-| Domain | The placeholder `https://rabino-domain-kulang.example` in canonical links, sharing tags, `sitemap.xml` and `robots.txt` | The real domain. One line, `SITE_URL` in `src/data/facts.js`, then a rebuild |
+| Domain | `SITE_URL` holds `https://rabinohomebuilders.estate`, but the site is only on the staging address | The launch steps in [deployment.md](deployment.md) |
 | Search engines | `netlify.toml` sends `noindex` on every page | Remove that block at launch |
-| Form | Opens the visitor's email app with the request written out | A form service and a working inbox. One line, `FORM_ENDPOINT` in `src/settings.js`. Steps in [behaviour.md](behaviour.md) |
+| Form | Netlify Forms in the code; not yet switched on in the dashboard | The four dashboard steps in [deployment.md](deployment.md) |
 | Logo | The JPG from the company's Facebook page, cropped. Nothing redrawn | The original vector file or a clean transparent PNG |
-| Privacy Policy and Terms of Use | Drafts, each carrying a placeholder | A read by the client or their lawyer, then the placeholder removed and the date set |
-| Amica Residences Bataan site plan | Out-of-date contact details in one corner are covered by a patch | A clean copy of the plan |
+| Amica Residences Parang (4PH) site plan | Out-of-date contact details in one corner are covered by a patch | A clean copy of the plan |
+| Floor areas | From the flyers, because the plans print none | Confirmation from the owner or the architect |
 | Sitemap date, "Last updated", "© 2026" | Fixed text in `src/` | Update by hand when they change ([architecture.md](architecture.md)) |
 
-Design decisions the owner may still want to revisit:
+## 5. Not on the site
 
-- The look of the whole site was changed on 9 December 2026 to the direction called "Tanawin" ([design-system.md](design-system.md)). Two other directions, "Plano" and "Bloke", were drawn at the same time and are kept as local mockups in `_design-directions/`. The look before the change is kept in `_backups/2026-12-09_1411_bago-tanawin/`.
-
-## 4. Not on the site, because there is nothing real to put there
-
-- No testimonials and no team section. Neither will be written without real content.
+- The deferred sections in section 1: no testimonials, no team section, no questions, nothing on what sets the company apart. None will be written without the owner asking and without real content.
 - No photographs of people. The only video is the Melvin walkthrough, shown as pictures drawn as the page scrolls.
-- Amica Residences Orion and D’Landsource Ville have no photographs, only a render and site plans. Amica North Residences has no picture of any kind, and neither it nor Amica Residences 2 has a site plan on the site.
-- Amica Coast, named in the company profile, has no page: where it is, and whether it is a subdivision, is not known.
-- Walkthrough videos of the other five house models. An animation of each house from plan to finished house, like the building story on Home, would need a video of each made the same way ([build-story.md](build-story.md)); for now each plan draws itself as it scrolls into view.
-- Five questions on How to Buy, which is all the published material could answer.
+- Amica Coast, at the owner's word.
+- An animation of each house from plan to finished house, like the building story on Home, would need a video of each made the same way ([build-story.md](build-story.md)); for now each plan draws itself as it scrolls into view.
 
-More detail is in section C of `KULANG.md`.
-
-## 5. Small things in the code
+## 6. Small things in the code
 
 Not urgent, and none affects a visitor.
 
-- The notes under both forms say that sending opens the email app. They must change when a form service is connected.
-
-## 6. Waiting on the owner
-
-- The address of the Netlify site, and confirmation that it is connected to the repository.
-- The real domain.
-- The choice of form service.
-- The walkthrough videos of the Joyce, Kasandra, Karla, Athena and Hera.
-- Answers to the three questions on the second flyers in section 2, and leave to show the floor plans.
-
-## Launch checklist
-
-Content
-
-- [ ] Every placeholder is filled, or its line removed. The build's summary line shows the count.
-- [ ] The client has read and confirmed the facts on every page.
-- [ ] The legal pages have been reviewed, the placeholder removed and "Last updated" set.
-- [ ] The original logo is in place, if supplied, and the favicons and sharing picture were made again from it.
-
-Form
-
-- [ ] `FORM_ENDPOINT` is set and a real test reached the office's inbox and landed on the Thank you page.
-- [ ] The notes under both forms say what now happens.
-- [ ] The Privacy Policy matches how the form's contents travel.
-
-Domain and search
-
-- [ ] `SITE_URL` holds the real domain, `TODAY` holds the launch date, and the pages are rebuilt.
-- [ ] `sitemap.xml`, `robots.txt` and a page's canonical link show the real domain.
-- [ ] The staging `noindex` block is removed from `netlify.toml`.
-- [ ] The domain points at the Netlify site and HTTPS works.
-
-Checking
-
-- [ ] Every page at 320, 390, 768, 1440 and wider, after the last change.
-- [ ] A real iPhone and a real Android phone. Safari and Firefox on a computer.
-- [ ] The Messenger link opens the right page. The phone number and the email address work.
-- [ ] `checks.mjs` reports no broken links.
-
-After the first public deploy
-
-- [ ] The hosted pages look right, and a made-up address shows the 404 page.
-- [ ] The response headers no longer include `noindex`.
-- [ ] A shared link shows the sharing picture on Facebook and in Messenger.
-- [ ] The structured data passes Google's Rich Results Test.
-- [ ] The sitemap is submitted in Google Search Console.
+- `K`, the visible placeholder, is still in the code but no page shows one. `ModelPage.jsx` would show it only for a model with no floor plans.

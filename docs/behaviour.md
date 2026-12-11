@@ -10,8 +10,8 @@ In `src/settings.js`:
 
 | Setting | Now | Meaning |
 |---|---|---|
-| `FORM_ENDPOINT` | Empty | The address of a form service. While it is empty, the form opens the visitor's email app |
-| `FORM_EMAIL` | The office's email address | Where the email-app message is addressed |
+| `FORM_NAMES` | `{ full: 'site-visit', foot: 'site-visit-short' }` | The name of each form, as the Netlify dashboard lists it: the full one on Contact, the short one in every footer. Change one and Netlify starts a new form under the new name |
+| `FORM_ACTION` | `/thank-you/` | Where a request is posted, and the page Netlify shows after it when the browser runs no JavaScript |
 | `INTRO_MIN_MS` | 2700 | The logo entrance never ends sooner than this |
 | `INTRO_MAX_MS` | 4800 | The logo entrance never lasts longer than this |
 | `INTRO_LEAVE_MS` | 850 | How long the logo takes to fly into the header |
@@ -22,7 +22,7 @@ In `src/settings.js`:
 |---|---|
 | `?nomotion` | Shows the page in its still state: no logo entrance, no reveals, no pinned building story, one picture for each room of a walkthrough. For checking and screenshots |
 | `?intro` | Replays the logo entrance, which otherwise shows once per visit |
-| `?about=<name>` | On a page with the form: selects that subdivision or model in the list. The "Book a site visit" buttons on subdivision pages use it |
+| `?about=<name>` | On a page with the form: selects that subdivision or model in the list. The "Book a site visit" and "Ask about" buttons on subdivision and model pages use it, as do the "Contact Us for …" links |
 
 ## The small script in every page's head
 
@@ -58,7 +58,7 @@ The outlines were traced from the logo and are stored in `_build/logo-outline.js
 
 ### The dropdowns of Projects and House Models
 
-One component, `Dropdown`, for both: Projects lists the subdivisions, House Models the six models with their size and price. Each opens on hover and on keyboard focus through CSS alone. The script adds the arrow button (open and close by click or Enter), closing with Escape, closing when focus or a click goes elsewhere, and closing on scroll.
+One component, `Dropdown`, for both: Projects lists the subdivisions with their place, House Models the six models with their floor area, bedrooms and bathrooms. Each opens on hover and on keyboard focus through CSS alone. The script adds the arrow button (open and close by click or Enter), closing with Escape, closing when focus or a click goes elsewhere, and closing on scroll.
 
 ### Phone menu (the drawer)
 
@@ -122,7 +122,7 @@ In `src/components/Footer.jsx`. Shows the fixed bar of Message, Call and Site vi
 - On wide screens the rooms are in the bar at the top, and a rail on the right has a dot for each stop and fills as the visitor goes. On a phone held upright, the room's name and number ("4 of 7, 1st bedroom") stand above the picture in large type, with the rail and the room buttons under it. On a phone on its side, the rooms make a column beside the picture.
 - "Scroll to walk through" ("Swipe up" on a touch screen) shows until the visitor starts.
 - The video's own words name the rooms and note the virtual staging, so nothing is written over the picture, and the picture is never cropped.
-- **After the last room** the end of the page rises over the last picture: the model's size and price, "Book a site visit", a link back to the model, "Walk through again" (back to the start) and a note that the furniture is virtual staging. Once it is halfway up, the bar, the rooms and the rail fade out, so nothing under it can take the focus.
+- **After the last room** the end of the page rises over the last picture: the model's floor area, bedrooms and toilet and baths, "Book a site visit", a link back to the model, "Walk through again" (back to the start) and a note that the furniture is virtual staging. Once it is halfway up, the bar, the rooms and the rail fade out, so nothing under it can take the focus.
 - Screen readers hear the room and where it is in the tour when it changes, such as "Kitchen, 3 of 7". The picture is labelled with the room.
 - **Loading.** The first picture is in the HTML. Then the pictures from where the visitor is, in order, then every 16th picture of the whole walk, every 8th, every 4th, every 2nd, then the rest, so the whole walk can be scrubbed early and sharpens as it loads. Wherever the visitor goes, the pictures just ahead of them move to the front of the line. A picture not in yet is stood in for by the closest one that is, from the same room.
 - There are two sets: 1600 by 900, and 960 by 540 when the picture is drawn 1100 device pixels wide or less (a phone). A window made bigger later moves up to the large set.
@@ -142,7 +142,7 @@ In `src/components/Footer.jsx`. Shows the fixed bar of Message, Call and Site vi
 
 ### The form
 
-`src/components/Form.jsx`. There are two forms: the short one in the footer, and the full one on the Contact page.
+`src/components/Form.jsx`. There are two forms: the short one in the footer (`site-visit-short`), and the full one on the Contact page (`site-visit`). Both are sent through Netlify Forms, straight to the office's inbox. Nothing opens the visitor's email app.
 
 | Field | Footer form | Contact form | Rule |
 |---|---|---|---|
@@ -159,28 +159,24 @@ Checking:
 - A field is checked when the visitor leaves it, and again as they correct it.
 - On sending, every field is checked. Each problem is explained in words under its field, a summary appears under the button, and focus moves to the first field with a problem.
 
-Sending, while `FORM_ENDPOINT` is empty:
+Sending, with JavaScript:
 
-1. The page writes an email for the visitor: the subject is "Site visit request - " and their name, and the body lists what they entered.
-2. It opens the visitor's email app with that message addressed to `FORM_EMAIL`.
-3. A note under the button tells them to press send there, and what to do if nothing opened.
+1. The fields are checked as above. If any has a problem, nothing is sent.
+2. The button shows "Sending…" and is disabled.
+3. The form is posted in the background to `FORM_ACTION`, as an ordinary form (`application/x-www-form-urlencoded`): the fields, the hidden `form-name` that tells Netlify which form it is, and the hidden trap field.
+4. Only if Netlify answers that it has taken the request does the visitor go to the Thank you page. If it answers with an error, or the connection fails, the form stays as it is, with everything the visitor typed, and says: "Sorry, your request did not go through. Please try again, call our marketing department on (047) 643-0266, or send us a message on Messenger." The Thank you page is never shown for a request that did not go through.
 
-Nothing is sent by the website itself in this mode. The request only arrives if the visitor presses send in their own email app. This is a temporary arrangement.
+The note under the button says the request goes straight to the office's inbox.
 
-Sending, once `FORM_ENDPOINT` is set:
+### How Netlify Forms takes it
 
-1. The button shows "Sending…" and is disabled.
-2. The fields are posted to that address.
-3. On success the visitor is taken to the Thank you page. On failure a message asks them to try again or use Messenger.
-
-### Connecting a form service
-
-1. Create a form with a service that accepts a posted form and emails it, for example Formspree or Web3Forms, and point it at the office's inbox.
-2. Put the service's address in `FORM_ENDPOINT`.
-3. Check the field names the service expects against the names the form sends: `name`, `mobile`, `email`, `interest`, `date`, `message`, `consent`. Some services need an extra hidden field, such as an access key, added in `Form.jsx`.
-4. Change the note under the form in `Form.jsx` (`form__note`) that says sending opens the email app.
-5. Rebuild, then send a real test from the local server and confirm it reaches the inbox and lands on the Thank you page.
-6. Check that the Privacy Policy still describes how the form's contents travel.
+- Netlify finds the two forms in the built pages when the site is deployed, by their `data-netlify="true"` attribute and their `name`. It keeps every request in the Netlify dashboard, under Forms, and emails it to the address set there. No address or key of any mail service is kept in the site.
+- `netlify-honeypot="bot-field"` names a trap: a field a person never sees (it is `hidden`). A request with it filled in is dropped by Netlify as spam. Netlify also runs its own spam filter on every request.
+- There is no other checking on the server. The checks above run in the visitor's browser only. A server-side check of the fields was recommended in the owner's requirements and is not done ([open-items.md](open-items.md)).
+- The field names Netlify receives are `name`, `mobile`, `email`, `interest`, `date`, `message` and `consent` (the footer form sends `name`, `mobile`, `interest` and `consent`).
+- Netlify is not there on the local server (`npm run preview`), so a real request can only be sent from the deployed site. The form test in `checks.mjs` plays Netlify's answer instead ([testing.md](testing.md)).
+- Form detection and the email notification are set in the Netlify dashboard, and a real test is then sent from the deployed site ([deployment.md](deployment.md)).
+- If the form ever moves to another service, change the Privacy Policy's "How it reaches us" (`src/pages/Legal.jsx`), which names Netlify.
 
 ## Without JavaScript
 
@@ -190,4 +186,4 @@ Sending, once `FORM_ENDPOINT` is set:
 - The walkthrough shows its first picture and says that it needs JavaScript, with a link to the model's page. The room buttons and the rail are not shown.
 - A floor plan, a model's photograph or a site plan opens as its picture file alone, in place of the page, as a plain link does. Back returns to the page.
 - The Home hero shows as it does with the script, without moving. The building story is a still picture of the finished building, with its first panel. The other five panels stay hidden: they repeat sections further down the page.
-- The form falls back to the browser's own behaviour, which opens the email app with the fields as the message. There is no checking in this case, because the forms turn off the browser's built-in checks in favour of the script's messages.
+- The form is checked by the browser itself: name, mobile number and consent are required, and an email, if given, must look like one. The browser's own checks are turned off (`novalidate`) only once the script runs, so a visitor without JavaScript keeps them. The browser then posts the form to Netlify, and Netlify shows the Thank you page. The minimum lengths of the name and mobile number are checked only by the script.
