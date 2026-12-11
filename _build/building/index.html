@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The office building, for the building story</title>
+<!-- Opened by render.mjs, which serves the project root on localhost. Not part of the website. -->
+<style>html, body { margin: 0; background: #E4E4DF; } canvas { display: block; }</style>
+<script type="importmap">
+{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script type="module">
+import { createStory } from './scene.js';
+const json = async url => (await fetch(url)).json();
+window.ready = (async () => {
+  const [walls, logo] = await Promise.all([json('./walls.json'), json('/_build/logo-outline.json')]);
+  await Promise.all([document.fonts.load('bold 100px "Times New Roman"'), document.fonts.load('bold 100px Arial')]);
+  const story = await createStory(document.getElementById('c'), walls, logo);
+  const canvas = document.getElementById('c');
+  window.setup = (layout, w, h, starts) => story.setup(layout, w, h, starts);
+  // renders frame i of n and returns it as a data URL (image/webp or image/png)
+  window.frame = (i, n, type = 'image/webp', quality = 0.8, at) => {
+    const info = story.frame(i, n, at);
+    return { ...info, url: canvas.toDataURL(type, quality) };
+  };
+  // a contact sheet: the frames at these story times, small, each with the box where its chapter's panel stands
+  window.sheet = (times, cols, scale, boxes) => {
+    const w = Math.round(canvas.width * scale), hh = Math.round(canvas.height * scale);
+    const out = document.createElement('canvas');
+    out.width = cols * w; out.height = Math.ceil(times.length / cols) * hh;
+    const g = out.getContext('2d');
+    times.forEach((t, k) => {
+      story.frame(0, 1, t);
+      const x = (k % cols) * w, y = Math.floor(k / cols) * hh, b = boxes[Math.min(5, Math.floor(t))];
+      g.drawImage(canvas, x, y, w, hh);
+      g.strokeStyle = 'rgba(214, 0, 96, .85)'; g.lineWidth = 2;
+      if (b) g.strokeRect(x + b[0] * scale, y + b[1] * scale, (b[2] - b[0]) * scale, (b[3] - b[1]) * scale);
+      g.strokeStyle = '#999'; g.lineWidth = 1; g.strokeRect(x + 0.5, y + 0.5, w - 1, hh - 1);
+      g.fillStyle = '#000'; g.font = '13px sans-serif'; g.fillText('story ' + t, x + 6, y + 16);
+    });
+    return out.toDataURL('image/png');
+  };
+  return true;
+})();
+</script>
+</body>
+</html>

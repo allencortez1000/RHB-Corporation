@@ -1,5 +1,5 @@
 // One house model. Rendered once for each entry in MODELS (src/data/models.js).
-// The heading is a green band with the model's render beside the text, whole, and its four numbers below it. Then:
+// The heading is a black band with the model's render beside the text, whole, and its four numbers below it. Then:
 // what the house includes and where it is offered, the floor plans, the walkthrough when there is one, photographs of
 // a finished house (Joyce), the price section (no prices: the approved lines, ASK in facts.js), sample interiors
 // (Joyce), and the other models. The sections alternate white and mist in the order they come.
@@ -11,7 +11,8 @@ import { ModelTile, PriceAsk, WalkIn } from '../components/sections.jsx';
 import { Btn, Count, Crumbs, Go, Img, K, Pending, R, RiseNow, Words, srcsetOf } from '../components/ui.jsx';
 import { Zoom, useViewer } from '../components/Viewer.jsx';
 
-// Photographs or renders, four to a row. Each opens in the viewer of its set, as picture from + i.
+// Photographs or renders, four to a row. Each opens in the viewer of its set, as picture from + i. tag: the label on
+// each, if any (the photographs say "Actual photo"; renders carry no label, at the owner's word of 11 December 2026).
 const Gallery = ({ list, tag, open, from = 0 }) => (
   <div className="gallery gallery--4">
     {list.map(([f, alt], i) => (
@@ -19,7 +20,7 @@ const Gallery = ({ list, tag, open, from = 0 }) => (
         <Zoom file={f} onClick={open(from + i)} label={`Enlarge: ${alt}`}>
           <div className="frame frame--34"><Img file={f} alt={alt} sizes="(min-width: 1000px) 25vw, (min-width: 600px) 50vw, 100vw" /></div>
         </Zoom>
-        <span className="tag">{tag}</span>
+        {tag && <span className="tag">{tag}</span>}
       </R>
     ))}
   </div>
@@ -90,10 +91,10 @@ export default function ModelPage({ m }) {
   // the photographs, the wide one first, and the sample interiors each open in a viewer of their own
   const lead = m.lead ? [{ file: m.lead.file, alt: m.lead.alt, tag: 'Actual photo' }] : [];
   const photos = useViewer(m.photos ? [...lead, ...pictures(m.photos, 'Actual photo')] : [], `Photographs of a finished ${m.name} house`);
-  const ideas = useViewer(m.ideas ? pictures(m.ideas, '3D render') : [], `Sample interiors for the ${m.name}: 3D renders, not photographs`);
+  const ideas = useViewer(m.ideas ? pictures(m.ideas) : [], `Sample interiors for the ${m.name}: 3D renders, not photographs`);
   // the sections after the heading alternate white and mist, whichever of them this model has
   let n = 0;
-  const tone = () => cx('section', n++ % 2 && 'section--mist');
+  const tone = () => cx('section', n++ % 2 && 'section--cream');
   return (
     <>
       <section className="mband on-dark" aria-labelledby="m-h">
@@ -111,7 +112,6 @@ export default function ModelPage({ m }) {
           </div>
           <figure className="mband__pic" style={{ '--ar': `${w} / ${h}` }}>
             <Img file={m.render.file} srcset={srcsetOf(m.render)} sizes="(min-width: 900px) 46vw, 100vw" alt={m.render.alt} eager />
-            <span className="tag">3D render</span>
           </figure>
         </div>
         <div className="container">
@@ -145,7 +145,7 @@ export default function ModelPage({ m }) {
 
       {m.plans && <Plans m={m} cls={tone()} />}
 
-      {m.walk && <WalkIn m={m} place={place} cls={n++ % 2 && 'section--mist'} />}
+      {m.walk && <WalkIn m={m} place={place} cls={n++ % 2 && 'section--cream'} />}
 
       {m.photos && (
         <section className={tone()} aria-labelledby="photos-h">
@@ -171,7 +171,7 @@ export default function ModelPage({ m }) {
         </section>
       )}
 
-      <PriceAsk about={ask} keys={['price', 'reservation']} cls={n++ % 2 && 'section--mist'}
+      <PriceAsk about={ask} keys={['price', 'reservation']} cls={n++ % 2 && 'section--cream'}
         text={`Prices, payment terms and reservation fees for the ${m.name} are handled by our marketing department, as is which units are available now.`} />
 
       {m.ideas && (
@@ -182,7 +182,7 @@ export default function ModelPage({ m }) {
               <Words as="h2" id="ideas-h" text="Ideas for the rooms." />
               <R as="p" className="lede" delay={80}>These four pictures are 3D renders from the developer, not photographs. They show one way the rooms could be furnished.</R>
             </header>
-            <Gallery list={m.ideas} tag="3D render" open={ideas.open} />
+            <Gallery list={m.ideas} open={ideas.open} />
           </div>
           {ideas.viewer}
         </section>

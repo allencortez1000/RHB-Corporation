@@ -109,7 +109,7 @@ Written out by hand, to change when the facts change:
 
 - the number of models ("six"): the House Models heading and table caption (`HouseModels.jsx`), "Six house models." on Home, "Six models to choose from." and the line under it on a subdivision page (`ProjectPage.jsx`), the menu panel's "Six models, side by side" (`Header.jsx`), `TICKER` and the hidden sentence in `Ticker` (`sections.jsx`), the Home hero paragraph (`Facade.jsx`), About (three places), the Hera's `intro`, the descriptions of Home and House Models in `PAGES`, and `description` in `schema()`
 - the smallest and largest ("from the Melvin at 51.6 sqm to the Hera at 206 sqm"): the title and description of House Models in `PAGES`, and the "Six models" line on About. The House Models heading and the sizes on Home are worked out from `MODELS`, but "with two to four bedrooms" on Home is written out
-- the two renders beside the list on Home, chosen by slug in `Home.jsx` (one tall, one wide)
+- the render beside the list on Home: every model's own, in the order of `MODELS`; the first shows until another is pointed at
 
 ## Add a house model
 

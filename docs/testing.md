@@ -92,6 +92,87 @@ node ../_build/qa/contrast.mjs index.html 1440x900 .facts
 3. **The form**, at phone width, on the Contact page: arriving with `?about=` selects the right choice; it prints what Netlify Forms will read in the form (its `name`, `method`, `action`, `data-netlify`, the honeypot and the hidden `form-name`); sending it empty shows the three messages and moves focus to the first field; a bad email is caught. Then a good submission. Netlify is not there on the local server, so the script plays its answer (Playwright's `page.route` on the POST to `/thank-you/`) and reads the request itself: first a refusal (404), where the form must say so, stay on the page and keep what was typed; then an acceptance (200), where the Thank you page must open. It also watches for a `mailto:` request: the email app must never open.
 4. **The form without JavaScript**: the browser's own checks stay on (`novalidate` is off) and the form posts to Netlify by itself.
 
+### Results on 11 December 2026, after the About band's new picture and the carousel that turns by itself
+
+In Chrome on Windows, on the local server.
+
+- **About band** (`about-sign`), at 1920 by 1080, 1440 by 900, 1280 by 720, 1024 by 768, 1000 by 1400, 900 by 1200, 899 by 1000, 768 by 1024, 390 by 844, 360 by 740 and 320 by 640: the sign's letters lie inside the picture at every size and never under the black panel, at least 16 px above it (25 to 54 px at the common sizes). At 900 by 1200 the panel first came within 1 px of the letters; the band now grows on narrow, tall windows. No label on it.
+- **Carousel turning by itself**, at 1440 by 900: off screen it does not move; on screen it moves every 5 seconds (Orion, Amica Residences 2 at 5.7 s, Parang at 10.7 s, Amica North at 15.8 s, the first 0.7 s being the wait for the page to scroll). With the mouse on the card in front it waits (7 s, no move), then moves 5 s after the mouse leaves. The pause button stops it (7 s, no move, its name becomes "Play the carousel"); pressed again, it moves 5 s later. With keyboard focus on the next arrow it waits. `aria-live` is "off" while it turns and "polite" while it waits. With reduced motion it does not move and there is no pause button. No errors in the console.
+- The controls stay centred on the screen at 1440, 600 and 390; the pause button stands to their right, and under them at 390.
+- `checks.mjs`: 1,947 internal references on 22 pages, none broken; all 22 pages ok.
+
+### Results on 11 December 2026, after the "3D render" labels came off
+
+In Chrome on Windows, on the local server.
+
+- The labels shown on each page, counted in the browser after scrolling to the end: Home at 1440 and 390 ("Actual photo" 5, "Site plan" 2, "3D animation" 1), Projects, Amica Residences Orion, Amica Residences Parang (4PH), House Models, the Joyce, the Hera, the Melvin at 390, and the Terms. No "3D render" anywhere, and every other label as before. The built HTML of all 22 pages has none either.
+- The Joyce's sample interiors open in the viewer with no label and no empty caption line. No errors in the console on any of these pages.
+- The Terms read "Pictures labelled “Actual photo” are photographs. Pictures without that label may be 3D renders, …".
+- `checks.mjs`: 1,947 internal references on 22 pages, none broken; all 22 pages ok.
+
+### Results on 11 December 2026, after the new hero picture (the office by day)
+
+The Home hero became `RHB-BG.png`, the front of the office by day (`hero-facade-*`, made again by `make-images.ps1`). In Chrome on Windows, on the local server.
+
+- The sign against the words, at 24 sizes from 320 by 568 to 2560 by 1080, phones held both ways included. A scratch script reads where the sign's lettering lands (from the picture's size, its box and `object-position`) and whether any word, button or "From plan to building" overlaps it. With the picture as it was, the heading covered the sign on phones shorter than about 810 px (360 by 740, 360 by 800, 375 by 667, 360 by 640, 320 by 640), on phones held sideways, and at 1280 by 600. After the change, nothing overlaps at any size; the sign stays at least 12 px above the heading. At 320 by 568 the sign would sit under the header, so the picture is left out and the hero is black.
+- The hero's words, headline included, against the picture and its shade: all AA at 1920 by 1080, 1440 by 900, 1366 by 657, 1280 by 720, 768 by 1024, 390 by 844 and 360 by 740, and at the changed sizes 360 by 640, 844 by 390, 1280 by 600 and 320 by 568. The lowest is 3.82 to 1, for the 44 px headline (it needs 3), better than the 3.46 of the evening picture.
+- The phone crop loads on screens taller than 4:5 and the whole picture on the others. No errors in the console, with motion and without.
+- `checks.mjs`: 1,947 internal references on 22 pages, none broken; all 22 pages ok.
+
+### Results on 11 December 2026, after the house models picture began to follow the pointer
+
+"Six house models." on Home: one square render that changes to the model under the pointer or the keyboard (`mstage`). In Chrome on Windows, on the local server, at 1440 by 900 and 390 by 844, and with reduced motion.
+
+- Starts on the Melvin with its row marked; pointing at the Joyce, then the Hera, shows each, with the one before kept under it until the new one has risen; moving the pointer away keeps the Hera; Tab to the Karla's link shows the Karla. The same with reduced motion, without the rise. No errors in the console.
+- All six renders are loaded before the first is pointed at (desktop and phone), once the section is within half a screen.
+- Contrast in the section: nothing below the limit, lowest 6.02 to 1.
+
+### Results on 11 December 2026, after the black and gold colours
+
+The colours changed again, to "Luxury Black & Gold" ([design-system.md](design-system.md)), and the Amica Residences Orion render got a frame that keeps its two signs whole. In Chrome on Windows, on the local server.
+
+- **Build** as before; **`checks.mjs`:** 1,935 internal references on 22 pages, none broken, all 22 pages `ok`.
+- **Contrast** (`main` of Home, About, How to Buy, Projects, House Models, Contact, Amica Residences Orion, Athena and the 404 page, and the footer of each, at 1440 by 900 and 390 by 844): nothing below the limit apart from the script's known readings (the ticker's outlined names, "Storeys" on House Models at 390, and the hidden "Photographs to follow" on a card at the side of the carousel). Lowest real reading 6.02 to 1, small gold-ink labels on ivory. The facts band was tried in light gold first; it looked khaki, and light gold is meant for small accents, so it is ivory with gold rules.
+- **`story.mjs`** at 1440 by 900 and 390 by 844: every panel AA (lowest 5.12 to 1 while pinned, 4.97 in the still version, needs 4.5), the last panel 0 px into the building, frame 212 after turning a tablet, the ↓ links as before.
+- **The Orion render** is 16:9 and still on its subdivision page and its row on Projects: no zoom, no drift (`transform` and `animation` read as none), the label moved to the top on its page, and its row's plate beside the picture, not over it (0 px of overlap at 1440 and at 390). Both signs whole on screenshots at both sizes. Before, its 4:3 frame cut "AMICA" and "ORION BATAAN" at every size, and the row's plate covered part of them.
+
+### Results on 11 December 2026, after the sign, the cladding, the charcoal and bronze colours, and the communities carousel
+
+The frames were rendered again with the sign's logo as a cut-out and the cladding on the walls ([build-story.md](build-story.md)); the site's colours changed to charcoal, bronze, beige and cream ([design-system.md](design-system.md)); and "Our communities." on Home became a panorama carousel. In Chrome on Windows, on the local server.
+
+- **The frames.** 420 desktop frames, 10.34 MB, the largest 48.0 KB (limit 60 KB); 240 phone frames, 3.46 MB, the largest 28.0 KB (limit 40 KB). The four posters copied again from frames 419, 239, 51 and 31.
+- **Build.** 22 pages, 20 addresses in the sitemap, 0 placeholders shown, 22 things waited for.
+- **`story.mjs`** at the six sizes, after the frames and again after the colours: the frame shown matches the scroll at every chapter, the last panel stays off the building (0 px at every size), every panel's words pass AA (lowest 5.05 to 1 after the colour change), turning a tablet keeps frame 213, and the still version, the keyboard and the ↓ links behave as before.
+- **`checks.mjs`:** 1,935 internal references on 22 pages, none broken; every page `ok`; the form test as before.
+- **Contrast after the colour change** (`contrast.mjs`'s measure, painted background): About, How to Buy, Projects, House Models and Contact at 1440 by 900 and 390 by 844, and the footer at 1440, 390 and 360 wide: nothing below the limit. Two readings are the script's, not the page's: "Storeys" on House Models at 390 (white on charcoal, checked on a screenshot), and on Home the ticker's outlined names, the rule above "2014", "2020" and "158", and the header while it is hidden. Before two fixes, "Site visits" in the footer read 4.43 to 1: the footer's tint went to 88% charcoal and labels over headings on charcoal to light bronze.
+- **The communities carousel** at 1920 by 908, 1440 by 900, 1366 by 657, 390 by 844 and 360 by 740:
+  - the arrows, the bar, a click on a card at the side, a drag and the arrow keys each turn it to the right subdivision, and the details change with it; no errors in the console;
+  - at 1920 by 908 and 1440 by 900 the heading, the card in front, its details and the arrows are on one screen with the header showing (the details end at 807 px of 908 at 1920). At 1366 by 657 the card is at its smallest (448 px wide) and the details run below the screen;
+  - the 16:9 frame keeps the letters of both signs in the Orion render (they start about 48 px from its edges, and the frame takes about 9);
+  - Tab goes: Explore community, Previous, the five places on the bar (each named), Next, See all projects. The cards take no focus;
+  - reduced motion and no JavaScript: the ring, the card in front and its details all show;
+  - contrast: nothing below the limit at 1440 by 900 (lowest 5.48 to 1, the "Ready for Occupancy" pill). At 390 by 844 one reading, "Photographs to follow" on a card at the side, is the script's: that label is hidden (opacity 0) and off the screen, and the script does not read opacity;
+  - on phones the cards at the side no longer cut through the card in front (they did with a smaller ring).
+- **The story slowed down** (pin 800% on desktop and 670% on phones, catching up with the scroll over a second): `story.mjs` at the six sizes again. No frame before scrolling; at every chapter the frame shown is the one the scroll asks for and the right panel shows; no focus in hidden panels; the last panel 0 px into the building at every size; the ticker straight after the pin; all panels AA (lowest 5.25 to 1 while pinned, 5.05 in the still version). Turning a tablet keeps the place (frame 212 at progress 0.506). The still versions, the keyboard and the ↓ links (88 px and 104 px from the top) as before.
+- **Not checked:** `perf.mjs`; Safari, Firefox and a real phone.
+
+### Results on 11 December 2026, after the building story was rendered from the real plans
+
+The story's frames were rendered again from the office building's as-built plans and a photograph of its front ([build-story.md](build-story.md), "The frames"). Same frame counts, sizes and chapter ranges. In Chrome on Windows, on the local server.
+
+- **The frames.** 420 desktop frames, 10.0 MB, the largest 46 KB (limit 60 KB); 240 phone frames, 3.4 MB, the largest 28 KB (limit 40 KB). Rendered in 31 s and 11 s on the computer's graphics card.
+- **Build.** 22 pages, 20 addresses in the sitemap, 0 placeholders shown, 22 things waited for.
+- **`story.mjs` at 1920 by 1080, 1440 by 900, 1280 by 720, 768 by 1024, 390 by 844 and 360 by 740:**
+  - no frame loads before scrolling; after it, all 420 desktop frames (10,380 KB) or 240 phone frames (3,561 KB);
+  - at every chapter the frame shown is the frame the scroll asks for, and the right panel shows;
+  - no link in a hidden panel can take focus;
+  - the last panel stays off the building at every size (0 px), with `BUILDING` measured again for the new last frame;
+  - the ticker follows straight after the pin;
+  - contrast of every panel's words against the frame and the haze: all AA. Lowest: 6.03 to 1 ("Under development", 360 by 740, needs 3) and 6.21 to 1 for small text ("From plan to building", 1920 by 1080, needs 4.5). This is also the first run with the status words in the communities panel; they fit at every size.
+  - Turning a tablet keeps the place in the story (frame 213). Reduced motion, `?nomotion`, Save-Data and no JavaScript: the still picture with the first panel, no pin, no frames, lowest contrast 5.97 to 1. The keyboard and the ↓ links land as before (88 px and 104 px from the top).
+- **Looked at:** every chapter at 1440 by 900; chapters 2, 4, 5 and 6 at 390 by 844; chapter 4 at 1280 by 720 and 360 by 740; contact sheets of the whole story in both shapes. On phones the communities panel covers the top half of the building while its front arrives; the whole building shows from the next chapter.
+- **Not checked:** `perf.mjs` (the frames are smaller than before, and none load before scrolling); Safari, Firefox and a real phone.
+
 ### Results on 11 December 2026, after the owner's update requirements
 
 The content now follows the owner's requirements of 11 December 2026: new phone and email, no prices or lots, a status for each subdivision, Amica Residences Bataan renamed Amica Residences Parang (4PH), house model specifications from the floor plans, no questions on How to Buy, approved legal pages, and the form sent through Netlify Forms. In Chrome on Windows, on the local server.
@@ -99,7 +180,7 @@ The content now follows the owner's requirements of 11 December 2026: new phone 
 - **Build and checks.** 22 pages, 20 addresses in the sitemap, 0 placeholders shown, 22 things waited for. Links: 1,923 internal references on 22 pages, none broken. Structure: all 22 pages `ok`.
 - **The form test passed.** Arriving with `?about=Amica Residences Parang (4PH)` selects it. The request is posted as an ordinary form (`application/x-www-form-urlencoded`) with `form-name=site-visit`. On the refusal the form shows the error, stays on the page and keeps the name; on the acceptance it goes to `/thank-you/index.html`. The email app was not opened. Without JavaScript `novalidate` is off, so the browser checks the required fields.
 - **Looked at:** screenshots at 1280 and 390 wide.
-- **Not checked:** a real request through Netlify (it needs the deployed site and the steps in the dashboard, [deployment.md](deployment.md)); the other widths (320, 768, 1440 and wider); `story.mjs` with the status words in the communities panel; the contrast of the new status labels and the lime "Contact Us" links; Safari, Firefox and a real phone.
+- **Not checked:** a real request through Netlify (it needs the deployed site and the steps in the dashboard, [deployment.md](deployment.md)); the other widths (320, 768, 1440 and wider); `story.mjs` with the status words in the communities panel (checked later the same day, see the results above); the contrast of the new status labels and the lime "Contact Us" links; Safari, Firefox and a real phone.
 
 ### Results on 10 December 2026, after the pictures began to open on the screen
 

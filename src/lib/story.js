@@ -183,7 +183,7 @@ export function startStory(root, manifest, href) {
           pin: stage,
           start: () => `top top+=${navH()}`,
           end: () => `+=${pinPx()}`,
-          scrub: 0.5,
+          scrub: 1,          // the frames catch up with the scroll over a second, so a jump of the wheel glides
           anticipatePin: 1,
           invalidateOnRefresh: true,
           onToggle: self => html.classList.toggle('story-pin', self.isActive),

@@ -5,7 +5,7 @@
 param([string]$Root = (Split-Path -Parent $PSScriptRoot), [string]$Only = '')
 Add-Type -AssemblyName System.Drawing
 
-# Colour and light, for a picture that needs it. None needs it now: the earlier Home picture, client-photos\office\RHB-BG.jpg,
+# Colour and light, for a picture that needs it. None needs it now: the earlier Home picture, client-photos\office\RHB-BG.jpg (not the RHB-BG.png of 11 December),
 # took @(1.15, 0.99, 0.50, 0.015, 0.10) until 10 December 2026, when it went out of use. Works on the finished size.
 # lift: brightens the shadows, most near a quarter of full brightness and almost nothing in the highlights.
 # gamma: midtone power, below 1 brightens. vib: vibrance, dull colours gain most and strong ones (a deep sky) almost nothing.
@@ -112,16 +112,22 @@ Make 'real-photos\28_amica-residences-2_entrance.jpg'      @(0, 180, 2048, 1280)
 Make 'real-photos\27_amica-residences-2_signage.jpg'       @(0, 0, 2048, 1280)   1600 'hero-signage-1600.jpg'  64
 Make 'real-photos\27_amica-residences-2_signage.jpg'       @(0, 0, 2048, 1280)    960 'hero-signage-960.jpg'   78
 Make 'real-photos\41_house_interior-living-stairs.jpg'     @(0, 128, 2048, 1280) 1600 'hero-interior-1600.jpg' 78
+# the About band on Home: the sign of Amica Residences 2, from Amica-BG.png, supplied on 11 December 2026 for that band.
+# Its setting (trees, a white wall) is not the one in the photograph 27_amica-residences-2_signage.jpg, so the band does not call it
+# an actual photo. Whole, 16:9; its letters run from x 280 to 1522 and y 178 to 645 of 1672 x 941 (site.css, .pband--band)
+Make 'amica-residences-2\Amica-BG.png'                     $null                1600 'about-sign-1600.jpg'    72
+Make 'amica-residences-2\Amica-BG.png'                     $null                 960 'about-sign-960.jpg'     78
 Make 'real-photos\41_house_interior-living-stairs.jpg'     @(0, 128, 2048, 1280)  960 'hero-interior-960.jpg'  80
 
 # ---- Home hero: the front of the office building, 16:9, as supplied ---------------------------------
-# Supplied on 9 December 2026 as "Modern Rabino Office Building Facade.png" (client-photos\office). Already bright
-# and in colour, so no tone. Whether it is a photograph or a render is not confirmed (docs/open-items.md); the page carries no label.
-Make 'office\Modern Rabino Office Building Facade.png'     $null 1672 'hero-facade-1672.jpg' 76
-Make 'office\Modern Rabino Office Building Facade.png'     $null  960 'hero-facade-960.jpg'  80
+# Supplied on 11 December 2026 as RHB-BG.png (client-photos\office\RHB-BG.png): the front by day, under a blue sky,
+# with no cars. Already bright and in colour, so no tone; the page carries no label. It replaced the evening picture of
+# 9 December, "Modern Rabino Office Building Facade.png", which stays in client-photos\office.
+Make 'office\RHB-BG.png'     $null 1672 'hero-facade-1672.jpg' 76
+Make 'office\RHB-BG.png'     $null  960 'hero-facade-960.jpg'  80
 # for screens taller than 4:5 (phones, a tablet held upright), which show only the middle of the picture: the
-# middle 784 px, centred on the sign and the entrance (x 848), so a phone does not download the whole width
-Make 'office\Modern Rabino Office Building Facade.png'     @(456, 0, 784, 941) 784 'hero-facade-phone.jpg' 76
+# middle 784 px, centred on the sign, the screen above it and the entrance (x 835), so a phone does not download the whole width
+Make 'office\RHB-BG.png'     @(443, 0, 784, 941) 784 'hero-facade-phone.jpg' 76
 
 
 # ---- general real photographs ----------------------------------------------------------------

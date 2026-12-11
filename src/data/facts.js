@@ -55,7 +55,9 @@ export const PROJECTS = [
     title: 'Amica Residences Orion | Lots in Sabatan, Orion, Bataan',
     desc: 'Amica Residences Orion is a subdivision by Rabino Home Builders Corporation in Brgy. Sabatan, Orion, Bataan. See the site development plan and book a site visit.',
     intro: 'A subdivision by Rabino Home Builders Corporation in Barangay Sabatan, Orion, Bataan.',
-    card: { img: 'amica-orion-entrance-render.jpg', alt: '3D render of the entrance road and gate of Amica Residences Orion', tag: '3D render' },
+    // sign: its two signs reach close to both edges of the picture (the letters start about 48 px in from each side of
+    // 900), so wherever it is framed it is 16:9 and kept still: a 4:3 frame, or the slow zoom of a row, cuts letters.
+    card: { img: 'amica-orion-entrance-render.jpg', alt: '3D render of the entrance road and gate of Amica Residences Orion', sign: true },
     plan: { img: 'amica-orion-site-plan.jpg', alt: 'Site development plan of Amica Residences Orion, showing its lots, roads and open spaces' },
     more: null,
   },
@@ -87,7 +89,7 @@ export const PROJECTS = [
     intro: 'A subdivision under development by Rabino Home Builders Corporation in Barangay Parang, Bagac, Bataan, on land that looks toward the mountains.',
     card: { img: 'amica-parang-aerial.jpg', alt: 'Aerial photograph of coconut trees and a mountain at the Amica Residences Parang (4PH) site in Parang, Bagac', tag: 'Actual photo' },
     plan: { img: 'amica-parang-site-plan.jpg', alt: 'Site development plan of Amica Residences Parang (4PH), showing its lots and roads' },
-    more: { img: 'amica-parang-entrance-render.jpg', alt: '3D render of the entrance gate of Amica Residences Parang (4PH)', tag: '3D render', title: 'The planned entrance.', text: 'How the gate and guardhouse are designed to look. This picture is a 3D render from the developer, not a photograph.' },
+    more: { img: 'amica-parang-entrance-render.jpg', alt: '3D render of the entrance gate of Amica Residences Parang (4PH)', title: 'The planned entrance.', text: 'How the gate and guardhouse are designed to look. This picture is a 3D render from the developer, not a photograph.' },
   },
   {
     // Two Licenses to Sell, one for its open-market lots and one for its medium-cost lots, and one Certificate of

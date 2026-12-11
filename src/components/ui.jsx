@@ -27,7 +27,8 @@ export const Icon = {
 /* ---------- pictures ---------- */
 // A complete <img>: real width and height read from the file at build time, lazy unless eager.
 // pos: which part of the picture stays in view when its frame crops it (CSS object-position), such as '70% 50%'.
-export function Img({ file, alt, srcset, sizes, eager, cls, pos }) {
+// now: load it at once, without raising its priority (eager does both)
+export function Img({ file, alt, srcset, sizes, eager, now, cls, pos }) {
   const { asset } = useLinks();
   const wh = SIZES[file];
   if (!wh) throw new Error(`No size known for ${file}. Is it in public/assets/img?`);
@@ -39,7 +40,7 @@ export function Img({ file, alt, srcset, sizes, eager, cls, pos }) {
       width={wh[0]} height={wh[1]} alt={alt}
       role={alt === '' ? 'presentation' : undefined}
       fetchPriority={eager ? 'high' : undefined}
-      loading={eager ? undefined : 'lazy'}
+      loading={eager || now ? undefined : 'lazy'}
       decoding="async"
       className={cls}
       style={pos ? { objectPosition: pos } : undefined}

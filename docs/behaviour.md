@@ -66,7 +66,7 @@ Opens from the Menu button. It lists the subdivisions under Projects and the mod
 
 ### Home hero
 
-`src/components/Facade.jsx`. The front of the office building fills the first screen, running under the clear header. CSS only: the picture settles from slightly enlarged, the headline's words rise one by one, then the sentence, the buttons and the "From plan to building ↓" link come up. On a first visit this waits for the logo entrance to lift. Under reduced motion or `?nomotion`, none of it moves.
+`src/components/Facade.jsx`. The front of the office building fills the first screen, running under the clear header. One small script, `useSignClear`, measures where the headline starts and, where it would cover the office's sign, makes the picture shorter, or leaves it out on the smallest phones ([design-system.md](design-system.md), `.facade`); it runs again when the window changes size. The rest is CSS: the picture settles from slightly enlarged, the headline's words rise one by one, then the sentence, the buttons and the "From plan to building ↓" link come up. On a first visit this waits for the logo entrance to lift. Under reduced motion or `?nomotion`, none of it moves.
 
 ### Home: the building story
 
@@ -84,8 +84,12 @@ The headings of Projects, House Models, How to Buy, About and Contact, and the A
 
 - The photograph of a page's heading settles from 110% to its real size over 16 seconds after the page opens.
 - In browsers with scroll-driven animation, the photograph sinks a little as the page scrolls away from it. Other browsers show it still.
-- The photograph of the About band on Home does neither: it keeps still, so the sign in it is never cut.
+- The picture of the About band on Home does neither: it keeps still, so the sign in it is never cut.
 - With reduced motion, or `?nomotion`, the photographs do not move.
+
+### Home: the communities carousel
+
+`Communities` in `sections.jsx`. Every 5 seconds (`AUTO`) the next subdivision comes to the front, while the carousel is at least 40% on screen; the gold bar of the one in front fills over those seconds (CSS, `ccar-fill`). It waits, and starts the 5 seconds again afterwards, while the mouse is on the card in front, the details or the controls (not the rest of the stage, which is the width of the window), while keyboard focus is in it (focus shown, so a mouse click on an arrow does not hold it), during a drag, and while the tab is hidden. Any move, by itself or by the visitor, starts the 5 seconds again. The round pause button after the controls stops it until pressed again. While it turns by itself, the details' `aria-live` is off, so a screen reader is not interrupted every 5 seconds; it is polite again whenever it waits. With reduced motion or `?nomotion` it never turns by itself and the pause button is not drawn.
 
 ### Ticker
 
@@ -134,7 +138,7 @@ In `src/components/Footer.jsx`. Shows the fixed bar of Message, Call and Site vi
 
 - **It closes** with the X at the top right, Esc, a click or tap beside the picture, or, in Chrome on Android, the back button. The focus goes back to the picture it came from, and the page is where it was. A click on the picture itself leaves it open.
 - **Pictures make sets**: a model's plans, its photographs (the wide one first), its sample interiors. Within a set, the arrows, the left and right arrow keys and a sideways swipe go to the next picture or back, round and round. "2 of 5" shows where the visitor is, and screen readers hear it when it changes.
-- The picture is as large as the screen allows, never cropped and never larger than its file, with its label ("Floor plan", "Actual photo", "3D render", "Site plan") and, for a plan, its floor. It is the full file (`plan-<slug>-<floor>.webp`, not the `-800` one). The pictures either side of it load while it is looked at.
+- The picture is as large as the screen allows, never cropped and never larger than its file, with its label ("Floor plan", "Actual photo", "Site plan"; a render has none) and, for a plan, its floor. It is the full file (`plan-<slug>-<floor>.webp`, not the `-800` one). The pictures either side of it load while it is looked at.
 - While it is open, the page behind cannot be scrolled or reached: it is a modal `<dialog>`, so the keyboard stays inside it, the X first, then the arrows.
 - On a phone held upright, the picture goes from edge to edge and the arrows sit under it, either side of the label. On a phone on its side, the count, the label and the X share one bar at the top. Pinching zooms the picture as it zooms any page; while the page is zoomed in, a swipe moves around it and does not change the picture.
 - Each picture on the page is still a link to its own file, so a click with Ctrl or ⌘ held, or with the middle button, opens the file in a new tab.

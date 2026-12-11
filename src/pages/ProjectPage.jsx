@@ -1,5 +1,5 @@
 // One subdivision. Rendered once for each entry in PROJECTS.
-// The heading is a green band with the project's picture beside the text, and its facts on a white card.
+// The heading is a black band with the project's picture beside the text, and its facts on a white card.
 // A project with no photograph (its only picture is its site plan, or it has none yet) shows the card in the picture's
 // place. The site plan has a section of its own when there is one. Then the six house models where they are offered,
 // and the price section: the approved lines in place of prices and lots (the owner's word, 11 December 2026), the
@@ -20,7 +20,7 @@ export default function ProjectPage({ x }) {
   const planView = useViewer(x.plan ? [{ file: x.plan.img, alt: x.plan.alt, tag: 'Site plan' }] : [], `Site development plan of ${x.name}`);
   // the sections after the heading alternate white and mist, whichever of them this project has
   let n = 0;
-  const tone = () => (n++ % 2 ? 'section--mist' : '');
+  const tone = () => (n++ % 2 ? 'section--cream' : '');
   const glance = (
     <aside className={cx('glance on-light', photo && 'glance--below')} aria-labelledby="pp-h">
       <h2 id="pp-h">The project at a glance</h2>
@@ -46,9 +46,9 @@ export default function ProjectPage({ x }) {
             <Btn to={visitUrl(x.name)}>Book a site visit</Btn>
           </div>
           {photo ? (
-            <figure className="sband__pic">
-              <div className="frame frame--43"><Img file={x.card.img} srcset={x.card.srcset} alt={x.card.alt} sizes="(min-width: 900px) 46vw, 100vw" eager /></div>
-              <span className="tag">{x.card.tag}</span>
+            <figure className={x.card.sign ? 'sband__pic sband__pic--sign' : 'sband__pic'}>
+              <div className={x.card.sign ? 'frame frame--169 frame--still' : 'frame frame--43'}><Img file={x.card.img} srcset={x.card.srcset} alt={x.card.alt} sizes="(min-width: 900px) 46vw, 100vw" eager /></div>
+              {x.card.tag && <span className="tag">{x.card.tag}</span>}
             </figure>
           ) : glance}
         </div>
@@ -83,7 +83,7 @@ export default function ProjectPage({ x }) {
           <div className="container split split--flip">
             <R as="figure" kind="cover">
               <div className="frame frame--43"><Img file={x.more.img} srcset={x.more.srcset} pos={x.more.pos} alt={x.more.alt} sizes="(min-width: 900px) 50vw, 100vw" /></div>
-              <span className="tag">{x.more.tag}</span>
+              {x.more.tag && <span className="tag">{x.more.tag}</span>}
             </R>
             <div className="split__text">
               <p className="eyebrow">Pictures</p>

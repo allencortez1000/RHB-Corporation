@@ -30,6 +30,7 @@ Run these in the project root. Node.js 20.19 or newer is needed.
 | `public/assets/css/site.css` | Written by hand | Yes |
 | `public/assets/img/*` | `_build/make-images.ps1` and `_build/make-logo-cutout.ps1`; the floor plans (`plan-*.webp`) by `_build/make-plans.mjs` | No. Change the script and run it again |
 | `public/assets/walk/<slug>/*` | `_build/make-walk-frames.mjs`, from the walkthrough video | No. Run it again |
+| `public/rabino-scroll/desktop/*`, `mobile/*`, `poster-*` | `_build/building/render.mjs`, from the office building's floor plans ([build-story.md](build-story.md)) | No. Change `scene.js` and render again |
 | `public/assets/fonts/*` | Downloaded once | No |
 | `site/**` (pages, `assets/js/*`, copies of `public/`), `site/sitemap.xml`, `site/robots.txt` | `npm run build` | No. Emptied and rewritten on every build |
 | `src/data/img-sizes.json` (local only) | `npm run build` | No. Picture sizes read from the files |
@@ -87,12 +88,12 @@ Fields of one `PROJECTS` entry:
 | `slug` | Folder name and address: `projects/<slug>/` |
 | `name` | Display name |
 | `place` | The short form for the communities panel of the building story on Home: the barangay and town (`Sabatan, Orion`) |
-| `status` | The development status, a key of `STATUS`: `'rfo'` or `'dev'`. Shown as a label in its page's heading, on its card on Home and in the list on About, as a line on its row on Projects and in its facts list, and shortened to "RFO" or "Under development" in the communities panel |
+| `status` | The development status, a key of `STATUS`: `'rfo'` or `'dev'`. Shown as a label in its page's heading, on the carousel on Home and in the list on About, as a line on its row on Projects and in its facts list, and shortened to "RFO" or "Under development" in the communities panel |
 | `models` | `true` when the six house models are offered there: its page shows them under "Six models to choose from.", and every model's page lists it under "Offered in". `false` for Amica Residences Parang (4PH) |
 | `where`, `town` | Full location line, and the town alone (used in structured data) |
 | `dhsud` | Optional. `lts` and `cr`, the DHSUD License to Sell and Certificate of Registration numbers, shown on its row on Projects and on its page. `lts` is a list when there is more than one License to Sell: the label then reads "Licenses to Sell" and the numbers are joined by "and". Without `dhsud` the row says "Not posted yet" and its page says the numbers are not posted yet; both are listed in `KULANG.md` as waited for |
 | `title`, `desc`, `intro` | Browser title, search description, and the opening paragraph on its page |
-| `card` | The picture on its card on Home, on its row on Projects, and in the heading of its page: `img`, `alt`, `tag` (the label on the picture, such as "Actual photo" or "3D render"), and optionally `srcset`, a list of `[file, width]` pairs when the picture comes in more than one size. `plan: true` says the picture is a site plan and not a photograph. `null` when there is no picture yet |
+| `card` | The picture on its card on Home, on its row on Projects, and in the heading of its page: `img`, `alt`, `tag` (the label on the picture, such as "Actual photo"; left out for a render, which carries none), and optionally `srcset`, a list of `[file, width]` pairs when the picture comes in more than one size. `plan: true` says the picture is a site plan and not a photograph. `null` when there is no picture yet |
 | `plan` | The site development plan: `img`, `alt`. `null` when there is none yet: the plan section is left out, and `KULANG.md` lists it as waited for |
 | `more` | `null`, or one extra picture with text: `img`, `alt`, `tag`, `title`, `text`, and optionally `srcset` as in `card`, and `pos`, which part of the picture stays in view when its frame crops it (CSS `object-position`, such as `75% 50%`) |
 
@@ -143,7 +144,7 @@ Links come from `useLinks()` in `src/lib/links.jsx`: `page(p)` and `asset(p)` wo
 | `Plain.jsx` | Thank you, and the 404 page |
 | `Legal.jsx` | Privacy Policy and Terms of Use |
 
-Shared pieces in `components/sections.jsx`: `PhotoBand` draws the photograph heading of Projects, House Models, How to Buy, About and Contact, and the About band on Home ([design-system.md](design-system.md)). `ProjectCard` draws one project card on Home. `ProjectRow` draws one project row on Projects. `ModelTile` draws one house model as a tile, on House Models, under "The other models." on each model page, and under "Six models to choose from." on a subdivision page. `Status` draws a project's status as a small label. `AskLink` draws one of the approved lines from `ASK` as a link to the form, with the project or model already chosen when one is given. `Reach` lists the marketing department's phone, email and Messenger. `PriceAsk` is the price section of a subdivision page, a model page and How to Buy: the approved lines as wide lime links to the form, and beside them a card with the marketing department's channels and anything else the page passes in (the DHSUD numbers, on a subdivision page). `WalkIn` is the "Step inside" section that leads to a walkthrough. `Steps` draws the four buying steps. `Ticker` is the moving line under the Home hero.
+Shared pieces in `components/sections.jsx`: `PhotoBand` draws the photograph heading of Projects, House Models, How to Buy, About and Contact, and the About band on Home ([design-system.md](design-system.md)). `Communities` draws the panorama carousel of the subdivisions on Home. `ProjectRow` draws one project row on Projects. `ModelTile` draws one house model as a tile, on House Models, under "The other models." on each model page, and under "Six models to choose from." on a subdivision page. `Status` draws a project's status as a small label. `AskLink` draws one of the approved lines from `ASK` as a link to the form, with the project or model already chosen when one is given. `Reach` lists the marketing department's phone, email and Messenger. `PriceAsk` is the price section of a subdivision page, a model page and How to Buy: the approved lines as wide gold links to the form, and beside them a card with the marketing department's channels and anything else the page passes in (the DHSUD numbers, on a subdivision page). `WalkIn` is the "Step inside" section that leads to a walkthrough. `Steps` draws the four buying steps. `Ticker` is the moving line under the Home hero.
 
 ## The page list: `src/data/pages.js`
 
@@ -199,7 +200,7 @@ A browser therefore never pairs new pages with an old cached copy. The fingerpri
 
 A fact that is not known is never guessed. There are two ways to write it in a page, both in `src/components/ui.jsx`:
 
-- `<K what="what is missing" />` puts a visible box on the page: `[KULANG: what is missing]`, lime with a dashed dark green border (`.kulang` in the stylesheet). "Kulang" is Filipino for "missing". No page uses one now.
+- `<K what="what is missing" />` puts a visible box on the page: `[KULANG: what is missing]`, gold with a dashed black border (`.kulang` in the stylesheet). "Kulang" is Filipino for "missing". No page uses one now.
 - `<Pending what="what is waited for">…</Pending>` shows only what is inside it, words that promise nothing (such as "Not posted yet"), or nothing at all. It is for what the owner has decided to leave off the site until it comes: a photograph, a site plan, a licence number, a video. Since 11 December 2026 everything missing is written this way.
 
 Both record the item and the page it is on while the build renders. At the end of the build they are grouped into two tables in `KULANG.md`: "A. Mga placeholder na nakikita sa site" (shown on the site, from `K`) and "A.2 Hinihintay pa, hindi nakikita sa site" (waited for, not shown, from `Pending`), followed by the hand-written notes from `_build/kulang-notes.md`. Both files stay on the working computer. The summary line counts both, so nothing unfinished can reach launch unnoticed.

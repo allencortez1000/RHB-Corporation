@@ -13,7 +13,7 @@ export default function About() {
         <p className="lede">{F.name} is a property developer in Bataan, with its office in Orion. It sells lots in its subdivisions in Bagac and Orion and builds six house models.</p>
       </PhotoBand>
 
-      <section className="section section--mist" aria-labelledby="co-h">
+      <section className="section section--cream" aria-labelledby="co-h">
         <div className="container split split--even">
           <div className="split__text">
             <p className="eyebrow">The company</p>
@@ -54,7 +54,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section section--mist" aria-labelledby="office-h">
+      <section className="section section--cream" aria-labelledby="office-h">
         <div className="container split split--even">
           <div className="split__text">
             <p className="eyebrow">The office</p>

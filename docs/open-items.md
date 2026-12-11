@@ -17,7 +17,7 @@ The owner approved the "Website Update Requirements" on 11 December 2026. They w
 - **Where the house models are offered.** All six in every subdivision except Amica Residences Parang (4PH). Each model's page and the House Models table say that offered is not a promise of a unit ready now.
 - **House model specifications follow the architect's floor plans.** The Athena has three toilet and baths (its flyer said two), the Hera three and a powder room (its flyer said two and a powder room); the Melvin and the Karla list a service area. Lot areas are taken off. The floor plans are published, cut to the drawing of each floor alone, without the names, licence numbers and lot address on the architect's sheets.
 - **Walkthroughs.** The Melvin's stays. The other five are waited for, and nothing is shown in their place.
-- **Pictures kept.** The logo; the office building on Home, which the owner confirmed is a real photograph; the five photographs of the Joyce, confirmed as real photographs of a finished Joyce house and approved for the site. The subdivision pictures stay until the owner's new ones come.
+- **Pictures kept.** The logo; the office building on Home (since 11 December 2026 the picture by day, `RHB-BG.png`, supplied as the new background; the owner had confirmed the evening one before it is a real photograph); the five photographs of the Joyce, confirmed as real photographs of a finished Joyce house and approved for the site. The subdivision pictures stay until the owner's new ones come.
 - **The four buying steps** stay as they were.
 - **Site visit form.** Each request goes straight to `admin@rabinohomebuilders.estate`, without opening the visitor's email app. Done with Netlify Forms ([behaviour.md](behaviour.md)); the steps in the Netlify dashboard are still to do ([deployment.md](deployment.md)).
 - **Privacy Policy and Terms of Use** approved by the owner for publication, with "Last updated December 11, 2026". This is the owner's approval, not a lawyer's review: it does not certify legal or regulatory compliance.
@@ -52,15 +52,15 @@ Also waited for, and not counted there:
 
 Questions and steps for the owner:
 
-1. **The office's barangay.** Amica Residences 2 is now "Daan Pare", but the office's address still says "Daang Pare": in the footer, on About and Contact, in the structured data and in the Google Maps search. Its page also says it is in the same barangay as the office. Which spelling does the office's address take? Where to change it is in [content-guide.md](content-guide.md).
+1. **The office's barangay.** Amica Residences 2 is now "Daan Pare", but the office's address still says "Daang Pare": in the footer, on About and Contact, in the structured data and in the Google Maps search. Its page also says it is in the same barangay as the office. The building's own floor plans write it a third way, "Daang Pari", in their title block. Which spelling does the office's address take? Where to change it is in [content-guide.md](content-guide.md).
 2. **Checking requests on the server.** The requirements recommend a server-side form handler or mail service, with checking of the fields on the server, a verified sender and spam protection. Netlify Forms gives spam filtering and the hidden trap field, and sends the email from Netlify's own service. The fields are checked only in the visitor's browser, so a request that bypasses the page could arrive with empty or malformed fields. To decide: whether that is enough, or whether a small server function should check each request first.
 3. **The Netlify dashboard.** Form detection on, a new deploy, the email notification to `admin@rabinohomebuilders.estate`, and a real test that arrives ([deployment.md](deployment.md)). The staging site is `rabinohomebuilder.netlify.app`.
-4. **Release.** The owner's review of the staging site, then the word to publish on `rabinohomebuilders.estate`, after the launch checks.
+4. **One changed sentence of the Terms.** The "3D render" labels came off the pictures on 11 December 2026, after the owner had approved the Terms, so their sentence "Every picture on this website is labelled as an actual photo, a 3D render, or a site plan." was no longer true. It now reads "Pictures labelled “Actual photo” are photographs. Pictures without that label may be 3D renders, which show how something is designed to look and may differ from what is built." The owner should see it ([pages.md](pages.md)).
+5. **Release.** The owner's review of the staging site, then the word to publish on `rabinohomebuilders.estate`, after the launch checks.
 
 Smaller things to confirm when convenient:
 
 - Where the Melvin of the walkthrough stands, Amica Residences 2, is taken from the title of its video.
-- The sign on the building in the 3D animation on Home shows a red square with a white mark, not the three roofs and leaf of the logo ([build-story.md](build-story.md)). If the real sign carries the logo, the animation should too.
 - The look of the whole site was changed on 9 December 2026 to the direction called "Tanawin" ([design-system.md](design-system.md)). Two other directions, "Plano" and "Bloke", are kept as local mockups in `_design-directions/`, and the look before the change in `_backups/2026-12-09_1411_bago-tanawin/`.
 
 ## 4. Temporary solutions

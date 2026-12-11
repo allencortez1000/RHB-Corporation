@@ -20,7 +20,7 @@ const sizes = (process.argv.slice(2).length ? process.argv.slice(2) : ['1920x108
   .map(s => s.split('x').map(Number));
 // Where the finished building stands in the last frame, in frame pixels: [left, top, right, bottom].
 // The sign and the LED screen are inside it.
-const BUILDING = { desktop: [107, 185, 1493, 700], mobile: [0, 410, 720, 870] };
+const BUILDING = { desktop: [128, 130, 1460, 600], mobile: [0, 370, 720, 735] };
 
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const log = (...a) => console.log(...a);

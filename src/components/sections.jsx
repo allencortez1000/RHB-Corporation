@@ -1,12 +1,13 @@
-// Pieces shared between pages: the photograph band, the ticker, the project cards and rows, a project's status, the
+// Pieces shared between pages: the photograph band, the ticker, the communities on Home and the project rows, a project's status, the
 // house model tiles, the price section with the approved words and the marketing department's channels, the way into
 // a walkthrough, the four steps.
 import { useEffect, useRef, useState } from 'react';
-import { ASK, F, STATUS, STEPS, TICKER } from '../data/facts.js';
+import { ASK, F, PROJECTS, STATUS, STEPS, TICKER } from '../data/facts.js';
 import { cx, useLinks } from '../lib/links.jsx';
+import { revealClass, still, useReveal } from '../lib/reveal.js';
 import { Btn, Crumbs, Email, Go, Icon, Img, Pending, R, Ridge, RiseNow, Words, nos, srcsetOf } from './ui.jsx';
 
-// A photograph band: the photograph full bleed with the ridge line at its foot, and a green panel with the heading
+// A photograph band: the photograph full bleed with the ridge line at its foot, and a black panel with the heading
 // rising out of the ground into it. Used for the Home hero, the heading of most inner pages, and a band on Home.
 // pic = { file, alt, tag, srcset, sizes, pos }: pos is the CSS object-position, when the subject is not centred.
 // card is the content of the white card on the right. children follow the heading inside the panel.
@@ -19,7 +20,7 @@ export function PhotoBand({ pic, h: H = 'h1', id, anchor, title, crumbs, eyebrow
           <Img file={pic.file} alt={pic.alt} srcset={pic.srcset} sizes={pic.sizes || '100vw'} eager={eager} />
         </div>
         <Ridge />
-        <figcaption className="tag pband__tag">{pic.tag}</figcaption>
+        {pic.tag && <figcaption className="tag pband__tag">{pic.tag}</figcaption>}
       </figure>
       <div className="pband__row">
         <div className="pband__panel">
@@ -75,35 +76,154 @@ function ProjectPic({ x, sizes }) {
   }
   return (
     <>
-      <div className={cx('frame frame--43', x.card.plan && 'frame--plan')}>
+      <div className={cx('frame', x.card.sign ? 'frame--169 frame--still' : 'frame--43', x.card.plan && 'frame--plan')}>
         <Img file={x.card.img} srcset={x.card.srcset} alt={x.card.alt} sizes={sizes} />
       </div>
-      <span className="tag">{x.card.tag}</span>
+      {x.card.tag && <span className="tag">{x.card.tag}</span>}
     </>
   );
 }
 
-// A project card on Home: the picture, the name, the place and the status. The whole card is the link.
-export function ProjectCard({ x, i }) {
+// Our communities on Home: a panorama carousel. The five subdivisions stand on the inside of a ring seen from its
+// middle, so the one in front is the farthest and the others curve in towards the edges. Below the ring, the one in
+// front: its number, name, place and status, and the link to its page; then the arrows and a dot for each.
+// The cards stand round a ring seen from outside: the one in front is the nearest and the largest, and its details
+// come out from under it, in a panel like a drawer. The others curve away to both sides, dimmed. The ring has ten
+// places, each showing one of the five in turn, and every card moves along the ring, so going round never jumps. Turn
+// it with the arrows, the dots, the arrow keys, a drag or a swipe, or by clicking a card at the side; clicking the card
+// in front opens its page. The cards are pictures only, hidden from screen readers; the dots name every subdivision,
+// and the panel names the one in front. Pictures are 16:9, so no sign loses letters; a site plan is shown whole.
+// It also turns by itself, one community every AUTO ms, while it is on screen; the gold bar of the one in front fills
+// as the time runs. It waits while the pointer is on the card in front, the details or the controls, while the
+// keyboard is in it, during a drag, and while the tab is hidden; the pause button stops it until pressed again, and
+// while it turns, the details are not read out at every change. Not with reduced motion: there it only moves when asked.
+// See docs/design-system.md.
+const RING = 10;
+const AUTO = 5000;   // also the length of ccar-fill in site.css
+const wrap = (n, m) => ((n % m) + m) % m;
+const two = k => String(k).padStart(2, '0');
+
+export function Communities() {
   const { page } = useLinks();
+  const [pos, setPos] = useState(0);                // which place of the ring is in front; grows without end
+  const [drag, setDrag] = useState(0);              // places moved by a drag still under way, fractional
+  const drug = useRef(null);
+  const [ref, state] = useReveal();
+  const [auto, setAuto] = useState(false);          // it may turn by itself: known after the first paint
+  const [stopped, setStopped] = useState(false);    // the pause button
+  const [hold, setHold] = useState({ away: true }); // what makes it wait for now: over, focus, away (off screen), hidden
+  const wait = (k, v) => setHold(h => (h[k] === v ? h : { ...h, [k]: v }));
+  const n = PROJECTS.length, at = wrap(pos, n), x = PROJECTS[at];
+  const playing = auto && !stopped && !drag && !Object.values(hold).some(Boolean);
+  useEffect(() => { setAuto(!still() && 'IntersectionObserver' in window); }, []);
+  useEffect(() => {
+    const el = ref.current;
+    if (!auto || !el) return undefined;
+    const io = new IntersectionObserver(([e]) => wait('away', !e.isIntersecting), { threshold: 0.4 });
+    io.observe(el);
+    const vis = () => wait('hidden', document.hidden);
+    vis();
+    document.addEventListener('visibilitychange', vis);
+    return () => { io.disconnect(); document.removeEventListener('visibilitychange', vis); };
+  }, [auto, ref]);
+  // each move, by itself or by the visitor, starts the time again
+  useEffect(() => {
+    if (!playing) return undefined;
+    const t = setTimeout(() => setPos(q => q + 1), AUTO);
+    return () => clearTimeout(t);
+  }, [playing, pos]);
+  const go = to => setPos(p => p + to);
+  const show = k => setPos(p => { let d = wrap(k - wrap(p, n), n); if (d > n / 2) d -= n; return p + d; });
+
+  // a drag or a swipe: the ring follows the pointer, then settles on the nearest card. A drag is not a click.
+  const down = e => {
+    if (e.button !== 0 || e.target.closest('.ccar__info')) return;
+    const px = e.currentTarget.querySelector('.ccar__card')?.offsetWidth || 300;
+    drug.current = { x: e.clientX, px, moved: false };
+    const move = ev => {
+      const d = drug.current, dx = ev.clientX - d.x;
+      if (Math.abs(dx) > 6) d.moved = true;
+      if (d.moved) setDrag(dx / (d.px * 1.1));
+    };
+    const up = ev => {
+      removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up);
+      const d = drug.current, steps = Math.round((ev.clientX - d.x) / (d.px * 1.1));
+      setDrag(0);
+      if (d.moved) setPos(p => p - steps);
+      setTimeout(() => { if (drug.current === d) drug.current = null; }, 0);
+    };
+    addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  };
+  const key = e => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+  };
+  const p = pos - drag;
   return (
-    <R as="li" className="pcard" delay={i * 100}>
-      <figure className="pcard__media"><ProjectPic x={x} sizes="(min-width: 900px) 30vw, 100vw" /></figure>
-      <div className="pcard__body">
-        <h3 className="pcard__name">{x.name}</h3>
-        <p className="pcard__where"><Icon.pin />{x.where}</p>
-        <p className="pcard__status"><Status x={x} /></p>
-        <Go to={page('projects/' + x.slug)}>See {x.name}</Go>
+    <div ref={ref} data-reveal="ccar" className={cx('ccar', revealClass(state), playing && 'is-playing')} role="region" aria-roledescription="carousel" aria-label="Our communities" onKeyDown={key}
+      onPointerOver={e => { if (e.pointerType === 'mouse') wait('over', !!e.target.closest('.ccar__card.is-on, .ccar__info, .ccar__nav')); }}
+      onPointerLeave={e => { if (e.pointerType === 'mouse') wait('over', false); }}
+      onFocus={e => { if (e.target.matches(':focus-visible') && !e.target.closest('.ccar__play')) wait('focus', true); }}
+      onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget) || e.relatedTarget?.closest('.ccar__play')) wait('focus', false); }}>
+      <div className={cx('ccar__stage', drag && 'is-dragging')} onPointerDown={down}
+        onClickCapture={e => { if (drug.current?.moved) { e.preventDefault(); e.stopPropagation(); } }}>
+        <div className="ccar__ring">
+          {Array.from({ length: RING }, (_, j) => {
+            const d = wrap(j - p + RING / 2, RING) - RING / 2;   // where this place stands from the front, in places
+            const y = PROJECTS[wrap(j, n)];
+            const far = Math.abs(d);
+            return (
+              <a key={j} className={cx('ccar__card', far < 0.5 && 'is-on', far > 2.4 && 'is-off')} href={page('projects/' + y.slug)}
+                tabIndex={-1} aria-hidden="true" draggable={false}
+                style={{ '--d': d.toFixed(3), '--c': Math.max(0, 1 - far).toFixed(3), zIndex: 10 - Math.round(far) }}
+                onClick={e => { if (Math.round(d) !== 0) { e.preventDefault(); setPos(q => q + Math.round(d)); } }}>
+                {y.card
+                  ? <span className={cx('ccar__pic', y.card.plan && 'ccar__pic--plan')}><Img file={y.card.img} srcset={y.card.srcset} alt="" sizes="(min-width: 960px) 640px, 80vw" />{y.card.tag && <span className="tag">{y.card.tag}</span>}</span>
+                  : <span className="ccar__pic ccar__pic--none"><Pending what={`totoong larawan ng ${y.name}`}><span className="ccar__wait"><Icon.ridge /><span>Photographs to follow</span></span></Pending></span>}
+              </a>
+            );
+          })}
+        </div>
+        <div className="ccar__info" aria-live={playing ? 'off' : 'polite'}>
+          <div key={at} className="ccar__info-in">
+            <p className="ccar__tags" style={{ '--i': 0 }}>
+              <Status x={x} />
+              {x.dhsud && <span className="ccar__chip">DHSUD {Array.isArray(x.dhsud.lts) ? 'Licenses' : 'License'} to Sell</span>}
+              {x.models && <span className="ccar__chip">Six house models</span>}
+            </p>
+            <h3 className="ccar__name" style={{ '--i': 1 }}>{x.name}</h3>
+            <p className="ccar__where" style={{ '--i': 2 }}><Icon.pin />{x.where}</p>
+            <p className="ccar__go" style={{ '--i': 2 }}><Btn to={page('projects/' + x.slug)}>Explore community<span className="sr-only">: {x.name}</span></Btn></p>
+          </div>
+        </div>
       </div>
-    </R>
+      <div className="ccar__nav">
+        <div className="ccar__ctrl">
+          <button type="button" className="ccar__arrow ccar__arrow--prev" onClick={() => go(-1)} aria-label="Previous community"><Icon.arrow /></button>
+          <span className="ccar__n" aria-hidden="true">{two(at + 1)}</span>
+          <ul className="ccar__dots">
+            {PROJECTS.map((y, k) => (
+              <li key={y.slug}><button type="button" className={cx('ccar__dot', k === at && 'is-on')} onClick={() => show(k)} aria-current={k === at ? 'true' : undefined}><span className="sr-only">{y.name}</span></button></li>
+            ))}
+          </ul>
+          <span className="ccar__n" aria-hidden="true">{two(n)}</span>
+          <button type="button" className="ccar__arrow" onClick={() => go(1)} aria-label="Next community"><Icon.arrow /></button>
+        </div>
+        {auto && (
+          <button type="button" className="ccar__play" onClick={() => setStopped(s => !s)} aria-label={stopped ? 'Play the carousel' : 'Pause the carousel'}>
+            {stopped ? <Icon.play /> : <Icon.pause />}
+          </button>
+        )}
+      </div>
+    </div>
   );
 }
 
-// One project row on Projects: a picture with its label, and a green plate. The rows are the page's sections, so their names are h2.
+// One project row on Projects: a picture with its label, and a black plate. The rows are the page's sections, so their names are h2.
 export function ProjectRow({ x, i }) {
   const { page } = useLinks();
   return (
-    <article className={cx('prow', i % 2 && 'prow--flip')}>
+    <article className={cx('prow', i % 2 && 'prow--flip', x.card?.sign && 'prow--sign')}>
       <R as="figure" kind="cover" className="prow__media"><ProjectPic x={x} sizes="(min-width: 900px) 56vw, 100vw" /></R>
       <R className="prow__plate on-dark" delay={120}>
         <h2 className="prow__name">{x.name}</h2>
@@ -129,7 +249,6 @@ export function ModelTile({ m, i = 0, sizes, eager, h: H = 'h2' }) {
     <R as="li" className="mtile" delay={i * 90}>
       <a className="mtile__a" href={page('house-models/' + m.slug)}>
         <div className="mtile__pic"><Img file={m.render.file} srcset={srcsetOf(m.render)} sizes={sizes} alt="" pos={m.render.pos} eager={eager} /></div>
-        <span className="tag" aria-hidden="true">3D render</span>
         <div className="mtile__text">
           {m.isNew && <span className="mtile__new">New</span>}
           <H className="mtile__name">{m.name}</H>

@@ -32,7 +32,7 @@ export default function Footer({ p }) {
       <footer className="site-footer on-dark">
         {!p.formless && (
           <section className="foot-cta has-bg" id="book" aria-labelledby="foot-h">
-            <Bg file="footer-aerial.jpg" tint="green" mobile="bagac-land-aerial.jpg" />
+            <Bg file="footer-aerial.jpg" tint="dark" mobile="bagac-land-aerial.jpg" />
             <div className="container foot-cta__grid">
               <div className="foot-cta__text">
                 <p className="eyebrow">Site visits</p>

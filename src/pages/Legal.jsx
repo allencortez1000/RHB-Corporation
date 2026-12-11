@@ -55,7 +55,7 @@ export function Terms() {
       <h2>Prices and availability</h2>
       <p>Prices, payment terms, discounts and the lots available can change without notice. Confirm them with our office before you reserve.</p>
       <h2>Pictures and plans</h2>
-      <p>Every picture on this website is labelled as an actual photo, a 3D render, or a site plan. A 3D render shows how something is designed to look and may differ from what is built. Site plans are shown as published by the developer and may be revised.</p>
+      <p>Pictures labelled “Actual photo” are photographs. Pictures without that label may be 3D renders, which show how something is designed to look and may differ from what is built. Site plans are shown as published by the developer and may be revised.</p>
       <h2>Licences</h2>
       <p>The licence and registration numbers of each project are shown on its page once confirmed. Ask our office to see the documents.</p>
       <h2>Links to other sites</h2>

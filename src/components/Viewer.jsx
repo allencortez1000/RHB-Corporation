@@ -86,7 +86,7 @@ export function useViewer(list, name) {
               <button type="button" className="viewer__go viewer__go--next" onClick={() => go(1)} aria-label="Next picture"><Icon.arrow /></button>
             </>
           )}
-          <p className="viewer__cap"><span className="tag">{it.tag}</span>{it.caption && <span>{it.caption}</span>}</p>
+          {(it.tag || it.caption) && <p className="viewer__cap">{it.tag && <span className="tag">{it.tag}</span>}{it.caption && <span>{it.caption}</span>}</p>}
         </>
       )}
     </dialog>

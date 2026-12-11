@@ -29,10 +29,10 @@ The content follows the owner's approved update requirements of 11 December 2026
 ## On every page
 
 - **Logo entrance.** On the first page of a visit, the logo draws itself on a covering screen, then flies into the header. See [behaviour.md](behaviour.md).
-- **Header.** The logo, cut out with nothing behind it but a soft white glow along its outline, on the left. From 960 pixels wide: Projects (with a dropdown of the five subdivisions), House Models (with a dropdown of the six models), How to Buy and About on a green pill, and a red "Book a site visit" button. Below 960: a green Menu button that opens a full-screen green menu, which lists the models under House Models, with Messenger and Call buttons at its foot. The header is clear at the top of the page, so the first photograph runs under it, and turns white once the page scrolls. It slides away while scrolling down and returns when scrolling up.
-- **Heading of most pages.** Projects, House Models, How to Buy, About and Contact open the way Home does: a photograph across the full width, the ridge line of the hills at its foot, and a green panel rising into it with the breadcrumb, the heading and the introduction. Some add a white card on the right. See [design-system.md](design-system.md).
+- **Header.** The logo, cut out with nothing behind it but a soft white glow along its outline, on the left. From 960 pixels wide: Projects (with a dropdown of the five subdivisions), House Models (with a dropdown of the six models), How to Buy and About on a black pill, and a gold "Book a site visit" button. Below 960: a black Menu button that opens a full-screen black menu, which lists the models under House Models, with Messenger and Call buttons at its foot. The header is clear at the top of the page, so the first photograph runs under it, and turns white once the page scrolls. It slides away while scrolling down and returns when scrolling up.
+- **Heading of most pages.** Projects, House Models, How to Buy, About and Contact open the way Home does: a photograph across the full width, the ridge line of the hills at its foot, and a black panel rising into it with the breadcrumb, the heading and the introduction. Some add a white card on the right. See [design-system.md](design-system.md).
 - **Footer.** The footer is the page's closing call to action:
-  1. A photograph under a flat green tint, with the heading "Come see it for yourself." arriving word by word, "Call our marketing department" with the phone number and a Messenger link on the left, and a short "Book a site visit" form on a white card on the right (name, mobile number, what you would like to see, consent).
+  1. A photograph under a flat black tint, with the heading "Come see it for yourself." arriving word by word, "Call our marketing department" with the phone number and a Messenger link on the left, and a short "Book a site visit" form on a white card on the right (name, mobile number, what you would like to see, consent).
   2. Four columns: Projects, Company, Visit (address, Google Maps link, office hours), Reach us (phone, with "Marketing Department" under it, email, Messenger).
   3. A legal line: copyright, Privacy Policy, Terms of Use, and the tagline.
 
@@ -47,30 +47,30 @@ Title: "Rabino Home Builders Corporation | Property Developer in Bataan"
 
 1. **Hero.** The front of the office building fills the first screen, under the clear header. On it, in white at the lower left: the headline "Turning dreams into possibilities.", a one-sentence introduction, and the buttons "Book a site visit" and "View projects"; on desktop, "From plan to building ↓" at the lower right leads to the story.
 2. **The building story.** A 3D animation of the same building, labelled "3D animation", that plays as the page scrolls: the floor plan, walls only, draws itself, the walls rise, the materials appear, and it ends on the front of the building ([build-story.md](build-story.md)). Six panels on the way, words straight on the animation: (1) "From plan to building. Every building starts as a plan."; (2) "Since 2014. Built on solid ground." with a link down to the About band; (3) the three numbers 2014, 2020 and 158, counting up; (4) "Our communities": the five subdivisions with their place and their status ("RFO" or "Under development"), each a link to its page, and a link down to the projects; (5) "Four steps, in order." with the four step titles; (6) "Come see it for yourself." with a button down to the form in the footer. Still versions show the finished building with panel 1 only.
-3. **Ticker.** One moving line of project names and places on green.
-4. **Facts band.** A photograph of palms under a lime tint with three numbers that count up: 2014 (started as a single proprietorship), 2020 (became a corporation), 158 (employees).
-5. **Projects, "Our communities."** On green, five cards, one per subdivision, three to a row: a picture with its label, the name, the place, its status label ("Ready for Occupancy (RFO)" or "Under Development"), and a link. Amica North Residences has no picture yet, so its card shows "Photographs to follow" under the ridge mark in the picture's place. "See all projects" follows.
-6. **House models, "Six house models."** Two 3D renders, the Athena (tall) and the Hera (wide), and the six models as a list, each a link to its page with its floor area, bedrooms and bathrooms, then "See the house models".
-7. **About band.** A full-width photograph of the Amica Residences 2 sign, the whole sign in view, with a green panel rising into its lower edge: "About the company", "In business since 2014.", a short paragraph, and a link to About.
-8. **How to buy, "Four steps, in order."** The four steps in green circles, joined by a dashed path that draws itself as they enter the screen, and a link to How to Buy.
+3. **Ticker.** One moving line of project names and places on black.
+4. **Facts band.** A photograph of palms under an ivory tint (the photograph in black and white) with three numbers, each under a gold rule, that count up: 2014 (started as a single proprietorship), 2020 (became a corporation), 158 (employees).
+5. **Projects, "Our communities."** On black, the heading centred, then a panorama carousel of the five subdivisions: their pictures round a ring, the one in front the largest, the others curving away to both sides. Under the card in front, its details: its status label ("Ready for Occupancy (RFO)" or "Under Development"), "DHSUD License to Sell" and "Six house models" where they are true, the name, the place, and "Explore community". Arrows and a bar of five turn it; so do a drag, a swipe, the arrow keys and a click on a card at the side. It also turns by itself every 5 seconds while it is on screen, waiting while the pointer or the keyboard is on it, and has a pause button. Amica North Residences has no picture yet, so its card shows "Photographs to follow" under the ridge mark. "See all projects" follows.
+6. **House models, "Six house models."** The six models as a list, each a link to its page with its floor area, bedrooms and bathrooms, then "See the house models". Beside the list, one square 3D render: the model the pointer (or the keyboard) is on, rising over the last one. It starts on the Melvin.
+7. **About band.** A full-width picture of the Amica Residences 2 sign (`Amica-BG.png`, supplied 11 December 2026), the whole sign in view, with no label, with a black panel rising into its lower edge: "About the company", "In business since 2014.", a short paragraph, and a link to About.
+8. **How to buy, "Four steps, in order."** The four steps in black circles, joined by a dashed path that draws itself as they enter the screen, and a link to How to Buy.
 
 ## Projects
 
 Title: "Projects in Bagac and Orion, Bataan | Rabino Home Builders"
 
 1. **Heading.** A photograph of the entrance of Amica Residences 2, its gate and sign, "Subdivisions in Bagac and Orion." with the introduction "Three in Bagac and two in Orion, each with its own page.", and a white card with a facts list: the number of subdivisions (counted from `PROJECTS`), the towns, the developer.
-2. **Five rows**, one per subdivision, alternating sides: a picture with its label, and a green plate with the name, place, status, lot types and lot sizes (each the approved "Contact Us for …" line, a link to the form with that subdivision chosen), and the DHSUD License to Sell number (two for Amica North Residences). Amica Residences Parang (4PH)'s License to Sell reads "Not posted yet". Amica North Residences has no picture yet: its row shows "Photographs to follow" in the picture's place.
+2. **Five rows**, one per subdivision, alternating sides: a picture with its label, and a black plate with the name, place, status, lot types and lot sizes (each the approved "Contact Us for …" line, a link to the form with that subdivision chosen), and the DHSUD License to Sell number (two for Amica North Residences). Amica Residences Parang (4PH)'s License to Sell reads "Not posted yet". Amica North Residences has no picture yet: its row shows "Photographs to follow" in the picture's place.
 
 ## A subdivision page
 
 One page per entry in `PROJECTS`, all from `src/pages/ProjectPage.jsx`.
 
-1. **Heading.** On green: place, name, its status label, an introduction, and "Book a site visit". The button opens the Contact form with this subdivision already chosen. Beside the text, the project's picture with its label.
+1. **Heading.** On black: place, name, its status label, an introduction, and "Book a site visit". The button opens the Contact form with this subdivision already chosen. Beside the text, the project's picture with its label.
 2. **The project at a glance.** A white card over the heading's lower edge: location, status, and three lines that are the approved words as links to the form with this subdivision chosen: lot types ("Contact Us for Available Lot Types"), lot sizes ("Contact Us for Available Lot Sizes"), and price and terms ("Contact Us for Pricing and Payment Terms"). When the project has no photograph (its only picture is its site plan, or it has no picture yet), this card stands beside the text in the picture's place instead.
 3. **Site development plan, "Where the lots are."** Only when there is a plan: the plan as published by the developer, with its lots and its roads. The plan, and the link beside it, open it on the whole screen. A project without a plan shows nothing in its place.
 4. **Pictures.** Only when the project has an extra picture with text.
 5. **House models, "Six models to choose from."** Only where the six house models are offered (`models: true`, every subdivision but Amica Residences Parang (4PH)): a sentence that all six are offered there and that the marketing department says which units are available now, the six tiles (six in a row from 1100 pixels wide), and "Compare the house models".
-6. **Price and terms, "Ask our marketing department."** A sentence that lot availability, prices and payment terms are handled by the marketing department, the wide lime link "Contact Us for Pricing and Payment Terms", and a card headed "Marketing Department" with the phone, email and Messenger, then "Licences and registration": the DHSUD License to Sell and Certificate of Registration numbers and the note "Issued by DHSUD Region 3." Amica Residences Parang (4PH)'s card says instead that its numbers are not posted yet.
+6. **Price and terms, "Ask our marketing department."** A sentence that lot availability, prices and payment terms are handled by the marketing department, the wide gold link "Contact Us for Pricing and Payment Terms", and a card headed "Marketing Department" with the phone, email and Messenger, then "Licences and registration": the DHSUD License to Sell and Certificate of Registration numbers and the note "Issued by DHSUD Region 3." Amica Residences Parang (4PH)'s card says instead that its numbers are not posted yet.
 
 The sections after the heading alternate white and pale grey, in the order they come.
 
@@ -78,7 +78,7 @@ How the five differ today:
 
 | | Status | Picture in the heading | Site plan | Extra picture | Six house models |
 |---|---|---|---|---|---|
-| Amica Residences Orion | Ready for Occupancy (RFO) | The entrance, labelled "3D render" | Yes | None | Yes |
+| Amica Residences Orion | Ready for Occupancy (RFO) | The entrance, a 3D render, with no label | Yes | None | Yes |
 | Amica Residences 2 | Ready for Occupancy (RFO) | Its gate and sign, labelled "Actual photo" | Waited for, not shown | "At the entrance.", a photograph of its sign | Yes |
 | Amica Residences Parang (4PH) | Under Development | Aerial photograph of the land, labelled "Actual photo" | Yes | "The planned entrance.", a 3D render | No |
 | Amica North Residences | Ready for Occupancy (RFO) | None, so the facts card stands in its place | Waited for, not shown | None | Yes |
@@ -90,7 +90,7 @@ Amica Residences Parang (4PH) was called Amica Residences Bataan until 11 Decemb
 
 Title: "House Models from 51.6 to 206 sqm | Rabino Home Builders"
 
-1. **Heading, "Six houses to choose from."** On green, with no photograph: the breadcrumb, a sentence from the smallest model to the largest, "Book a site visit", and six square tiles, three to a row on wide screens. Each tile is the model's 3D render with its name, floor area, bedrooms and bathrooms, and the whole tile is a link to its page. The Hera's tile says "New".
+1. **Heading, "Six houses to choose from."** On black, with no photograph: the breadcrumb, a sentence from the smallest model to the largest, "Book a site visit", and six square tiles, three to a row on wide screens. Each tile is the model's 3D render with its name, floor area, bedrooms and bathrooms, and the whole tile is a link to its page. The Hera's tile says "New".
 2. **"Step inside the Melvin."** A still of a bedroom from the walkthrough, labelled "Virtual walkthrough", with a red circle and an arrow on it (not a play button: the walkthrough is not a video), a sentence saying the furniture is virtual staging, and "Start the walkthrough".
 3. **Compare, "Side by side."** The six in a table: floor area, storeys ("One", "Two", or "Two and a roof deck", counted from the floor plans), bedrooms and bathrooms. On a narrow screen it scrolls sideways and the names stay in view. A note says the rooms and storeys are as the architect's floor plans give them, and names the four subdivisions where all six are offered, with a word to ask the marketing department which units are available now. Under it, "Contact Us for Pricing and Payment Terms" as a link to the form.
 
@@ -98,13 +98,13 @@ Title: "House Models from 51.6 to 206 sqm | Rabino Home Builders"
 
 One page per entry in `MODELS`, all from `src/pages/ModelPage.jsx`. Title: "<Name> House Model: <floor area> sqm, <bedrooms> Bedrooms | Rabino Home Builders".
 
-1. **Heading.** On green: the breadcrumb, "House model" ("New house model" for the Hera), the name, an introduction, "Price and terms" with the approved line "Contact Us for Pricing and Payment Terms" as a link to the form, "Ask about <Name>", which opens the form with that model chosen, and, for the Melvin, "Walk through it". Beside the text, the developer's render, whole, labelled "3D render". Below, four figures that count up: floor area, storeys (labelled "Storey", "Storeys" or "Storeys and a roof deck"), bedrooms, bathrooms.
+1. **Heading.** On black: the breadcrumb, "House model" ("New house model" for the Hera), the name, an introduction, "Price and terms" with the approved line "Contact Us for Pricing and Payment Terms" as a link to the form, "Ask about <Name>", which opens the form with that model chosen, and, for the Melvin, "Walk through it". Beside the text, the developer's render, whole, labelled "3D render". Below, four figures that count up: floor area, storeys (labelled "Storey", "Storeys" or "Storeys and a roof deck"), bedrooms, bathrooms.
 2. **The house, "What it includes."** "Offered in": the four subdivisions where the six models are offered, each a link (not Amica Residences Parang (4PH)); the floors of the plan ("Single storey", or "Ground floor, second floor and roof deck"), a link down to the plans; a note that a model offered in a project is not a promise of a unit ready now, and to ask the marketing department which units are available; and what the house includes, as the floor plans give it.
 3. **The floor plans.** The architect's plan of each floor, with every room and its measurements in millimetres, labelled "Floor plan". The Melvin's one plan stands beside the heading "Room by room."; the others have two or three plans side by side under "Floor by floor.", each named under it. Each plan draws itself from the top as it scrolls into view, and opens on the whole screen, where arrows go from floor to floor.
 4. **Melvin only, "Step inside the Melvin."** As on House Models.
 5. **Joyce only, the finished house, "Outside and in."** A wide photograph of the carport side beside the heading, then four photographs: the front, the living area twice, the hallway. All labelled "Actual photo". Each opens on the whole screen, where arrows go through all five.
-6. **Price and terms, "Ask our marketing department."** A sentence that prices, payment terms, reservation fees and which units are available now are handled by the marketing department, two wide lime links, "Contact Us for Pricing and Payment Terms" and "Contact Us for Reservation Fees", each opening the form with this model chosen, and a card headed "Marketing Department" with the phone, email and Messenger.
-7. **Joyce only, sample interiors, "Ideas for the rooms."** Four pictures, each labelled "3D render", with a sentence saying they are renders and not photographs. Each opens on the whole screen.
+6. **Price and terms, "Ask our marketing department."** A sentence that prices, payment terms, reservation fees and which units are available now are handled by the marketing department, two wide gold links, "Contact Us for Pricing and Payment Terms" and "Contact Us for Reservation Fees", each opening the form with this model chosen, and a card headed "Marketing Department" with the phone, email and Messenger.
+7. **Joyce only, sample interiors, "Ideas for the rooms."** Four 3D renders, with no label on them, and a sentence saying they are renders and not photographs. Each opens on the whole screen.
 8. **"The other models."** The other five as tiles, then "All house models".
 
 The sections after the heading alternate white and pale grey, in the order they come.
@@ -137,7 +137,7 @@ Title: "How to Buy a Lot or House | Rabino Home Builders Corporation"
 
 1. **Heading.** A photograph of the living area and stairs inside a finished house, "Four steps, in order.", an introduction, and "Book a site visit".
 2. **The four steps, "From visit to keys."** Visit the site, reserve, pay the down payment, pay the balance monthly. Kept as they were, at the owner's word.
-3. **Price and terms, "Ask our marketing department."** A sentence that prices, payment terms, reservation fees and the lots available are handled by the marketing department, and to ask them which financing applies and what to bring; the two wide lime links, "Contact Us for Pricing and Payment Terms" and "Contact Us for Reservation Fees"; and the marketing department's card with the phone, email and Messenger.
+3. **Price and terms, "Ask our marketing department."** A sentence that prices, payment terms, reservation fees and the lots available are handled by the marketing department, and to ask them which financing applies and what to bring; the two wide gold links, "Contact Us for Pricing and Payment Terms" and "Contact Us for Reservation Fees"; and the marketing department's card with the phone, email and Messenger.
 
 The sample computation, the list of financing per model and the questions ("Asked often.") were taken off on 11 December 2026. The questions are deferred: a chatbot is planned to answer them later, outside this update.
 
@@ -172,10 +172,10 @@ Titles: "Privacy Policy | Rabino Home Builders Corporation" and "Terms of Use | 
 
 From 900 pixels wide, the heading stays on the left while the text scrolls on the right. The Privacy Policy follows the Data Privacy Act of 2012: what is collected, why, who sees it, how long it is kept, the visitor's rights, and how to reach the company. The Terms of Use cover: information only, prices and availability, pictures and plans, licences, links to other sites, ownership, governing law, and contact.
 
-The owner approved both texts for publication on 11 December 2026. That is the owner's approval, not a lawyer's review. Both read "Last updated December 11, 2026". The Privacy Policy's "How it reaches us" says that a request goes through the website host, Netlify, to the office's inbox. Both are linked from the footer of every page, and the Privacy Policy also from the consent line of both forms.
+The owner approved both texts for publication on 11 December 2026. That is the owner's approval, not a lawyer's review. One sentence of the Terms changed after it, the same day, when the "3D render" labels came off the pictures: under "Pictures and plans", "Every picture on this website is labelled as an actual photo, a 3D render, or a site plan." became "Pictures labelled “Actual photo” are photographs. Pictures without that label may be 3D renders, …", so that it stays true. The owner has not yet seen the new sentence. Both read "Last updated December 11, 2026". The Privacy Policy's "How it reaches us" says that a request goes through the website host, Netlify, to the office's inbox. Both are linked from the footer of every page, and the Privacy Policy also from the consent line of both forms.
 
 ## Page not found
 
 Title: "Page Not Found | Rabino Home Builders Corporation"
 
-A short message, a large "404" on a green card with the ridge line at its foot, and three links: View projects, How to buy, Contact the office.
+A short message, a large "404" on a black card with the ridge line at its foot, and three links: View projects, How to buy, Contact the office.

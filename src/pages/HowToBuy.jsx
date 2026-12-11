@@ -16,7 +16,7 @@ export default function HowToBuy() {
         <Btn to={visitUrl()}>Book a site visit</Btn>
       </PhotoBand>
 
-      <section className="section section--mist" aria-labelledby="steps-h">
+      <section className="section section--cream" aria-labelledby="steps-h">
         <div className="container">
           <header className="section__head"><p className="eyebrow">The steps</p><Words as="h2" id="steps-h" text="From visit to keys." /></header>
           <Steps />

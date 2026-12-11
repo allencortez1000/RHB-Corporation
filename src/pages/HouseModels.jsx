@@ -44,7 +44,7 @@ export default function HouseModels() {
 
       {walk && <WalkIn m={walk} place={PROJECTS.find(x => x.slug === walk.where)} />}
 
-      <section className={walk ? 'section section--mist' : 'section'} aria-labelledby="side-h">
+      <section className={walk ? 'section section--cream' : 'section'} aria-labelledby="side-h">
         <div className="container">
           <header className="section__head">
             <p className="eyebrow">Compare</p>

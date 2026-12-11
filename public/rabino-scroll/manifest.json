@@ -1,7 +1,7 @@
 {
   "name": "Rabino Home Builders - from plan to building",
   "backgroundColor": "#E4E4DF",
-  "progressNote": "Chapter ranges are scroll progress 0..1 across the scrub range (scrub.start -> scrub.end frames). The scroll draws every frame from 0: the plan, walls only, then the building. Frames 0-97 (desktop) and 0-62 (mobile) and the plan posters have had the plan's lettering and details taken out, leaving the walls (docs/build-story.md).",
+  "progressNote": "Chapter ranges are scroll progress 0..1 across the scrub range (scrub.start -> scrub.end frames). The frames are rendered from the office building's as-built floor plans by _build/building/render.mjs, which reads the counts, sizes and chapter ranges from this file: change a range, render again (docs/build-story.md).",
   "sequences": {
     "desktop": {
       "path": "/rabino-scroll/desktop/{index}.webp",
@@ -14,7 +14,7 @@
         "start": 0,
         "end": 419
       },
-      "pinLength": "680%",
+      "pinLength": "800%",
       "posters": {
         "plan": "/rabino-scroll/poster-desktop-plan.webp",
         "end": "/rabino-scroll/poster-desktop-end.webp"
@@ -87,7 +87,7 @@
         "start": 0,
         "end": 239
       },
-      "pinLength": "570%",
+      "pinLength": "670%",
       "posters": {
         "plan": "/rabino-scroll/poster-mobile-plan.webp",
         "end": "/rabino-scroll/poster-mobile-end.webp"

@@ -60,7 +60,7 @@ ${HEAD_SCRIPT}
 <link rel="stylesheet" href="${r(a.css)}">
 <link rel="icon" type="image/png" sizes="32x32" href="${r('assets/img/favicon-32.png')}">
 <link rel="apple-touch-icon" href="${r('assets/img/favicon-180.png')}">
-<meta name="theme-color" content="#123D2B">
+<meta name="theme-color" content="#141414">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(F.name)}">
 <meta property="og:locale" content="en_PH">
