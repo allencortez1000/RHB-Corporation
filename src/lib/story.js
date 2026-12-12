@@ -28,7 +28,6 @@ export function startStory(root, manifest, href) {
   const panels = new Map([...root.querySelectorAll('.story__panel')].map(el => [el.dataset.ch, el]));
   const hint = root.querySelector('.story__hint');
   const dots = [...root.querySelectorAll('.story__rail li')];
-  const counters = [...root.querySelectorAll('[data-count]')];
   const desktop = matchMedia(DESKTOP_QUERY);
 
   let layout = desktop.matches ? 'desktop' : 'mobile';
@@ -42,7 +41,7 @@ export function startStory(root, manifest, href) {
   let moved = scrollY > 2;   // the visitor has started to scroll (or the page opened part-way down)
   let loaded = false;        // the page's load event has passed
   let dead = false;
-  let raf = 0, countRaf = 0;
+  let raf = 0;
   let st = null, gsapCtx = null, ST = null;
   const undo = [];
   const on = (t, type, fn, opt) => { t.addEventListener(type, fn, opt); undo.push(() => t.removeEventListener(type, fn, opt)); };
@@ -80,18 +79,6 @@ export function startStory(root, manifest, href) {
   fit();
 
   /* ---------- panels, hint, rail ---------- */
-  function countUp() {
-    cancelAnimationFrame(countRaf);
-    counters.forEach(el => { el.textContent = '0'; });
-    const t0 = performance.now(), dur = 900;
-    const tick = now => {
-      const k = Math.min(1, (now - t0) / dur), e = 1 - (1 - k) ** 3;
-      counters.forEach(el => { el.textContent = String(Math.round(Number(el.dataset.count) * e)); });
-      if (k < 1 && !dead) countRaf = requestAnimationFrame(tick);
-    };
-    countRaf = requestAnimationFrame(tick);
-  }
-
   function update(q) {
     p = q;
     target = scrubFrame(p);
@@ -107,7 +94,6 @@ export function startStory(root, manifest, href) {
       if (el.classList.contains('is-on') === show && el.inert === !show) return;
       el.classList.toggle('is-on', show);
       el.inert = !show;
-      if (show && c.id === 'numbers') countUp();
     });
     dots.forEach((d, i) => d.classList.toggle('is-on', i === active));
     const h = clamp01(1 - p / HINT_UNTIL);
@@ -132,7 +118,6 @@ export function startStory(root, manifest, href) {
   const intent = () => { moved = true; load(); };
   for (const type of ['wheel', 'touchstart', 'keydown', 'scroll']) on(window, type, intent, { passive: true, once: true });
 
-  counters.forEach(el => { el.textContent = '0'; });
   update(0);
 
   // after the page has loaded, so nothing here competes with the first paint
@@ -201,7 +186,6 @@ export function startStory(root, manifest, href) {
     undo.forEach(f => f());
     ro.disconnect();
     cancelAnimationFrame(raf);
-    cancelAnimationFrame(countRaf);
     if (loader) loader.stop();
     if (gsapCtx) gsapCtx.revert();
     html.classList.remove('story-pin');

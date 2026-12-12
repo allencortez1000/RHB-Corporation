@@ -92,6 +92,21 @@ node ../_build/qa/contrast.mjs index.html 1440x900 .facts
 3. **The form**, at phone width, on the Contact page: arriving with `?about=` selects the right choice; it prints what Netlify Forms will read in the form (its `name`, `method`, `action`, `data-netlify`, the honeypot and the hidden `form-name`); sending it empty shows the three messages and moves focus to the first field; a bad email is caught. Then a good submission. Netlify is not there on the local server, so the script plays its answer (Playwright's `page.route` on the POST to `/thank-you/`) and reads the request itself: first a refusal (404), where the form must say so, stay on the page and keep what was typed; then an acceptance (200), where the Thank you page must open. It also watches for a `mailto:` request: the email app must never open.
 4. **The form without JavaScript**: the browser's own checks stay on (`novalidate` is off) and the form posts to Netlify by itself.
 
+### Results on 12 December 2026, after "Sitio Nag-ilog", "Ongoing Development", the numbers taken off, and the vision and mission
+
+In Chrome on Windows, on the local server (port 5174 that day: another program held 5173).
+
+- Build: 22 pages, no title or description too long (the Parang (4PH) title and description were shortened to fit).
+- After the owner's final word on the addresses: all 35 "Nag-ilog" on the 22 built pages read "Sitio Nag-ilog" and belong to Amica Residences Parang (4PH) (its page, the menu on every page, the building story, the ticker, Projects, About, the Contact picture's caption); none to D’Landsource Ville, which reads "Brgy. Parang, Bagac, Bataan". No "Under Development" and no "three numbers" left on any page.
+- About lists Parang (4PH), Amica North and D’Landsource Ville as "Ongoing Development"; the story's communities panel says "Ongoing development" for the three.
+- Home has no facts band; the story's panels are intro, since2014, communities, steps, visit, and scrolling through it raises no error at 1440 and 390.
+- The vision and mission section, screenshot at 1440 and 390: side by side on desktop, one under the other on a phone.
+- After the start became August 2020: no "2014" or "proprietorship" on any built page (only the story chapter's internal name, `since2014`, in an attribute). The About timeline and the About band screenshot at 1440 and 390, no errors; contrast on About, nothing below the limit, lowest 6.02 ("August" in gold ink on ivory).
+- `checks.mjs`: 1,946 internal references on 22 pages, none broken; all 22 pages ok.
+- After the full address went into the story's communities panel and the ticker: at 360 by 740 the longer list first pushed "Explore communities" off the panel (contrast 1:1, a fail). On phones the name now takes the whole width and the status follows the address. `story.mjs` at 1920 by 1080, 1440 by 900, 1280 by 720, 768 by 1024, 390 by 844 and 360 by 740: every frame as wanted, every panel AA (lowest 4.83, "Ongoing development" at 360), the last panel clear of the building. The ticker shows the five names with their full addresses, and its hidden sentence reads them in full; no errors at 1440 and 390. `checks.mjs` again: none broken, 22 ok.
+- After the owner's final word on the addresses (Parang (4PH) in Sitio Nag-ilog, D’Landsource Ville in Brgy. Parang): all 35 "Sitio Nag-ilog" on the built pages belong to Amica Residences Parang (4PH), none to D’Landsource Ville.
+- After the "Actual photo" and "3D animation" labels came off: neither is on any of the 22 built pages; the labels left are "Floor plan" (13), "Site plan" (6) and "Virtual walkthrough" (2). The Terms read "Some pictures on this site are 3D renders, which show how something is designed to look and may differ from what is built." `story.mjs` at the six sizes: every frame as wanted, no fail, the communities panel now at the same height as the other top panels. `checks.mjs`: none broken.
+
 ### Results on 11 December 2026, after the About band's new picture and the carousel that turns by itself
 
 In Chrome on Windows, on the local server.

@@ -47,7 +47,7 @@ export function Ticker() {
   const items = TICKER.map((t, i) => <li key={i} className={i % 2 ? 'is-outline' : undefined}><Icon.ridge /><span>{t}</span></li>);
   return (
     <section ref={ref} className={cx('ticker on-dark', paused && 'is-paused')} aria-label="Projects and places">
-      <p className="sr-only">Amica Residences Orion in Sabatan, Orion. Amica Residences 2 in Daan Pare, Orion. Amica Residences Parang (4PH) in Parang, Bagac. Amica North Residences in Atilano Ricardo, Bagac. D’Landsource Ville in Nag-ilog, Bagac. Six house models. In business since 2014.</p>
+      <p className="sr-only">{PROJECTS.map(x => `${x.name} in ${x.where}. `).join('')}Six house models. In business since August 2020.</p>
       {/* --n sets the time of one pass, so the line keeps its speed when words are added */}
       <div className="ticker__track" aria-hidden="true" style={{ '--n': TICKER.length }}><ul>{items}</ul><ul>{items}</ul></div>
     </section>

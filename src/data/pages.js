@@ -71,7 +71,7 @@ export const PAGES = [
     path: 'about/index.html', module: 'src/pages/About.jsx', load: () => import('../pages/About.jsx').then(m => m.default),
     section: 'about', crumbs: [['About', 'about']],
     title: 'About Rabino Home Builders Corporation | Orion, Bataan',
-    desc: 'Rabino Home Builders Corporation began in 2014 as a single proprietorship, became a corporation in 2020 and has 158 employees. Office in Orion, Bataan.',
+    desc: 'Rabino Home Builders Corporation started in August 2020 and has 158 employees. Its office is the RHBC Corporate Building in Orion, Bataan.',
   },
   {
     path: 'contact/index.html', module: 'src/pages/Contact.jsx', load: () => import('../pages/Contact.jsx').then(m => m.default),

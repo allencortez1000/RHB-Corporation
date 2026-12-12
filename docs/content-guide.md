@@ -49,22 +49,22 @@ Most of it is in `F` in `src/data/facts.js`. A few copies are written out elsewh
 
 The office's barangay is written "Daang Pare", as in its address. Amica Residences 2's is written "Daan Pare", at the owner's word of 11 December 2026. Whether the office's address should follow is an open question ([open-items.md](open-items.md)). If the owner settles it, change `F.street`, `Street`, `F.maps` and the description of Contact in `PAGES` together.
 
-## Change the company facts (2014, 2020, 158 employees)
+## Change the company facts (started August 2020, 158 employees)
 
-These are repeated, because each place words them differently. Search `src/` for the number and change every hit:
+The company's start is given as August 2020 (since 12 December 2026; the 2014 single proprietorship is no longer told). These are repeated, because each place words them differently. Search `src/` for the number and change every hit:
 
-- `NUMBERS` in `facts.js`, which feeds the facts band on Home and the numbers chapter of the building story
 - the About band in `Home.jsx`
 - the heading and the timeline in `About.jsx`
 - the description of the About page in `PAGES`
 - `foundingDate` and `numberOfEmployees` in `schema()` in `src/lib/seo.js`
-- "Since 2014" in `TICKER`, and the hidden sentence in `Ticker` (`sections.jsx`)
+- "Since August 2020" in `TICKER`, and the hidden sentence in `Ticker` (`sections.jsx`)
+- the panel "Since August 2020" of the building story (`since2014` in `BuildStory.jsx`; the chapter keeps its old name in the manifest)
 
 ## Edit a subdivision
 
 Change its entry in `PROJECTS`. The fields are described in [architecture.md](architecture.md). One entry feeds its own page, its line in the communities panel of the building story on Home, its card on Home, its row on Projects, the menu, the phone menu, the footer, the form's list of choices, the About page, the "Offered in" list of every house model (when `models` is `true`), the note under "Side by side." on House Models, and the sitemap.
 
-- **Status**: `status` is `'rfo'` ("Ready for Occupancy (RFO)") or `'dev'` ("Under Development"), the words in `STATUS` in `facts.js`. Use only the status the owner has given. The communities panel on Home shortens them to "RFO" and "Under development" (`BuildStory.jsx`).
+- **Status**: `status` is `'rfo'` ("Ready for Occupancy (RFO)") or `'dev'` ("Ongoing Development"), the words in `STATUS` in `facts.js`. Use only the status the owner has given. The communities panel on Home shortens them to "RFO" and "Under development" (`BuildStory.jsx`).
 - **House models offered there**: `models: true` shows the six models on its page and lists it under "Offered in" on every model's page. Amica Residences Parang (4PH) has `models: false`, at the owner's word.
 - **Prices, lot types and lot sizes** are never entered. Its page and its row on Projects show the approved lines from `ASK` by themselves.
 
@@ -73,7 +73,7 @@ Change its entry in `PROJECTS`. The fields are described in [architecture.md](ar
 As Amica Residences Bataan became Amica Residences Parang (4PH) on 11 December 2026:
 
 1. Change `slug`, `name`, `title`, `desc`, `intro` and the `alt` of each of its pictures in its entry in `PROJECTS`.
-2. Change its name and place in `TICKER` and in the hidden sentence in `Ticker` (`src/components/sections.jsx`), and in any picture's alt text that names it elsewhere (search `src/` for the old name; the Contact heading's photograph is one).
+2. `TICKER` and the hidden sentence in `Ticker` (`src/components/sections.jsx`) are built from `PROJECTS`, so they follow by themselves. Change the name in any picture's alt text that names it elsewhere (search `src/` for the old name; the Contact heading's photograph is one).
 3. In `netlify.toml`, add a `301` redirect from the old address to the new one, so old links and search results still arrive.
 4. If its pictures carry the old name in their file names, rename them in `public/assets/img/`, in the output names of their `Make` lines in `_build/make-images.ps1` ([images.md](images.md)), and in the entry. The originals under `client-photos/` keep their names.
 5. Rebuild. Search `site/` and `public/` for the old name and the old slug: there should be none. Outside them, only the redirect in `netlify.toml` and a code comment in `facts.js` still hold them.
@@ -81,9 +81,9 @@ As Amica Residences Bataan became Amica Residences Parang (4PH) on 11 December 2
 ## Add a subdivision
 
 1. If it has pictures, add lines to `_build/make-images.ps1` and run it ([images.md](images.md)). Pictures are not required: set `card` and `plan` to `null`. Its card and row then show "Photographs to follow", its page leaves the plan out, and `KULANG.md` lists both as waited for.
-2. Add an entry to `PROJECTS`, including the short `place` for the communities panel of the building story on Home, its `status` and `models`. Leave out `dhsud` until the numbers are confirmed: the pages then say "Not posted yet". The fields are in [architecture.md](architecture.md). The panel holds five places at 1280 by 720 and at 360 by 740: with a sixth, check that panel at 1440 by 900, 1280 by 720 and phone width (`_build/qa/story.mjs`).
+2. Add an entry to `PROJECTS`, including its full address in `where` (the one address used everywhere: the pages, the communities panel of the building story on Home, the ticker), its `status` and `models`. Leave out `dhsud` until the numbers are confirmed: the pages then say "Not posted yet". The fields are in [architecture.md](architecture.md). The panel holds five places at 1280 by 720 and at 360 by 740: with a sixth, check that panel at 1440 by 900, 1280 by 720 and phone width (`_build/qa/story.mjs`).
 3. Change the one sentence that states the count by town: "Three in Bagac and two in Orion, each with its own page." in `ProjectsIndex.jsx`. The "Subdivisions" line beside it counts `PROJECTS` by itself. Home, About, the menu and the description of the Projects page in `PAGES` name the towns but no number, so they need no change.
-4. Add its name and place to `TICKER`, and to the hidden sentence in `Ticker` (`src/components/sections.jsx`) that screen readers hear in its place. The ticker's speed follows the number of items by itself.
+4. The ticker and its hidden sentence pick up the new subdivision from `PROJECTS` by themselves, and its speed follows the number of items.
 5. If it is in a town other than Bagac or Orion, also change the places where the towns are named: the Home hero paragraph in `Facade.jsx`, the lede of the projects section in `Home.jsx`, the opening of `About.jsx` and the lede above its list, the title and "Towns" line in `ProjectsIndex.jsx`, the titles and descriptions in `PAGES`, and `description` and `areaServed` in `schema()`.
 6. Rebuild and check Home, Projects, the new page, About, the menu at desktop and phone widths, and the footer. The cards on Home and the list on About are three to a row on wide screens.
 
@@ -143,7 +143,7 @@ The page at `house-models/<slug>/walkthrough/` is not a video player: the video 
 
 - `STEPS`: `[title, text]` pairs. Shown on Home and on How to Buy. The layout is built for four. The owner asked on 11 December 2026 for the four steps to stay as they are.
 - `ASK`: the approved lines in place of prices, terms, reservation fees and lots. Change them only when the owner approves new words. `STATUS`: the words for the two development statuses.
-- `TICKER`: plain names and places. Odd items are drawn solid and even items in outline, so keep the pattern name, place, name, place. Keep the hidden sentence in `Ticker` (`src/components/sections.jsx`) in step.
+- `TICKER`: each subdivision's name, then its full address (`where`), taken from `PROJECTS`; then "Six house models" and "Since August 2020". Odd items are drawn solid and even items in outline, so keep the pattern name, address, name, address. The hidden sentence in `Ticker` (`src/components/sections.jsx`) is built from `PROJECTS` too.
 
 There are no questions on the site. The questions on How to Buy, and their structured data, were taken off on 11 December 2026: the owner deferred them, and a chatbot is planned to answer questions later. Do not add them back unless the owner asks.
 
@@ -170,7 +170,7 @@ For a large design change, make one change at a time and save a copy first. The 
 
 ## Replace or add a picture
 
-See [images.md](images.md). In short: put the original in `client-photos/`, add or change a `Make` line in `_build/make-images.ps1`, run the script, then use the new file name in the page with `<Img file="…" alt="…" />`, real alt text and the right label ("Actual photo", "3D render", "Virtual walkthrough" or "Site plan").
+See [images.md](images.md). In short: put the original in `client-photos/`, add or change a `Make` line in `_build/make-images.ps1`, run the script, then use the new file name in the page with `<Img file="…" alt="…" />`, real alt text, and a label only for a plan or a walkthrough still ("Floor plan", "Site plan", "Virtual walkthrough"); photographs and renders carry none since 12 December 2026.
 
 ## Edit the legal pages
 

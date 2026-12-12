@@ -38,7 +38,7 @@ Defined once as CSS variables at the top of the stylesheet.
 | `--gold` | `#C6A46B` | Champagne gold, the accent: buttons, icons, link underlines, the approved "Contact Us" links, the "Ready for Occupancy" label, markers, the rules over the numbers on Home, focus rings on black |
 | `--gold-ink` | `#6D5836` | The gold dark enough for text on white and ivory: small labels over headings |
 | `--gold-light` | `#DCC69E` | Light gold: small text on black (labels over headings in dark bands), thin rules on black (`--line-on-dark`), the fill that slides across a button |
-| `--cream` | `#F5F1EA` | Warm ivory: the ground of alternate sections, light cards, the tint of the facts band and the steps on Home |
+| `--cream` | `#F5F1EA` | Warm ivory: the ground of alternate sections, light cards, the tint of the steps on Home |
 | `--cta`, `--cta-fg`, `--cta-fill` | gold, black, light gold | Buttons: a gold pill with black words, and the light gold fill that slides across it under the pointer |
 | `--ink` | `#141414` | Text on light grounds |
 | `--soft` | `#5F5A53` | Secondary text on light grounds |
@@ -137,11 +137,11 @@ Class names, grouped by where they are used. The context classes come first, bec
 | `.cta-row` | A row of buttons that wraps |
 | `.go` | A bold link with an arrow and a gold underline, used under cards and sections |
 | `.link` | A link inside text: a gold underline that rises into a highlight |
-| `.tag` | The white label on a picture that says what it is: "Actual photo", "Virtual walkthrough" (a still from a walkthrough video), "Site plan", and "Floor plan", which is black. Renders carry none since 11 December 2026 |
+| `.tag` | The white label on a picture that says what it is: "Virtual walkthrough" (a still from a walkthrough video), "Site plan", and "Floor plan", which is black. Renders carry none since 11 December 2026; photographs ("Actual photo") and the building story ("3D animation") none since 12 December 2026 |
 | `.kulang` | A visible placeholder (`K`). No page shows one now |
 | `.frame--still` | A picture whose lettering reaches its edges (`sign: true` on a project's card in `facts.js`, now the Amica Residences Orion render): 16:9, no zoom and no drift. Its row on Projects (`.prow--sign`) keeps the plate beside the picture instead of over it, and on its subdivision page (`.sband__pic--sign`) the label goes to the top, away from the signs |
 | `.frame` | A rounded box that crops a picture to a ratio: `--43`, `--34`, `--1610`, `--169`. `--plan` shows a whole site plan on white. `--none` is the empty frame of a project with no picture yet, holding `.frame__wait` in the middle: the ridge mark, faint, over "Photographs to follow" |
-| `.status` | A project's development status as a small pill (`Status` in `sections.jsx`): `--rfo`, "Ready for Occupancy (RFO)", on gold; `--dev`, "Under Development", outlined in the text colour (white on black) |
+| `.status` | A project's development status as a small pill (`Status` in `sections.jsx`): `--rfo`, "Ready for Occupancy (RFO)", on gold; `--dev`, "Ongoing Development", outlined in the text colour (white on black) |
 | `.ridge` | The ridge line of the hills, drawn by the `Ridge` component |
 
 **Site chrome**
@@ -157,7 +157,7 @@ Built by the `PhotoBand` component in `src/components/sections.jsx`:
 ├─ figure.pband__pic    the photograph, full width, under the header
 │  ├─ .pband__img img   moves: settles from slightly enlarged, sinks as the page scrolls (not in .pband--band)
 │  ├─ .ridge            the hills at its foot
-│  └─ .pband__tag       "Actual photo"
+│  └─ .pband__tag       a label, if the picture has one (none since 12 December 2026)
 └─ .pband__row
    ├─ .pband__panel     the black panel with the breadcrumb, heading and text; rises into the photograph
    └─ .pband__card      optional white card on the right (.on-light)
@@ -178,7 +178,7 @@ A band shows only a strip of its photograph: the panel covers the foot of that s
 | Class | What it is |
 |---|---|
 | `.ticker` | The moving line of names, on black |
-| `.facts`, `.fact` | The band of three large numbers, each under a gold rule: a photograph of palms, in black and white, under an ivory tint |
+| `.vm` | About, "Vision and mission": on black, the two side by side from 900 px, each under a 3 px gold rule, a gold eyebrow ("Vision", "Mission"), the first sentence large (`.vm__lead`, 700, 22 to 30 px), the rest in ivory; the mission's commitments as a list with gold dots (`.vm__list`) |
 | `.ccar` | "Our communities." on Home (`Communities` in `sections.jsx`): a panorama carousel on black, the full width of the window, fading out at both sides. The cards stand round a ring seen from outside: the one in front is the nearest and the largest (18% larger again), with a thin gold edge; the others curve away to both sides, dimmed, and are pictures only. Pictures are 16:9, so no sign loses letters; a site plan is shown whole, on white. Under the card in front, its details, straight on the black with no box and no outlines, lined up with its edges: its status pill, "DHSUD License to Sell" and "Six house models" where they are true, the name, the place, and "Explore community". Below, the arrows, and a bar of five where the one in front fills with gold, between "01" and "05", and a small round pause button just to their right (under them on a phone). Turned by the arrows, the bar, the arrow keys, a drag or a swipe, or a click on a card at the side. It also turns by itself, one community every 5 seconds (`AUTO` in `sections.jsx`), while it is at least 40% on screen; the gold bar of the one in front fills over those 5 seconds. It waits while the mouse is on the card in front, the details or the controls, while keyboard focus is in it, during a drag and while the tab is hidden, then starts the 5 seconds again; the pause button stops it until pressed again ("Pause the carousel" / "Play the carousel"). While it turns by itself the details are not announced at every change (`aria-live` off). With reduced motion it does not turn by itself and has no pause button. The size of a card follows the height of the window as well as its width, so the heading, the card in front, its details and the arrows fit on one screen from about 860 px tall. On a phone the cards at the side only peek in, and the button is full width |
 | `.model`, `.mlist`, `.mstage` | "Six house models.": the models as a list, each row a link with its floor area, bedrooms and bathrooms, and beside it one square picture (`.mstage`), the render of the model the pointer or the keyboard is on, cropped at the same point as its tile on House Models (`pos` in `models.js`). The row it shows is marked like a row under the pointer: white, with a gold edge on the left. The first model shows until another is pointed at, and the last one pointed at stays. On phones the picture stands above the heading and shows the first model. All six renders load once the section is within half a screen, so none is missing when it is pointed at |
 | `.steps`, `.step` | The four steps in black circles, joined by a dashed path |
@@ -233,7 +233,7 @@ Built by the `Bg` component (`<Bg file="…" tint="…" />` in `src/components/u
 
 | Tint | Colour and strength | Used behind |
 |---|---|---|
-| `cream` | Ivory at 90% | The facts band and the steps on Home |
+| `cream` | Ivory at 90% | The steps on Home |
 | `dark` | Obsidian black at 88% | The footer's call to action |
 
 A different picture can be given for phones with the `mobile` option. Inner pages below their heading are mostly plain on purpose: tables and forms are easier to read on a plain ground.
@@ -249,7 +249,7 @@ Motion is calm and mostly happens once. Nothing is hidden for good if the motion
 | First photograph | Settles from 110% to its real size over 16 seconds, and sinks a little as the page scrolls away from it | Every page that opens on a photograph band |
 | Ticker | One line moving left on a 48-second loop. Pauses under the pointer and off screen | Home |
 | Reveals | See below | Every page |
-| Numbers | Count up to their value in under a second | Facts band, the heading of each house model, About |
+| Numbers | Count up to their value in under a second | The heading of each house model, About |
 | Step path | The dashed path between the steps draws itself | Home, How to Buy |
 | Drifting photographs | Pictures behind sections and in project rows move a few percent with the scroll. The About band's photograph on Home keeps still, so its sign is never cut | Browsers that support scroll-driven animation. Others show the pictures still |
 | Picture viewer | The picture settles in from 96% of its size and fades in, over 0.45 seconds | A plan or a photograph opened on the screen |
@@ -281,4 +281,4 @@ Use `cover`, not `wipe`, for pictures. `wipe` hides the element itself, and a br
 - Pictures with meaning have alt text that describes them. Decorative pictures, and the ridge line, are hidden from screen readers.
 - Form errors are written in words, tied to their field, and announced.
 - With JavaScript off, every page still shows all of its content. Reveal styles only hide things when the page has the `js` class, which a small script in the `<head>` adds.
-- Renders carry no label on the picture (asked for on 11 December 2026); a photograph still says "Actual photo". A render's alt text begins "3D render of", and where the words around renders speak of them (the Joyce's sample interiors) they still say they are renders.
+- Renders carry no label on the picture (asked for on 11 December 2026), and neither do photographs nor the building story since 12 December 2026. A render's alt text begins "3D render of", and where the words around renders speak of them (the Joyce's sample interiors) they still say they are renders.

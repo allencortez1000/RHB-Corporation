@@ -11,7 +11,7 @@ export default function HowToBuy() {
   return (
     <>
       <PhotoBand id="buy-h" crumbs={[['How to Buy', 'how-to-buy']]} title="Four steps, in order." eager
-        pic={{ file: 'hero-interior-1600.jpg', srcset: [['hero-interior-960.jpg', 960], ['hero-interior-1600.jpg', 1600]], alt: 'The living area and stairs inside a finished house', tag: 'Actual photo' }}>
+        pic={{ file: 'hero-interior-1600.jpg', srcset: [['hero-interior-960.jpg', 960], ['hero-interior-1600.jpg', 1600]], alt: 'The living area and stairs inside a finished house' }}>
         <p className="lede">Buying a lot or a house from {F.name} follows the same four steps. Start with a visit, so you see the place before you decide.</p>
         <Btn to={visitUrl()}>Book a site visit</Btn>
       </PhotoBand>

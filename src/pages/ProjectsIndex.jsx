@@ -14,7 +14,7 @@ export default function ProjectsIndex() {
   return (
     <>
       <PhotoBand id="projects-h" crumbs={[['Projects', 'projects']]} title="Subdivisions in Bagac and Orion." eager card={facts}
-        pic={{ file: 'hero-entrance-1600.jpg', srcset: [['hero-entrance-960.jpg', 960], ['hero-entrance-1600.jpg', 1600]], pos: '50% 60%', alt: 'The entrance of Amica Residences 2: the gate, and the steel letters of its sign among planting', tag: 'Actual photo' }}>
+        pic={{ file: 'hero-entrance-1600.jpg', srcset: [['hero-entrance-960.jpg', 960], ['hero-entrance-1600.jpg', 1600]], pos: '50% 60%', alt: 'The entrance of Amica Residences 2: the gate, and the steel letters of its sign among planting' }}>
         <p className="lede">Three in Bagac and two in Orion, each with its own page.</p>
       </PhotoBand>
       <section className="section" aria-label="The subdivisions">

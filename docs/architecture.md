@@ -69,11 +69,10 @@ _build/build.mjs       the build itself
 | `TODAY` | The date written as `lastmod` in the sitemap. A fixed text: change it by hand when the content changes |
 | `F` | The company: `name`, `tagline`, `street`, `town`, `province`, `zip`, `phone` (as shown), `tel` (as dialled), `phoneTo` (whom the number rings: "Marketing Department"), `email`, `hours` (as shown), `open` (the same hours for the structured data), `fb`, `messenger`, `maps` |
 | `ASK` | The approved lines in place of prices, terms, reservation fees and lots: `price`, `sizes`, `types`, `reservation`. Each shows as a link to the site visit form |
-| `STATUS` | The words for a project's development status: `rfo` "Ready for Occupancy (RFO)", `dev` "Under Development" |
+| `STATUS` | The words for a project's development status: `rfo` "Ready for Occupancy (RFO)", `dev` "Ongoing Development" ("Under Development" until 12 December 2026) |
 | `PROJECTS` | One entry per subdivision. See below |
-| `NUMBERS` | The company in three numbers, with their labels: the facts band on Home and the building story |
 | `STEPS` | The four buying steps |
-| `TICKER` | The words in the moving line under the building story on Home |
+| `TICKER` | The words in the moving line under the building story on Home: built from `PROJECTS` (each name, then its full `where`), then "Six house models" and "Since August 2020" |
 | `NAV` | The four main menu items |
 | `OUTLINE` | The logo's traced outlines, read from `_build/logo-outline.json` |
 
@@ -87,13 +86,12 @@ Fields of one `PROJECTS` entry:
 |---|---|
 | `slug` | Folder name and address: `projects/<slug>/` |
 | `name` | Display name |
-| `place` | The short form for the communities panel of the building story on Home: the barangay and town (`Sabatan, Orion`) |
 | `status` | The development status, a key of `STATUS`: `'rfo'` or `'dev'`. Shown as a label in its page's heading, on the carousel on Home and in the list on About, as a line on its row on Projects and in its facts list, and shortened to "RFO" or "Under development" in the communities panel |
 | `models` | `true` when the six house models are offered there: its page shows them under "Six models to choose from.", and every model's page lists it under "Offered in". `false` for Amica Residences Parang (4PH) |
 | `where`, `town` | Full location line, and the town alone (used in structured data) |
 | `dhsud` | Optional. `lts` and `cr`, the DHSUD License to Sell and Certificate of Registration numbers, shown on its row on Projects and on its page. `lts` is a list when there is more than one License to Sell: the label then reads "Licenses to Sell" and the numbers are joined by "and". Without `dhsud` the row says "Not posted yet" and its page says the numbers are not posted yet; both are listed in `KULANG.md` as waited for |
 | `title`, `desc`, `intro` | Browser title, search description, and the opening paragraph on its page |
-| `card` | The picture on its card on Home, on its row on Projects, and in the heading of its page: `img`, `alt`, `tag` (the label on the picture, such as "Actual photo"; left out for a render, which carries none), and optionally `srcset`, a list of `[file, width]` pairs when the picture comes in more than one size. `plan: true` says the picture is a site plan and not a photograph. `null` when there is no picture yet |
+| `card` | The picture on its card on Home, on its row on Projects, and in the heading of its page: `img`, `alt`, `tag` (a label on the picture; none of the five has one since "Actual photo" was taken off on 12 December 2026), and optionally `srcset`, a list of `[file, width]` pairs when the picture comes in more than one size. `plan: true` says the picture is a site plan and not a photograph. `null` when there is no picture yet |
 | `plan` | The site development plan: `img`, `alt`. `null` when there is none yet: the plan section is left out, and `KULANG.md` lists it as waited for |
 | `more` | `null`, or one extra picture with text: `img`, `alt`, `tag`, `title`, `text`, and optionally `srcset` as in `card`, and `pos`, which part of the picture stays in view when its frame crops it (CSS `object-position`, such as `75% 50%`) |
 

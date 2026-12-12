@@ -37,9 +37,10 @@ export const ASK = {
 };
 
 // A project's development status, as the owner gave it.
-export const STATUS = { rfo: 'Ready for Occupancy (RFO)', dev: 'Under Development' };
+// dev was "Under Development" until 12 December 2026, when it became "Ongoing Development".
+export const STATUS = { rfo: 'Ready for Occupancy (RFO)', dev: 'Ongoing Development' };
 
-// place is the short form on the Home hero's story. status is a key of STATUS.
+// status is a key of STATUS.
 // models: the six house models are offered there (all but Amica Residences Parang (4PH)). Offered is not a promise
 // of a unit ready now: the pages send the visitor to marketing for what is available.
 // dhsud: the License to Sell and Certificate of Registration numbers, both issued by DHSUD Region 3, read from the
@@ -49,7 +50,7 @@ export const STATUS = { rfo: 'Ready for Occupancy (RFO)', dev: 'Under Developmen
 // card is null when there is no picture, plan when there is no site plan. Both are waited for, not guessed.
 export const PROJECTS = [
   {
-    slug: 'amica-residences-orion', name: 'Amica Residences Orion', place: 'Sabatan, Orion', status: 'rfo', models: true,
+    slug: 'amica-residences-orion', name: 'Amica Residences Orion', status: 'rfo', models: true,
     where: 'Brgy. Sabatan, Orion, Bataan', town: 'Orion',
     dhsud: { lts: '0001407', cr: '0001365' },
     title: 'Amica Residences Orion | Lots in Sabatan, Orion, Bataan',
@@ -68,47 +69,50 @@ export const PROJECTS = [
     // its own: in a short band, or beside the plate of its row on Projects, it loses letters. So the view with the gate
     // is its card, and the photo of the bands at the top of Projects and About. The close-up is also the About band on
     // Home, which is made as tall as its letters need. pos centres the sign's letters in the 4:3 frame of the close-up.
-    slug: 'amica-residences-2', name: 'Amica Residences 2', place: 'Daan Pare, Orion', status: 'rfo', models: true,
+    slug: 'amica-residences-2', name: 'Amica Residences 2', status: 'rfo', models: true,
     where: 'Brgy. Daan Pare, Orion, Bataan', town: 'Orion',
     dhsud: { lts: '0001406', cr: '0001364' },
     title: 'Amica Residences 2 | Lots in Daan Pare, Orion, Bataan',
     desc: 'Amica Residences 2 is a subdivision by Rabino Home Builders Corporation in Brgy. Daan Pare, Orion, Bataan. See its DHSUD licence and book a site visit.',
     intro: 'A subdivision by Rabino Home Builders Corporation in Barangay Daan Pare, Orion, Bataan, the same barangay as the company’s office.',
-    card: { img: 'hero-entrance-1600.jpg', srcset: [['hero-entrance-960.jpg', 960], ['hero-entrance-1600.jpg', 1600]], alt: 'The entrance of Amica Residences 2: the gate, and the steel letters of its sign among planting', tag: 'Actual photo' },
+    card: { img: 'hero-entrance-1600.jpg', srcset: [['hero-entrance-960.jpg', 960], ['hero-entrance-1600.jpg', 1600]], alt: 'The entrance of Amica Residences 2: the gate, and the steel letters of its sign among planting' },
     plan: null,
-    more: { img: 'hero-signage-1600.jpg', srcset: [['hero-signage-960.jpg', 960], ['hero-signage-1600.jpg', 1600]], pos: '75% 50%', alt: 'The steel letters of the Amica Residences 2 sign, among planting at its entrance', tag: 'Actual photo', title: 'At the entrance.', text: 'The steel sign of Amica Residences 2, beside its gate. Like the picture at the top of this page, it is a photograph.' },
+    more: { img: 'hero-signage-1600.jpg', srcset: [['hero-signage-960.jpg', 960], ['hero-signage-1600.jpg', 1600]], pos: '75% 50%', alt: 'The steel letters of the Amica Residences 2 sign, among planting at its entrance', title: 'At the entrance.', text: 'The steel sign of Amica Residences 2, beside its gate. Like the picture at the top of this page, it is a photograph.' },
   },
   {
     // Called Amica Residences Bataan until 11 December 2026 (its old address redirects: netlify.toml). Its DHSUD
     // numbers are not confirmed yet, so none is shown. The nearby places and travel times were taken off, and none of
     // the six house models is offered here.
-    slug: 'amica-residences-parang-4ph', name: 'Amica Residences Parang (4PH)', place: 'Parang, Bagac', status: 'dev', models: false,
-    where: 'Brgy. Parang, Bagac, Bataan', town: 'Bagac',
-    title: 'Amica Residences Parang (4PH) | Lots in Parang, Bagac, Bataan',
-    desc: 'Amica Residences Parang (4PH) is a subdivision under development by Rabino Home Builders Corporation in Brgy. Parang, Bagac, Bataan. See the land and the site plan.',
-    intro: 'A subdivision under development by Rabino Home Builders Corporation in Barangay Parang, Bagac, Bataan, on land that looks toward the mountains.',
-    card: { img: 'amica-parang-aerial.jpg', alt: 'Aerial photograph of coconut trees and a mountain at the Amica Residences Parang (4PH) site in Parang, Bagac', tag: 'Actual photo' },
+    // In Sitio Nag-ilog since 12 December 2026, by the owner's word (the address had been D’Landsource Ville's).
+    slug: 'amica-residences-parang-4ph', name: 'Amica Residences Parang (4PH)', status: 'dev', models: false,
+    where: 'Sitio Nag-ilog, Brgy. Parang, Bagac, Bataan', town: 'Bagac',
+    title: 'Amica Residences Parang (4PH) | Lots in Sitio Nag-ilog, Bagac',
+    desc: 'Amica Residences Parang (4PH), in ongoing development in Sitio Nag-ilog, Brgy. Parang, Bagac, Bataan. See the land and the site plan.',
+    intro: 'A subdivision in ongoing development by Rabino Home Builders Corporation in Sitio Nag-ilog, Barangay Parang, Bagac, Bataan, on land that looks toward the mountains.',
+    card: { img: 'amica-parang-aerial.jpg', alt: 'Aerial photograph of coconut trees and a mountain at the Amica Residences Parang (4PH) site in Parang, Bagac' },
     plan: { img: 'amica-parang-site-plan.jpg', alt: 'Site development plan of Amica Residences Parang (4PH), showing its lots and roads' },
     more: { img: 'amica-parang-entrance-render.jpg', alt: '3D render of the entrance gate of Amica Residences Parang (4PH)', title: 'The planned entrance.', text: 'How the gate and guardhouse are designed to look. This picture is a 3D render from the developer, not a photograph.' },
   },
   {
     // Two Licenses to Sell, one for its open-market lots and one for its medium-cost lots, and one Certificate of
     // Registration for the whole subdivision.
-    slug: 'amica-north-residences', name: 'Amica North Residences', place: 'Atilano Ricardo, Bagac', status: 'rfo', models: true,
+    // Ready for Occupancy (RFO) until 12 December 2026
+    slug: 'amica-north-residences', name: 'Amica North Residences', status: 'dev', models: true,
     where: 'Brgy. Atilano Ricardo, Bagac, Bataan', town: 'Bagac',
     dhsud: { lts: ['0001404', '0001405'], cr: '0001363' },
     title: 'Amica North Residences | Lots in Atilano Ricardo, Bagac, Bataan',
     desc: 'Amica North Residences is a subdivision by Rabino Home Builders Corporation in Brgy. Atilano Ricardo, Bagac, Bataan. See its DHSUD licences and book a visit.',
-    intro: 'A subdivision by Rabino Home Builders Corporation in Barangay Atilano Ricardo, Bagac, Bataan.',
+    intro: 'A subdivision in ongoing development by Rabino Home Builders Corporation in Barangay Atilano Ricardo, Bagac, Bataan.',
     card: null, plan: null, more: null,
   },
   {
-    slug: 'dlandsource-ville', name: 'D’Landsource Ville', place: 'Nag-ilog, Bagac', status: 'dev', models: true,
-    where: 'Nag-ilog, Brgy. Parang, Bagac, Bataan', town: 'Bagac',
+    // In Brgy. Parang since 12 December 2026, by the owner's word (Sitio Nag-ilog is Amica Residences Parang (4PH)'s).
+    slug: 'dlandsource-ville', name: 'D’Landsource Ville', status: 'dev', models: true,
+    where: 'Brgy. Parang, Bagac, Bataan', town: 'Bagac',
     dhsud: { lts: '0001408', cr: '0001367' },
-    title: 'D’Landsource Ville | Lots in Nag-ilog, Parang, Bagac, Bataan',
-    desc: 'D’Landsource Ville is a subdivision by Rabino Home Builders Corporation in Nag-ilog, Brgy. Parang, Bagac, Bataan. See the site plan and book a visit.',
-    intro: 'A subdivision under development by Rabino Home Builders Corporation in Nag-ilog, Barangay Parang, Bagac, Bataan.',
+    title: 'D’Landsource Ville | Lots in Parang, Bagac, Bataan',
+    desc: 'D’Landsource Ville, a subdivision in ongoing development in Brgy. Parang, Bagac, Bataan. See the site plan and book a visit.',
+    intro: 'A subdivision in ongoing development by Rabino Home Builders Corporation in Barangay Parang, Bagac, Bataan.',
     // plan: true says the only picture is a site plan, not a photograph
     card: { img: 'dlandsource-ville-site-plan.jpg', alt: 'Site development plan of D’Landsource Ville', tag: 'Site plan', plan: true },
     plan: { img: 'dlandsource-ville-site-plan.jpg', alt: 'Site development plan of D’Landsource Ville, showing its lots and roads' },
@@ -119,8 +123,6 @@ export const PROJECTS = [
 
 // The house models are in models.js.
 
-// The company in three numbers: [number, label]. Shown in the facts band on Home and in the Home hero's third chapter.
-export const NUMBERS = [[2014, 'Started as a single proprietorship'], [2020, 'Became a corporation'], [158, 'Employees']];
 
 // The four steps, kept as they are at the owner's word (11 December 2026).
 export const STEPS = [
@@ -130,9 +132,9 @@ export const STEPS = [
   ['Pay the balance monthly', 'The rest is paid in monthly instalments over the agreed term.'],
 ];
 
-// The moving line under the Home hero. Odd items are drawn solid, even items in outline: keep name, place, name, place.
-// Keep the sentence for screen readers in Ticker (src/components/sections.jsx) in step.
-export const TICKER = ['Amica Residences Orion', 'Sabatan, Orion', 'Amica Residences 2', 'Daan Pare, Orion', 'Amica Residences Parang (4PH)', 'Parang, Bagac', 'Amica North Residences', 'Atilano Ricardo, Bagac', 'D’Landsource Ville', 'Nag-ilog, Bagac', 'Six house models', 'Since 2014'];
+// The moving line under the Home hero: each subdivision's name and its full address (where), as everywhere else
+// on the site, then two lines about the company. Odd items are drawn solid, even items in outline.
+export const TICKER = [...PROJECTS.flatMap(x => [x.name, x.where]), 'Six house models', 'Since August 2020'];
 
 // The four main menu items. Contact is reached through the "Book a site visit" button instead.
 export const NAV = [['projects', 'Projects'], ['house-models', 'House Models'], ['how-to-buy', 'How to Buy'], ['about', 'About']];

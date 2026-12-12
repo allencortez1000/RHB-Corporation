@@ -19,7 +19,6 @@ export function ThankYou() {
         </div>
         <R as="figure" kind="cover" className="plain__pic">
           <div className="frame frame--43"><Img file="bagac-land-aerial.jpg" alt="Aerial photograph of tree-covered land in Bagac with hills behind" sizes="(min-width: 900px) 45vw, 100vw" eager /></div>
-          <span className="tag">Actual photo</span>
         </R>
       </div>
     </section>

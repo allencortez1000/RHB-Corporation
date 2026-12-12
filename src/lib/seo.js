@@ -13,7 +13,7 @@ export function schema(p) {
     logo: `${SITE_URL}/assets/img/logo-rabino.png`, image: `${SITE_URL}/assets/img/share-rabino.jpg`,
     slogan: F.tagline,
     description: 'Property developer in Bataan, Philippines, with subdivisions in Bagac and Orion and six house models.',
-    foundingDate: '2014',
+    foundingDate: '2020-08',
     numberOfEmployees: { '@type': 'QuantitativeValue', value: 158 },
     telephone: F.tel, email: F.email,
     openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: F.open.days, opens: F.open.opens, closes: F.open.closes },

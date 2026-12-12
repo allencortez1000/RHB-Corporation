@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { F, NUMBERS } from '../data/facts.js';
+import { F } from '../data/facts.js';
 import { MODELS } from '../data/models.js';
 import { useLinks } from '../lib/links.jsx';
 import BuildStory from '../components/BuildStory.jsx';
 import Facade from '../components/Facade.jsx';
 import { Communities, PhotoBand, Steps, Ticker } from '../components/sections.jsx';
-import { Bg, Count, Go, Icon, Img, R, Words, srcsetOf } from '../components/ui.jsx';
+import { Bg, Go, Icon, Img, R, Words, srcsetOf } from '../components/ui.jsx';
 
 export default function Home() {
   const { page } = useLinks();
@@ -27,18 +27,6 @@ export default function Home() {
       <Facade />
       <BuildStory />
       <Ticker />
-
-      <section className="facts has-bg" aria-labelledby="facts-h">
-        <Bg file="facts-palms.jpg" tint="cream" />
-        <div className="container">
-          <h2 id="facts-h" className="facts__h">The company in three numbers</h2>
-          <ul className="facts__list">
-            {NUMBERS.map(([n, label], i) => (
-              <li key={label} className="fact"><R as="span" kind="wipe" delay={i * 120} className="fact__num"><Count n={n} /></R><span className="fact__label">{label}</span></li>
-            ))}
-          </ul>
-        </div>
-      </section>
 
       <section className="section section--ccar on-dark" id="communities" aria-labelledby="comm-h">
         <div className="container">
@@ -88,9 +76,9 @@ export default function Home() {
       {/* The whole sign shows: the band is as tall as the letters need (.pband--band in site.css). pos keeps the top of
           the picture at the top of the band, and where a phone crops its sides, crops more of the left than of the right,
           so the letters (x 17% to 91%) stay whole. No label: its setting is not the one in the photograph of the sign. */}
-      <PhotoBand cls="pband--band" anchor="story" h="h2" id="band-h" eyebrow="About the company" title="In business since 2014."
+      <PhotoBand cls="pband--band" anchor="story" h="h2" id="band-h" eyebrow="About the company" title="In business since August 2020."
         pic={{ file: 'about-sign-1600.jpg', srcset: [['about-sign-960.jpg', 960], ['about-sign-1600.jpg', 1600]], pos: '70% 0%', alt: 'The steel letters of the Amica Residences 2 sign on a brown base, among planting, before a white wall and trees' }}>
-        <p>{F.name} started in 2014 as a single proprietorship and became a corporation in 2020. Today it has 158 employees, and its office is the RHBC Corporate Building in Orion, Bataan.</p>
+        <p>{F.name} started in August 2020. Today it has 158 employees, and its office is the RHBC Corporate Building in Orion, Bataan.</p>
         <p><Go to={page('about')}>About the company</Go></p>
       </PhotoBand>
 

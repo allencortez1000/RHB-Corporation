@@ -4,12 +4,22 @@ What is decided, what is still waited for, and what is still open, as of 11 Dece
 
 The working list is `KULANG.md` in the project root. It is rebuilt by every build and stays on the working computer. This page is the publishable summary of it. The steps to go live, with the launch checklist, are in [deployment.md](deployment.md).
 
+## 0. Changed on 12 December 2026
+
+- **Addresses.** Amica Residences Parang (4PH) is in Sitio Nag-ilog, Brgy. Parang, Bagac, Bataan; D’Landsource Ville is in Brgy. Parang, Bagac, Bataan. The owner's final word that day: the two addresses swapped, and "Sitio" added to Nag-ilog. On every page, in the menu, the building story, the ticker, the titles and the descriptions.
+- **Status:** Amica Residences Parang (4PH), Amica North Residences and D’Landsource Ville are all "Ongoing Development" (the word replaces "Under Development"; Amica North was RFO).
+- **"The company in three numbers"** (2014, 2020, 158) is off Home: the facts band and its panel in the building story. The timeline on About stays, without 2014.
+- **The company's start is August 2020.** Every "2014" is gone: the About band on Home and the heading of About read "In business since August 2020.", the story's panel "Since August 2020", the ticker "Since August 2020", the About timeline "From August 2020 to today." (August 2020, then 158 employees), the About description, and `foundingDate` "2020-08" in the structured data.
+- **Vision and mission** on About, word for word from the company profile.
+- **No "Actual photo" or "3D animation" labels** on any picture, nor on the building story. The labels that say what a picture is, "Floor plan", "Site plan" and "Virtual walkthrough", stay. The Terms sentence about labels changed with it (item 4 below).
+- **One address everywhere.** Each subdivision's full address (`where`) now shows in the communities panel of the building story and in the ticker too, where a short form stood before; the short `place` field is gone.
+
 ## 1. Decided on 11 December 2026
 
 The owner approved the "Website Update Requirements" on 11 December 2026. They win over the old flyers and over anything on the site before. The site now follows them:
 
 - **Contact.** Phone (047) 643-0266, which rings the Marketing Department; email `admin@rabinohomebuilders.estate`; Messenger `m.me/rabinohomebuilderscorp`, as before; 158 employees, as before. The earlier phone number and marketing email are gone from every page.
-- **Status of each subdivision.** Amica Residences Orion, Amica Residences 2 and Amica North Residences: Ready for Occupancy (RFO). Amica Residences Parang (4PH) and D’Landsource Ville: Under Development. The status shows on each subdivision's page, its card on Home, its row on Projects, About and the communities panel of the building story on Home.
+- **Status of each subdivision.** Amica Residences Orion and Amica Residences 2: Ready for Occupancy (RFO). Amica Residences Parang (4PH), Amica North Residences and D’Landsource Ville: Ongoing Development (changed on 12 December 2026; until then Amica North was RFO and the other two "Under Development"). The status shows on each subdivision's page, its card on Home, its row on Projects, About and the communities panel of the building story on Home.
 - **Amica Residences Parang (4PH)**, called Amica Residences Bataan until that day: renamed everywhere, and its old address redirects to the new one. Its nearby places and travel times are taken off and not replaced by estimates. Its DHSUD numbers stay blank ("Not posted yet") until confirmed. None of the six house models is offered there. Its site plan still hides the out-of-date contact details printed on it ([images.md](images.md)).
 - **Amica Residences 2.** Its barangay is spelled "Daan Pare".
 - **Amica Coast** is left off the site.
@@ -55,7 +65,7 @@ Questions and steps for the owner:
 1. **The office's barangay.** Amica Residences 2 is now "Daan Pare", but the office's address still says "Daang Pare": in the footer, on About and Contact, in the structured data and in the Google Maps search. Its page also says it is in the same barangay as the office. The building's own floor plans write it a third way, "Daang Pari", in their title block. Which spelling does the office's address take? Where to change it is in [content-guide.md](content-guide.md).
 2. **Checking requests on the server.** The requirements recommend a server-side form handler or mail service, with checking of the fields on the server, a verified sender and spam protection. Netlify Forms gives spam filtering and the hidden trap field, and sends the email from Netlify's own service. The fields are checked only in the visitor's browser, so a request that bypasses the page could arrive with empty or malformed fields. To decide: whether that is enough, or whether a small server function should check each request first.
 3. **The Netlify dashboard.** Form detection on, a new deploy, the email notification to `admin@rabinohomebuilders.estate`, and a real test that arrives ([deployment.md](deployment.md)). The staging site is `rabinohomebuilder.netlify.app`.
-4. **One changed sentence of the Terms.** The "3D render" labels came off the pictures on 11 December 2026, after the owner had approved the Terms, so their sentence "Every picture on this website is labelled as an actual photo, a 3D render, or a site plan." was no longer true. It now reads "Pictures labelled “Actual photo” are photographs. Pictures without that label may be 3D renders, which show how something is designed to look and may differ from what is built." The owner should see it ([pages.md](pages.md)).
+4. **One changed sentence of the Terms.** The "3D render" labels came off the pictures on 11 December 2026, after the owner had approved the Terms, so their sentence "Every picture on this website is labelled as an actual photo, a 3D render, or a site plan." was no longer true. It then read "Pictures labelled “Actual photo” are photographs. Pictures without that label may be 3D renders, …". On 12 December 2026 the "Actual photo" and "3D animation" labels came off too, so it now reads "Some pictures on this site are 3D renders, which show how something is designed to look and may differ from what is built." The owner should see it ([pages.md](pages.md)).
 5. **Release.** The owner's review of the staging site, then the word to publish on `rabinohomebuilders.estate`, after the launch checks.
 
 Smaller things to confirm when convenient:

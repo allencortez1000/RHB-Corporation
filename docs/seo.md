@@ -37,9 +37,9 @@ Set per page in `PAGES`, and for subdivisions in each `PROJECTS` entry (`title`,
 | Projects | Projects in Bagac and Orion, Bataan \| Rabino Home Builders. Its description names each subdivision's status and licences |
 | Amica Residences Orion | Amica Residences Orion \| Lots in Sabatan, Orion, Bataan |
 | Amica Residences 2 | Amica Residences 2 \| Lots in Daan Pare, Orion, Bataan |
-| Amica Residences Parang (4PH) | Amica Residences Parang (4PH) \| Lots in Parang, Bagac, Bataan. Its description says it is under development |
+| Amica Residences Parang (4PH) | Amica Residences Parang (4PH) \| Lots in Sitio Nag-ilog, Bagac. Its description says it is in ongoing development |
 | Amica North Residences | Amica North Residences \| Lots in Atilano Ricardo, Bagac, Bataan |
-| D’Landsource Ville | D’Landsource Ville \| Lots in Nag-ilog, Parang, Bagac, Bataan |
+| D’Landsource Ville | D’Landsource Ville \| Lots in Parang, Bagac, Bataan |
 | House Models | House Models from 51.6 to 206 sqm \| Rabino Home Builders. Its description ends "See each one’s rooms and floor plans." |
 | A house model, such as the Melvin | Melvin House Model: 51.6 sqm, 2 Bedrooms \| Rabino Home Builders. Made from the model's entry in `MODELS`, as is its description, which gives its floor area, bedrooms and toilet and baths, such as "51.6 sqm of floor area, 2 bedrooms and 1 toilet and bath" |
 | The Melvin walkthrough | Melvin House Model: Virtual Walkthrough \| Rabino Home Builders |

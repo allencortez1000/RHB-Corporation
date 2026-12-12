@@ -21,7 +21,7 @@ History:
 | `src/components/BuildStory.jsx` | The section, and the words of the six panels |
 | `src/lib/story.js` | The engine: loading the frames, drawing them, the pin and the scrub, switching the panels. The loader itself is `src/lib/frames.js`, shared with the house model walkthrough |
 | `public/assets/css/site.css` | The part headed "Home: the building story" |
-| `src/data/facts.js` | `NUMBERS`, `PROJECTS` and `STEPS`, which the panels share with the rest of Home |
+| `src/data/facts.js` | `PROJECTS` and `STEPS`, which the panels share with the rest of Home |
 | `_build/building/` | What makes the frames (see "The frames"): `extract-walls.py` takes the walls out of the plan PDFs into `walls.json`; `scene.js` is the 3D building and its story; `index.html` is the page it runs in; `render.mjs` saves the frames |
 
 Everything in `public/rabino-scroll/` is copied into the website as it is. The brief the story was built from is in `rabino-scroll/PROMPT.md` in the project root, outside `public/`, so it is not published.
@@ -31,11 +31,11 @@ Everything in `public/rabino-scroll/` is copied into the website as it is. The b
 1. **Before the visitor scrolls.** The section sits under the hero, the full height of the screen under the header, in the frames' own background colour (`#E4E4DF`), with its first panel on it as ordinary text. No frame downloads while the visitor stays on the hero, so the hero's picture has the network to itself.
 2. **The frames** download once the page has loaded, the visitor has started to scroll (wheel, touch, a key, or the page opened part-way down) and the story is within a screen of view: first the frame wanted now and the first 24 (the walls starting to draw), then every frame coarse to fine: every 8th, then every 4th, every 2nd, then the rest, six at a time. Until a frame has arrived, the nearest one that has is shown.
 3. **The scroll.** The section stays pinned under the header for 8 screen heights on desktop and 6.7 on phones (`pinLength`). Scroll progress from 0 to 1 runs every frame, from the empty plan to the front view, smoothed over a second. While it is pinned the header stays in view, even when scrolling down. When the pin ends, the page carries on into the ticker.
-4. **The panels.** Each switches on when the scroll enters its chapter's range and off when it leaves; the first is on from the start and the last stays until the pin ends. Switching on plays an entrance at its own pace, however fast the visitor scrolls: the heading's words rise one by one out of a mask, then each part below slides up and comes into focus, 70 ms apart; the dividers between the subdivisions draw themselves from the left. Switching off takes 0.3 s. The three numbers count up from 0 each time their panel switches on. A panel that is off cannot be reached with Tab.
+4. **The panels.** Each switches on when the scroll enters its chapter's range and off when it leaves; the first is on from the start and the last stays until the pin ends. Switching on plays an entrance at its own pace, however fast the visitor scrolls: the heading's words rise one by one out of a mask, then each part below slides up and comes into focus, 70 ms apart; the dividers between the subdivisions draw themselves from the left. Switching off takes 0.3 s. A chapter with no words (`numbers`, since 12 December 2026) has no panel. A panel that is off cannot be reached with Tab.
 5. **The look of the panels.** No card: dark green words in Plus Jakarta Sans straight on the animation. Behind them is only a haze of the background colour, blurred so it has no edge, which shows only where the words cross the building. Every piece of text measures at least WCAG AA against what is painted behind it, at every size tested ([testing.md](testing.md)).
 6. **"Scroll to explore"** shows at the bottom until the visitor has scrolled 2% of the way. On desktop, six dots on the right show the current chapter.
 7. **Phone or desktop.** The phone frames are used when the screen is narrower than 768 pixels or taller than it is wide by more than 5 to 4. Turning a tablet switches the frames and keeps the visitor at the same point of the story. The same rule is written in `story.js` (`DESKTOP_QUERY`) and in the stylesheet: change both together.
-8. **The label.** "3D animation" in a white label, like every other picture on the site.
+8. **No label.** The "3D animation" label was taken off on 12 December 2026, on request; the still's alt text still says it is a 3D render.
 
 ### The still version
 
@@ -45,7 +45,7 @@ With reduced motion, `?nomotion`, Save-Data (the browser's data saver), or JavaS
 
 | Panel | Link | Goes to |
 |---|---|---|
-| 2 | Our story ↓ | The "In business since 2014." band on Home (`#story`) |
+| 2 | Our story ↓ | The "In business since August 2020." band on Home (`#story`) |
 | 4 | Each subdivision | Its page |
 | 4 | Explore communities ↓ | "Our communities." on Home (`#communities`) |
 | 6 | Book a site visit ↓ | The form in the footer of Home (`#book`) |
@@ -59,9 +59,9 @@ The panels are in `src/components/BuildStory.jsx`, in `content`, one entry per c
 | Panel | Words | Come from |
 |---|---|---|
 | 1 `intro` | "From plan to building", "Every building starts as a plan." | Written in `BuildStory.jsx` |
-| 2 `since2014` | "Since 2014", "Built on solid ground.", one sentence | Written in `BuildStory.jsx`. The sentence repeats the start of the About band on Home |
-| 3 `numbers` | 2014, 2020, 158 and their labels | `NUMBERS` in `facts.js`, shared with the facts band on Home |
-| 4 `communities` | The subdivisions, their place, and their status, shortened to "RFO" or "Under development" (all five fit with their status at 1280 by 720 and at 360 by 740, checked on 11 December 2026) | `PROJECTS` in `facts.js`; the short status words are written in `BuildStory.jsx` |
+| 2 `since2014` | "Since August 2020", "Built on solid ground.", one sentence (the chapter keeps its old name) | Written in `BuildStory.jsx`. The sentence repeats the start of the About band on Home |
+| 3 `numbers` | No panel since 12 December 2026, when "The company in three numbers" came off the site (it was 2014, 2020, 158). The chapter stays in the manifest: the renderer times the upper floors by it, and its dot stays on the rail | None |
+| 4 `communities` | The subdivisions, their full address (`where`, as everywhere else on the site, since 12 December 2026), and their status, shortened to "RFO" or "Ongoing development". On phones the name takes the whole width and the status follows the address. All five fit at 1920 by 1080, 1440 by 900, 1280 by 720, 768 by 1024, 390 by 844 and 360 by 740, checked on 12 December 2026 | `PROJECTS` in `facts.js`; the short status words are written in `BuildStory.jsx` |
 | 5 `steps` | "Four steps, in order." and the four step titles | `STEPS` in `facts.js` |
 | 6 `visit` | "Come see it for yourself." and the button | Written in `BuildStory.jsx` |
 
@@ -95,7 +95,7 @@ Leave a small gap between one chapter's end and the next one's start, as now, so
 The brief placed every panel; at 1440 by 900 these needed a hand:
 
 - **Panel 5 (four steps)** lists the steps two by two, so it stays short and clear of the left wing of the building as the camera circles.
-- **Panel 4 (communities)** stands a little lower than the other top panels, below the "3D animation" label. At its start it reaches over the right end of the building as the camera turns; the haze behind its words keeps them readable there.
+- **Panel 4 (communities)** stood a little lower than the other top panels, below the "3D animation" label, until that label came off on 12 December 2026; it now stands at the same height. At its start it reaches over the right end of the building as the camera turns; the haze behind its words keeps them readable there.
 - **Panel 6** puts its heading and button side by side (from 600 pixels wide), so it fits over the parking area without reaching the building.
 - **"Scroll to explore"** moves to the right on desktop screens narrower than 1200 pixels, where the middle would run into the first panel. On phones it stands a little higher, clear of the label.
 - On phones, the bottom panel stands above the action bar.

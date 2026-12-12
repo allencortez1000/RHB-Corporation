@@ -12,7 +12,8 @@ import { Btn, Count, Crumbs, Go, Img, K, Pending, R, RiseNow, Words, srcsetOf } 
 import { Zoom, useViewer } from '../components/Viewer.jsx';
 
 // Photographs or renders, four to a row. Each opens in the viewer of its set, as picture from + i. tag: the label on
-// each, if any (the photographs say "Actual photo"; renders carry no label, at the owner's word of 11 December 2026).
+// each, if any. Photographs and renders carry no label: renders since 11 December 2026, and "Actual photo" was
+// taken off on 12 December 2026, both at the owner's word.
 const Gallery = ({ list, tag, open, from = 0 }) => (
   <div className="gallery gallery--4">
     {list.map(([f, alt], i) => (
@@ -89,8 +90,8 @@ export default function ModelPage({ m }) {
   const [floors, floorsLabel] = storeys(m.plans);
   const stats = [[m.floor, 'sqm', 'Floor area'], [floors, '', floorsLabel], [m.bedrooms, '', 'Bedrooms'], [m.baths, '', m.baths > 1 ? 'Bathrooms' : 'Bathroom']];
   // the photographs, the wide one first, and the sample interiors each open in a viewer of their own
-  const lead = m.lead ? [{ file: m.lead.file, alt: m.lead.alt, tag: 'Actual photo' }] : [];
-  const photos = useViewer(m.photos ? [...lead, ...pictures(m.photos, 'Actual photo')] : [], `Photographs of a finished ${m.name} house`);
+  const lead = m.lead ? [{ file: m.lead.file, alt: m.lead.alt }] : [];
+  const photos = useViewer(m.photos ? [...lead, ...pictures(m.photos)] : [], `Photographs of a finished ${m.name} house`);
   const ideas = useViewer(m.ideas ? pictures(m.ideas) : [], `Sample interiors for the ${m.name}: 3D renders, not photographs`);
   // the sections after the heading alternate white and mist, whichever of them this model has
   let n = 0;
@@ -161,11 +162,10 @@ export default function ModelPage({ m }) {
                   <Zoom file={m.lead.file} onClick={photos.open(0)} label={`Enlarge: ${m.lead.alt}`}>
                     <div className="frame frame--1610"><Img file={m.lead.file} srcset={srcsetOf(m.lead)} sizes="(min-width: 1000px) 50vw, 100vw" alt={m.lead.alt} /></div>
                   </Zoom>
-                  <span className="tag">Actual photo</span>
                 </R>
               )}
             </div>
-            <Gallery list={m.photos} tag="Actual photo" open={photos.open} from={lead.length} />
+            <Gallery list={m.photos} open={photos.open} from={lead.length} />
           </div>
           {photos.viewer}
         </section>

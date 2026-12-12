@@ -4,10 +4,10 @@
 // the words are below, drawn from the facts the rest of Home already shows. The scrolling itself is in lib/story.js.
 //
 // Still (no JavaScript, reduced motion, ?nomotion, Save-Data): the last frame as a picture, with the first panel only.
-// The other five panels repeat sections further down the page, so nothing is lost. See docs/build-story.md.
+// The other panels repeat sections further down the page, so nothing is lost. See docs/build-story.md.
 import { Fragment, useEffect, useRef, useState } from 'react';
 import MANIFEST from '../../public/rabino-scroll/manifest.json';
-import { F, NUMBERS, PROJECTS, STEPS } from '../data/facts.js';
+import { F, PROJECTS, STEPS } from '../data/facts.js';
 import { cx, useLinks } from '../lib/links.jsx';
 import { still } from '../lib/reveal.js';
 import { DESKTOP_QUERY, startStory } from '../lib/story.js';
@@ -59,6 +59,10 @@ export default function BuildStory() {
     return startStory(ref.current, MANIFEST, rel);
   }, []);
 
+  // A chapter of the manifest with no words here has no panel: "numbers" (the second and third floors rising) has had
+  // none since 12 December 2026, when "The company in three numbers" came off the site. Its range stays in the
+  // manifest because the renderer times the building's beats by it.
+  // since2014 is only the chapter's name in the manifest: the company's start is given as August 2020 since 12 December 2026
   const content = {
     intro: (
       <>
@@ -68,23 +72,10 @@ export default function BuildStory() {
     ),
     since2014: (
       <>
-        <In as="p" i={0} className="eyebrow">Since 2014</In>
+        <In as="p" i={0} className="eyebrow">Since August 2020</In>
         <Rise text="Built on solid ground." from={1} />
-        <In as="p" i={5}>{F.name} started in 2014 as a single proprietorship and became a corporation in 2020.</In>
+        <In as="p" i={5}>{F.name} started in August 2020.</In>
         <Down to="story" i={6} />
-      </>
-    ),
-    numbers: (
-      <>
-        <In as="h2" i={0} className="eyebrow">The company in three numbers</In>
-        <ul className="story__nums">
-          {NUMBERS.map(([n, label], k) => (
-            <In as="li" key={label} i={1 + k * 2}>
-              <span className="story__n"><span data-count={n} aria-hidden="true">{n}</span><span className="sr-only">{n}</span></span>
-              <span className="story__nl">{label}</span>
-            </In>
-          ))}
-        </ul>
       </>
     ),
     communities: (
@@ -93,7 +84,7 @@ export default function BuildStory() {
         <ul className="story__places">
           {PROJECTS.map((x, k) => (
             <In as="li" key={x.slug} i={1 + k}>
-              <a href={page('projects/' + x.slug)}><strong>{x.name}</strong><span className="story__where">{x.place}</span><span className="story__size">{x.status === 'rfo' ? 'RFO' : 'Under development'}</span></a>
+              <a href={page('projects/' + x.slug)}><strong>{x.name}</strong><span className="story__where">{x.where}</span><span className="story__size">{x.status === 'rfo' ? 'RFO' : 'Ongoing development'}</span></a>
             </In>
           ))}
         </ul>
@@ -126,7 +117,6 @@ export default function BuildStory() {
             alt="3D render of a three-storey building with the Rabino Home Builders Corporation sign above its entrance" />
         </picture>
         <canvas className="story__canvas" aria-hidden="true" />
-        <span className="tag story__tag">3D animation</span>
         {D.chapters.filter(c => content[c.id]).map(c => (
           <div key={c.id} className="story__panel" data-ch={c.id} data-d={c.position} data-m={where(M, c.id)}>
             {content[c.id]}
