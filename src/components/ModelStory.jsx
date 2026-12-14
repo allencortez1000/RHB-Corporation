@@ -1,15 +1,16 @@
-// On the page of a house model with a story (Melvin, Joyce, Kasandra, Karla), right after its heading: the house drawn from its floor
+// On the page of a house model with a story (Melvin, Joyce, Kasandra, Karla, Athena), right after its heading: the house drawn from its floor
 // plan to the finished house as the page scrolls, with the size of each room on the way. The same engine as the
 // building story on Home (lib/story.js) and the same look (site.css, "Home: the building story"), with each house's own
 // frames and timing (public/<slug>-scroll/manifest.json, rendered by _build/<slug>/render.mjs).
 //
 // Still (no JavaScript, reduced motion, ?nomotion, Save-Data): the last frame as a picture, with the first panel only.
-// See docs/melvin-story.md, docs/joyce-story.md, docs/kasandra-story.md and docs/karla-story.md.
+// See docs/melvin-story.md, docs/joyce-story.md, docs/kasandra-story.md, docs/karla-story.md and docs/athena-story.md.
 import { Fragment, useEffect, useRef, useState } from 'react';
 import MELVIN from '../../public/melvin-scroll/manifest.json';
 import JOYCE from '../../public/joyce-scroll/manifest.json';
 import KASANDRA from '../../public/kasandra-scroll/manifest.json';
 import KARLA from '../../public/karla-scroll/manifest.json';
+import ATHENA from '../../public/athena-scroll/manifest.json';
 import { cx, useLinks } from '../lib/links.jsx';
 import { still } from '../lib/reveal.js';
 import { DESKTOP_QUERY, startStory } from '../lib/story.js';
@@ -208,6 +209,48 @@ const STORIES = {
           <In as="p" i={0} className="eyebrow">Outside</In>
           <Rise text="Room for the car." from={1} />
           <Facts from={5} list={[['Carpark', 'With the carport', '3.3 × 5.9 m'], ['Balcony', 'Along the front and the side', '1.0 m deep'], ['Service area', 'Along the side', '1.6 × 7.8 m']]} />
+        </>
+      ),
+    }),
+  },
+  athena: {
+    manifest: ATHENA,
+    alt: 'a house of three levels with wood fins in a white frame and a pergola on the roof deck, behind a black gate',
+    content: m => ({
+      intro: (
+        <>
+          <In as="p" i={0} className="eyebrow">From plan to house</In>
+          <Rise text={`The ${m.name}, from its plan.`} from={1} />
+          <In as="p" i={6} className="story__lede">Two storeys and a roof deck, with {m.floor} sqm of floor area, on a lot 8 by 13.4 metres, garage and carport included.</In>
+        </>
+      ),
+      rooms: (
+        <>
+          <In as="p" i={0} className="eyebrow">Room by room</In>
+          <Rise text="Two floors and a roof deck." from={1} />
+          <In as="p" i={6} className="story__lede">Living and dining, a kitchen and a common CR downstairs; three bedrooms, a common CR and the master’s T&amp;B upstairs; and an open roof deck on top.</In>
+          <In as="p" i={7} className="story__note">{NOTE}</In>
+        </>
+      ),
+      ground: (
+        <>
+          <In as="p" i={0} className="eyebrow">Ground floor</In>
+          <Rise text="Living, dining and kitchen." from={1} />
+          <Facts from={5} list={[['Living and dining', 'Open to the garage through glass doors', '3.6 × 5.5 m'], ['Kitchen', 'Beside the stairs', '2.3 × 4.3 m'], ['Common CR', 'At the back', '2.3 × 1.9 m']]} />
+        </>
+      ),
+      upstairs: (
+        <>
+          <In as="p" i={0} className="eyebrow">{m.bedrooms} bedrooms</In>
+          <Rise text="Three bedrooms upstairs." from={1} />
+          <Facts from={4} list={[['Master’s bedroom', 'At the front, with its own T&B', '3.6 × 4.0 m'], ['Bedroom 1', 'At the back', '2.3 × 3.9 m'], ['Bedroom 2', 'At the back', '3.6 × 2.1 m'], ['Common CR', '', '1.8 × 1.6 m']]} />
+        </>
+      ),
+      outside: (
+        <>
+          <In as="p" i={0} className="eyebrow">Outside and on top</In>
+          <Rise text="Room for the car, and a roof deck." from={1} />
+          <Facts from={8} list={[['Garage', 'Under the master’s bedroom', '3.6 × 3.8 m'], ['Carport', 'Before the garage, to the gate', '3.6 × 3.1 m'], ['Roof deck', 'Up a third flight, with a pergola', '3.6 × 9.3 m']]} />
         </>
       ),
     }),
