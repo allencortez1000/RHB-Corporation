@@ -16,7 +16,7 @@
 //   where      the slug of the project in PROJECTS where the finished house of the walkthrough stands
 //   isNew      the flyer announces the model as newly launched
 //   story      the scroll story from the floor plan to the finished house, right after the heading (components/
-//              ModelStory.jsx, docs/melvin-story.md). The Melvin's is the only one
+//              ModelStory.jsx, docs/melvin-story.md, docs/joyce-story.md): the Melvin and the Joyce
 //   walk       the virtual walkthrough (src/pages/Walkthrough.jsx), when there is one: see below. The Melvin's is the
 //              only one; the other five are waited for and show none (KULANG.md)
 //   photos, ideas   Joyce only: photographs of a finished house (the owner confirmed them on 11 December 2026), and
@@ -62,6 +62,7 @@ export const MODELS = [
       ['second', 'Second floor plan of the Joyce, with measurements in millimetres: bedroom 1, the master’s bedroom, the common toilet and bath, the stairs and the balcony'],
     ],
     where: null,
+    story: true,
     lead: { file: 'joyce-courtyard-1536.jpg', small: 'joyce-courtyard-960.jpg', alt: 'A finished Joyce house seen from inside the gate: the carport under the three upper windows, and the balcony over the front door' },
     photos: [
       ['joyce-front.jpg', 'The front of the Joyce house model'],

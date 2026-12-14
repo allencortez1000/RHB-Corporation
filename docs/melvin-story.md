@@ -10,7 +10,7 @@ On the Melvin's page, right after its heading, the house is drawn from its floor
 | `public/melvin-scroll/desktop/0000.webp` … `0239.webp` | 240 frames, 1600 by 900. About 9.7 MB in all, none over 104 KB (the last chapter, all grass and leaves, is the heaviest) |
 | `public/melvin-scroll/mobile/0000.webp` … `0159.webp` | 160 frames, 720 by 1280, framed for phones. About 3.5 MB, none over 50 KB |
 | `public/melvin-scroll/poster-*-end.webp` | The last frame of each, for the still version |
-| `src/components/ModelStory.jsx` | The section and the words of the six panels. It is shown when the model has `story: true` in `src/data/models.js` (only the Melvin) |
+| `src/components/ModelStory.jsx` | The section and the words of the six panels. It is shown when the model has `story: true` in `src/data/models.js` (the Melvin and the Joyce; see also [joyce-story.md](joyce-story.md)) |
 | `src/lib/story.js` | The engine, shared with the building story on Home |
 | `public/assets/css/site.css` | The building story's styles, used as they are, and the list of sizes (`.story__facts`, `.story__note`) |
 | `_build/melvin/` | What makes the frames: `scene.js` is the 3D house and its story, `index.html` the page it runs in, `render.mjs` saves the frames |
@@ -67,4 +67,4 @@ A full render takes about a minute and a half (24 renders a frame, on the graphi
 
 ## The still version
 
-With reduced motion, `?nomotion`, Save-Data or JavaScript off: no pin, no frames; the last frame as a picture, with the first panel. The sizes are also on the floor plan further down the page.
+With reduced motion, `?nomotion`, Save-Data or JavaScript off: no pin, no frames; the last frame as a picture, with the first panel. The floor plan section further down was taken off at the owner's request, so the story is where the plan shows.

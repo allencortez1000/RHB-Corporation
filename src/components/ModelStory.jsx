@@ -1,19 +1,18 @@
-// On the Melvin's page, right after its heading: the house drawn from its floor plan to the finished house as the page
-// scrolls, with the size of each room on the way. The same engine as the building story on Home (lib/story.js) and the
-// same look (site.css, "Home: the building story"), with its own frames and timing (public/melvin-scroll/manifest.json,
-// rendered by _build/melvin/render.mjs).
+// On the page of a house model with a story (Melvin, Joyce), right after its heading: the house drawn from its floor
+// plan to the finished house as the page scrolls, with the size of each room on the way. The same engine as the
+// building story on Home (lib/story.js) and the same look (site.css, "Home: the building story"), with each house's own
+// frames and timing (public/<slug>-scroll/manifest.json, rendered by _build/<slug>/render.mjs).
 //
 // Still (no JavaScript, reduced motion, ?nomotion, Save-Data): the last frame as a picture, with the first panel only.
-// The sizes are also on the floor plan further down the page. See docs/melvin-story.md.
+// See docs/melvin-story.md and docs/joyce-story.md.
 import { Fragment, useEffect, useRef, useState } from 'react';
-import MANIFEST from '../../public/melvin-scroll/manifest.json';
+import MELVIN from '../../public/melvin-scroll/manifest.json';
+import JOYCE from '../../public/joyce-scroll/manifest.json';
 import { cx, useLinks } from '../lib/links.jsx';
 import { still } from '../lib/reveal.js';
 import { DESKTOP_QUERY, startStory } from '../lib/story.js';
 import { Btn, Icon } from './ui.jsx';
 
-const D = MANIFEST.sequences.desktop;
-const M = MANIFEST.sequences.mobile;
 const where = (seq, id) => (seq.chapters.find(c => c.id === id) || {}).position;
 
 // A heading split into words that rise one by one (CSS: "moving" under the building story in site.css); screen
@@ -36,58 +35,117 @@ const Facts = ({ list, from }) => (
     ))}
   </ul>
 );
+const NOTE = 'Sizes are measured on the architect’s plan, wall centre to wall centre, rounded to 10 cm.';
 
-// The sizes are measured on the architect's plan, wall centre to wall centre, and rounded to 10 cm; the same sizes are
-// painted into the frames (ROOMS and TAGS in _build/melvin/scene.js). Change both together.
+// Each house: its frames, the words on the poster, and one panel per chapter of its manifest (same ids, in the same
+// order; the first must be intro and the last visit). The sizes are measured on the architect's plan, wall centre to
+// wall centre, and rounded to 10 cm; the same sizes are painted into the frames (ROOMS and TAGS in
+// _build/<slug>/scene.js). Change both together.
+const STORIES = {
+  melvin: {
+    manifest: MELVIN,
+    alt: 'a single-storey house with a steel carport and a wood-slat fence',
+    content: m => ({
+      intro: (
+        <>
+          <In as="p" i={0} className="eyebrow">From plan to house</In>
+          <Rise text={`The ${m.name}, from its plan.`} from={1} />
+          <In as="p" i={6} className="story__lede">One storey with {m.floor} sqm of floor area, on a plan 8 by 10 metres, carport and yard included.</In>
+        </>
+      ),
+      rooms: (
+        <>
+          <In as="p" i={0} className="eyebrow">Room by room</In>
+          <Rise text="Everything on one floor." from={1} />
+          <In as="p" i={5} className="story__lede">Two bedrooms, a toilet and bath, a living and dining area, a kitchen, a service area and a carport.</In>
+          <In as="p" i={6} className="story__note">{NOTE}</In>
+        </>
+      ),
+      bedrooms: (
+        <>
+          <In as="p" i={0} className="eyebrow">{m.bedrooms} bedrooms</In>
+          <Rise text="Two bedrooms." from={1} />
+          <Facts from={3} list={[['Bedroom 1', 'At the front', '5.0 × 2.8 m'], ['Bedroom 2', 'At the back', '2.5 × 3.1 m']]} />
+        </>
+      ),
+      living: (
+        <>
+          <In as="p" i={0} className="eyebrow">Living, kitchen and bath</In>
+          <Rise text="Open living and kitchen." from={1} />
+          <Facts from={5} list={[['Living and dining', '', '2.5 × 5.5 m'], ['Kitchen', '', '1.6 × 4.2 m'], ['Toilet and bath', '', '2.3 × 1.4 m']]} />
+        </>
+      ),
+      outside: (
+        <>
+          <In as="p" i={0} className="eyebrow">Outside</In>
+          <Rise text="Room for the car." from={1} />
+          <Facts from={5} list={[['Carport', '', '2.9 × 5.7 m'], ['Service area', 'Beside the kitchen', '1.3 × 4.2 m'], ['Front yard', '', '5.0 × 1.6 m']]} />
+        </>
+      ),
+    }),
+  },
+  joyce: {
+    manifest: JOYCE,
+    alt: 'a two-storey house with a balcony, behind a steel gate and fence',
+    content: m => ({
+      intro: (
+        <>
+          <In as="p" i={0} className="eyebrow">From plan to house</In>
+          <Rise text={`The ${m.name}, from its plan.`} from={1} />
+          <In as="p" i={6} className="story__lede">Two storeys with {m.floor} sqm of floor area, on a plan 6 by 9 metres, carpark included.</In>
+        </>
+      ),
+      rooms: (
+        <>
+          <In as="p" i={0} className="eyebrow">Room by room</In>
+          <Rise text="Two floors on a small lot." from={1} />
+          <In as="p" i={6} className="story__lede">Living and dining, a kitchen and a toilet and bath downstairs; two bedrooms, a second toilet and bath and a balcony upstairs.</In>
+          <In as="p" i={7} className="story__note">{NOTE}</In>
+        </>
+      ),
+      ground: (
+        <>
+          <In as="p" i={0} className="eyebrow">Ground floor</In>
+          <Rise text="Living, kitchen and bath." from={1} />
+          <Facts from={5} list={[['Living and dining', 'With the stairs', '3.1 × 5.8 m'], ['Kitchen', 'At the back', '4.4 × 1.5 m'], ['Common CR', '', '1.4 × 2.1 m']]} />
+        </>
+      ),
+      upstairs: (
+        <>
+          <In as="p" i={0} className="eyebrow">{m.bedrooms} bedrooms</In>
+          <Rise text="Two bedrooms upstairs." from={1} />
+          <Facts from={4} list={[['Master’s bedroom', 'At the front, with the balcony', '3.1 × 3.0 m'], ['Bedroom 1', 'Over the carpark', '2.6 × 3.1 m'], ['Common CR', '', '1.4 × 1.0 m']]} />
+        </>
+      ),
+      outside: (
+        <>
+          <In as="p" i={0} className="eyebrow">Outside</In>
+          <Rise text="Room for the car." from={1} />
+          <Facts from={5} list={[['Carpark', '', '2.8 × 5.3 m'], ['Balcony', 'Off the master’s bedroom', '3.2 × 1.6 m'], ['Service area', 'Behind the kitchen', '1.5 × 1.5 m']]} />
+        </>
+      ),
+    }),
+  },
+};
+
 export default function ModelStory({ m }) {
   const { visitUrl, rel } = useLinks();
   const ref = useRef(null);
   const [mode, setMode] = useState('');   // '' until the script decides, then 'live' or 'static'
+  const story = STORIES[m.slug];
+  const MANIFEST = story.manifest;
+  const D = MANIFEST.sequences.desktop;
+  const M = MANIFEST.sequences.mobile;
 
   useEffect(() => {
     const saveData = navigator.connection && navigator.connection.saveData;
     if (still() || saveData || !('ResizeObserver' in window)) { setMode('static'); return undefined; }
     setMode('live');
     return startStory(ref.current, MANIFEST, rel);
-  }, []);
+  }, [MANIFEST]);
 
   const content = {
-    intro: (
-      <>
-        <In as="p" i={0} className="eyebrow">From plan to house</In>
-        <Rise text={`The ${m.name}, from its plan.`} from={1} />
-        <In as="p" i={6} className="story__lede">One storey with {m.floor} sqm of floor area, on a plan 8 by 10 metres, carport and yard included.</In>
-      </>
-    ),
-    rooms: (
-      <>
-        <In as="p" i={0} className="eyebrow">Room by room</In>
-        <Rise text="Everything on one floor." from={1} />
-        <In as="p" i={5} className="story__lede">Two bedrooms, a toilet and bath, a living and dining area, a kitchen, a service area and a carport.</In>
-        <In as="p" i={6} className="story__note">Sizes are measured on the architect’s plan, wall centre to wall centre, rounded to 10 cm.</In>
-      </>
-    ),
-    bedrooms: (
-      <>
-        <In as="p" i={0} className="eyebrow">{m.bedrooms} bedrooms</In>
-        <Rise text="Two bedrooms." from={1} />
-        <Facts from={3} list={[['Bedroom 1', 'At the front', '5.0 × 2.8 m'], ['Bedroom 2', 'At the back', '2.5 × 3.1 m']]} />
-      </>
-    ),
-    living: (
-      <>
-        <In as="p" i={0} className="eyebrow">Living, kitchen and bath</In>
-        <Rise text="Open living and kitchen." from={1} />
-        <Facts from={5} list={[['Living and dining', '', '2.5 × 5.5 m'], ['Kitchen', '', '1.6 × 4.2 m'], ['Toilet and bath', '', '2.3 × 1.4 m']]} />
-      </>
-    ),
-    outside: (
-      <>
-        <In as="p" i={0} className="eyebrow">Outside</In>
-        <Rise text="Room for the car." from={1} />
-        <Facts from={5} list={[['Carport', '', '2.9 × 5.7 m'], ['Service area', 'Beside the kitchen', '1.3 × 4.2 m'], ['Front yard', '', '5.0 × 1.6 m']]} />
-      </>
-    ),
+    ...story.content(m),
     visit: (
       <>
         <Rise text={`${m.floor} sqm, ready to see.`} />
@@ -103,7 +161,7 @@ export default function ModelStory({ m }) {
         <picture className="story__poster">
           <source media={`not all and ${DESKTOP_QUERY}`} srcSet={rel(M.posters.end.replace(/^\//, ''))} width={M.width} height={M.height} />
           <img src={rel(D.posters.end.replace(/^\//, ''))} width={D.width} height={D.height} loading="lazy" decoding="async"
-            alt={`3D render of the ${m.name} house model from the street: a single-storey house with a steel carport and a wood-slat fence`} />
+            alt={`3D render of the ${m.name} house model from the street: ${story.alt}`} />
         </picture>
         <canvas className="story__canvas" aria-hidden="true" />
         {D.chapters.filter(c => content[c.id]).map(c => (
