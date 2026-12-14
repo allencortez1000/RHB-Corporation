@@ -80,12 +80,13 @@ export const PROJECTS = [
     more: { img: 'hero-signage-1600.jpg', srcset: [['hero-signage-960.jpg', 960], ['hero-signage-1600.jpg', 1600]], pos: '75% 50%', alt: 'The steel letters of the Amica Residences 2 sign, among planting at its entrance', title: 'At the entrance.', text: 'The steel sign of Amica Residences 2, beside its gate. Like the picture at the top of this page, it is a photograph.' },
   },
   {
-    // Called Amica Residences Bataan until 11 December 2026 (its old address redirects: netlify.toml). Its DHSUD
-    // numbers are not confirmed yet, so none is shown. The nearby places and travel times were taken off, and none of
-    // the six house models is offered here.
+    // Called Amica Residences Bataan until 11 December 2026 (its old address redirects: netlify.toml). The nearby
+    // places and travel times were taken off, and none of the six house models is offered here.
     // In Sitio Nag-ilog since 12 December 2026, by the owner's word (the address had been D’Landsource Ville's).
+    // Its DHSUD numbers were read from the certificates the owner showed on 14 December 2026.
     slug: 'amica-residences-parang-4ph', name: 'Amica Residences Parang (4PH)', status: 'dev', models: false,
     where: 'Sitio Nag-ilog, Brgy. Parang, Bagac, Bataan', town: 'Bagac',
+    dhsud: { lts: '0000281', cr: '0000262' },
     title: 'Amica Residences Parang (4PH) | Lots in Sitio Nag-ilog, Bagac',
     desc: 'Amica Residences Parang (4PH), in ongoing development in Sitio Nag-ilog, Brgy. Parang, Bagac, Bataan. See the land and the site plan.',
     intro: 'A subdivision in ongoing development by Rabino Home Builders Corporation in Sitio Nag-ilog, Barangay Parang, Bagac, Bataan, on land that looks toward the mountains.',

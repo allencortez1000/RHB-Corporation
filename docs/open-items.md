@@ -20,7 +20,7 @@ The owner approved the "Website Update Requirements" on 11 December 2026. They w
 
 - **Contact.** Phone (047) 643-0266, which rings the Marketing Department; email `admin@rabinohomebuilders.estate`; Messenger `m.me/rabinohomebuilderscorp`, as before; 158 employees, as before. The earlier phone number and marketing email are gone from every page.
 - **Status of each subdivision.** Amica Residences Orion and Amica Residences 2: Ready for Occupancy (RFO). Amica Residences Parang (4PH), Amica North Residences and D’Landsource Ville: Ongoing Development (changed on 12 December 2026; until then Amica North was RFO and the other two "Under Development"). The status shows on each subdivision's page, its card on Home, its row on Projects, About and the communities panel of the building story on Home.
-- **Amica Residences Parang (4PH)**, called Amica Residences Bataan until that day: renamed everywhere, and its old address redirects to the new one. Its nearby places and travel times are taken off and not replaced by estimates. Its DHSUD numbers stay blank ("Not posted yet") until confirmed. None of the six house models is offered there. Its site plan still hides the out-of-date contact details printed on it ([images.md](images.md)).
+- **Amica Residences Parang (4PH)**, called Amica Residences Bataan until that day: renamed everywhere, and its old address redirects to the new one. Its nearby places and travel times are taken off and not replaced by estimates. Its DHSUD numbers (License to Sell 0000281, Certificate of Registration 0000262) were added on 14 December 2026, from the certificates the owner showed. None of the six house models is offered there. Its site plan still hides the out-of-date contact details printed on it ([images.md](images.md)).
 - **Amica Residences 2.** Its barangay is spelled "Daan Pare".
 - **Amica Coast** is left off the site.
 - **No prices, payment terms, reservation fees, lot sizes or lot types**, for any subdivision or house model. In their place: "Contact Us for Pricing and Payment Terms", "Contact Us for Available Lot Sizes", "Contact Us for Available Lot Types" and "Contact Us for Reservation Fees", each a link to the site visit form, beside the marketing department's phone, email and Messenger. Lots, prices and terms are for the marketing department to give.
@@ -48,10 +48,9 @@ Each of these is left off the page until it comes: no placeholder shows, and not
 | A real photograph of Amica North Residences, which has no picture yet | Its card on Home ("Photographs to follow" until then), its row on Projects, its page | 1 |
 | A real photograph of D’Landsource Ville, whose only picture is its site plan | Its page | 1 |
 | The site development plans of Amica Residences 2 and Amica North Residences | Their pages | 2 |
-| The DHSUD License to Sell and Certificate of Registration numbers of Amica Residences Parang (4PH) | Projects and its page ("Not posted yet" until then) | 2 |
 | The walkthrough videos of the Joyce, Kasandra, Karla, Athena and Hera | Each model's page, and a walkthrough page of its own | 5 |
 | The floor area of each model, confirmed: the plans print none, so the flyers' figures stand | Each model's page | 6 |
-| | **Total** | **22** |
+| | **Total** | **20** |
 
 Also waited for, and not counted there:
 

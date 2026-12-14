@@ -440,6 +440,16 @@ main:focus{outline:none}
   .story__places strong{flex-basis:100%}
   .story__size{font-size:.9375rem}
 }
+/* a house model's story (components/ModelStory.jsx): rooms and their sizes, the size in gold on the right */
+.story__facts{margin-bottom:8px}
+.story__facts li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 20px;padding:12px 0;color:var(--dark)}
+.story__facts li::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:var(--line-strong)}
+.story__facts strong{font:800 clamp(1.25rem,.95rem + 1vw,1.875rem)/1.15 var(--story-font);letter-spacing:-.035em}
+.story__facts .story__size{grid-row:1 / 3}
+.story__note{max-width:40ch;font-size:var(--fs-small);line-height:1.45}
+#from-plan{scroll-margin-top:-16px}
+@media (max-width:767px){.story__facts li{padding:8px 0}}
+@media (min-width:768px) and (min-aspect-ratio:4001/5000) and (max-height:600px){.story__facts li{padding:6px 0}.story__facts strong{font-size:1.125rem}}
 .story__steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}
 .story__steps li{display:flex;align-items:center;gap:12px;font:700 clamp(1rem,.88rem + .55vw,1.375rem)/1.2 var(--story-font);letter-spacing:-.02em}
 .story__sn{flex:none;display:grid;place-items:center;width:clamp(32px,2.6vw,40px);aspect-ratio:1;border-radius:50%;background:var(--dark);color:#fff;font:800 .9375rem/1 var(--story-font);text-shadow:none}

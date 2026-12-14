@@ -125,7 +125,7 @@ Content
 
 - [ ] The owner has reviewed the staging site, page by page.
 - [ ] The built pages show no price, payment term, reservation fee, lot size or lot type, and no old contact detail. A quick check: search the HTML in `site/` for `₱`, `Pag-IBIG`, `275-0482` and `gmail`, and for `KULANG`: none should be found.
-- [ ] Every status label is the one the owner gave, and no DHSUD number that is not confirmed is shown or implied (Amica Residences Parang (4PH) says "Not posted yet").
+- [ ] Every status label is the one the owner gave, and no DHSUD number that is not confirmed is shown or implied.
 - [ ] The pictures, site plans and floor plans show, and none of the architect's sheets or the client's originals is reachable from the site.
 - [ ] The original logo is in place, if supplied, and the favicons and sharing picture were made again from it.
 

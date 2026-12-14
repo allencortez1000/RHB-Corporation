@@ -15,6 +15,8 @@
 //              public/assets/img, made by _build/make-plans.mjs. They also give the number of storeys.
 //   where      the slug of the project in PROJECTS where the finished house of the walkthrough stands
 //   isNew      the flyer announces the model as newly launched
+//   story      the scroll story from the floor plan to the finished house, right after the heading (components/
+//              ModelStory.jsx, docs/melvin-story.md). The Melvin's is the only one
 //   walk       the virtual walkthrough (src/pages/Walkthrough.jsx), when there is one: see below. The Melvin's is the
 //              only one; the other five are waited for and show none (KULANG.md)
 //   photos, ideas   Joyce only: photographs of a finished house (the owner confirmed them on 11 December 2026), and
@@ -33,6 +35,7 @@ export const MODELS = [
       ['ground', 'Floor plan of the Melvin, with measurements in millimetres: the carpark, the service area, the kitchen, the dining area, the living room, the common toilet and bath, and bedrooms 1 and 2'],
     ],
     where: 'amica-residences-2',
+    story: true,
     // The walkthrough: the developer's 40-second video (client-photos/video/melvin_walkthrough.mp4, 1920 x 1080, no
     // sound), cut into 10 pictures a second by _build/make-walk-frames.mjs (public/assets/walk/melvin/). The page draws
     // them as the visitor scrolls (src/pages/Walkthrough.jsx). The video opens on the logo, then moves through the house

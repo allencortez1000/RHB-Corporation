@@ -1,6 +1,8 @@
 // One house model. Rendered once for each entry in MODELS (src/data/models.js).
-// The heading is a black band with the model's render beside the text, whole, and its four numbers below it. Then:
-// what the house includes and where it is offered, the floor plans, the walkthrough when there is one, photographs of
+// The heading is a black band with the model's render beside the text, whole, and its four numbers below it. Then the
+// scroll story from the floor plan to the finished house, when the model has one (story, the Melvin's only). Then:
+// what the house includes and where it is offered, the floor plans (not when there is a story: it shows the plan, so
+// the owner had the plan section taken off the Melvin's page on 14 December 2026), the walkthrough when there is one, photographs of
 // a finished house (Joyce), the price section (no prices: the approved lines, ASK in facts.js), sample interiors
 // (Joyce), and the other models. The sections alternate white and mist in the order they come.
 import SIZES from '../data/img-sizes.json';
@@ -8,6 +10,7 @@ import { ASK, PROJECTS } from '../data/facts.js';
 import { MODELS } from '../data/models.js';
 import { cx, useLinks } from '../lib/links.jsx';
 import { ModelTile, PriceAsk, WalkIn } from '../components/sections.jsx';
+import ModelStory from '../components/ModelStory.jsx';
 import { Btn, Count, Crumbs, Go, Img, K, Pending, R, RiseNow, Words, srcsetOf } from '../components/ui.jsx';
 import { Zoom, useViewer } from '../components/Viewer.jsx';
 
@@ -127,6 +130,8 @@ export default function ModelPage({ m }) {
         </div>
       </section>
 
+      {m.story && <ModelStory m={m} />}
+
       <section className={tone()} aria-labelledby="in-h">
         <div className="container split split--even">
           <div className="split__text">
@@ -134,7 +139,7 @@ export default function ModelPage({ m }) {
             <Words as="h2" id="in-h" text="What it includes." />
             <dl className="spec">
               <div><dt>Offered in</dt><dd><ul className="offered">{OFFERED.map(x => <li key={x.slug}><a className="link" href={page('projects/' + x.slug)}>{x.name}</a></li>)}</ul></dd></div>
-              <div><dt>Floor plan</dt><dd>{m.plans ? <a className="link" href="#plan">{m.plans.length > 1 ? floorNames(m.plans) : 'Single storey'}</a> : <K what={`floor plan ng ${m.name}`} />}</dd></div>
+              <div><dt>Floor plan</dt><dd>{m.plans ? <a className="link" href={m.story ? '#from-plan' : '#plan'}>{m.plans.length > 1 ? floorNames(m.plans) : 'Single storey'}</a> : <K what={`floor plan ng ${m.name}`} />}</dd></div>
             </dl>
             <p className="note">A model offered in a project is not a promise of a unit ready now. Ask our marketing department which units are available.</p>
             {!m.walk && <Pending what={`walkthrough video ng ${m.name}`} />}
@@ -144,7 +149,7 @@ export default function ModelPage({ m }) {
         </div>
       </section>
 
-      {m.plans && <Plans m={m} cls={tone()} />}
+      {m.plans && !m.story && <Plans m={m} cls={tone()} />}
 
       {m.walk && <WalkIn m={m} place={place} cls={n++ % 2 && 'section--cream'} />}
 
