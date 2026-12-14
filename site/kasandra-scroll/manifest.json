@@ -1,0 +1,149 @@
+{
+  "name": "Joyce house model - from plan to house",
+  "backgroundColor": "#E4E4DF",
+  "progressNote": "Chapter ranges are scroll progress 0..1 across the scrub range. The frames are rendered from the Joyce's floor plans by _build/kasandra/render.mjs, which reads the counts, sizes and chapter ranges from this file: change a range, render again (docs/kasandra-story.md).",
+  "sequences": {
+    "desktop": {
+      "path": "/kasandra-scroll/desktop/{index}.webp",
+      "indexPad": 4,
+      "frameCount": 240,
+      "width": 1600,
+      "height": 900,
+      "scrub": {
+        "start": 0,
+        "end": 239
+      },
+      "pinLength": "600%",
+      "posters": {
+        "end": "/kasandra-scroll/poster-desktop-end.webp"
+      },
+      "chapters": [
+        {
+          "id": "intro",
+          "beat": "the ground floor plan, whole from the first frame, with its dimensions",
+          "range": [
+            0,
+            0.16
+          ],
+          "position": "bottom-left"
+        },
+        {
+          "id": "rooms",
+          "beat": "the ground floor fills room by room, with their names and sizes",
+          "range": [
+            0.17,
+            0.32
+          ],
+          "position": "top-left"
+        },
+        {
+          "id": "ground",
+          "beat": "the ground floor walls rise, the furniture and the stairs follow",
+          "range": [
+            0.335,
+            0.49
+          ],
+          "position": "top-left"
+        },
+        {
+          "id": "upstairs",
+          "beat": "the second floor comes down on them, its walls rise; the two bedrooms",
+          "range": [
+            0.505,
+            0.66
+          ],
+          "position": "top-left"
+        },
+        {
+          "id": "outside",
+          "beat": "the finishes, the roofs, the balcony railing, the gates and the fence",
+          "range": [
+            0.675,
+            0.83
+          ],
+          "position": "top-left"
+        },
+        {
+          "id": "visit",
+          "beat": "the finished house from the street, the lamps on",
+          "range": [
+            0.845,
+            1
+          ],
+          "position": "bottom-center"
+        }
+      ]
+    },
+    "mobile": {
+      "path": "/kasandra-scroll/mobile/{index}.webp",
+      "indexPad": 4,
+      "frameCount": 160,
+      "width": 720,
+      "height": 1280,
+      "scrub": {
+        "start": 0,
+        "end": 159
+      },
+      "pinLength": "500%",
+      "posters": {
+        "end": "/kasandra-scroll/poster-mobile-end.webp"
+      },
+      "chapters": [
+        {
+          "id": "intro",
+          "beat": "the ground floor plan, whole from the first frame, with its dimensions",
+          "range": [
+            0,
+            0.16
+          ],
+          "position": "top"
+        },
+        {
+          "id": "rooms",
+          "beat": "the ground floor fills room by room, with their names and sizes",
+          "range": [
+            0.17,
+            0.32
+          ],
+          "position": "top"
+        },
+        {
+          "id": "ground",
+          "beat": "the ground floor walls rise, the furniture and the stairs follow",
+          "range": [
+            0.335,
+            0.49
+          ],
+          "position": "top"
+        },
+        {
+          "id": "upstairs",
+          "beat": "the second floor comes down on them, its walls rise; the two bedrooms",
+          "range": [
+            0.505,
+            0.66
+          ],
+          "position": "top"
+        },
+        {
+          "id": "outside",
+          "beat": "the finishes, the roofs, the balcony railing, the gates and the fence",
+          "range": [
+            0.675,
+            0.83
+          ],
+          "position": "top"
+        },
+        {
+          "id": "visit",
+          "beat": "the finished house from the street, the lamps on",
+          "range": [
+            0.845,
+            1
+          ],
+          "position": "bottom"
+        }
+      ]
+    }
+  }
+}
