@@ -16,8 +16,8 @@
 //   where      the slug of the project in PROJECTS where the finished house of the walkthrough stands
 //   isNew      the flyer announces the model as newly launched
 //   story      the scroll story from the floor plan to the finished house, right after the heading (components/
-//              ModelStory.jsx, docs/melvin-story.md, docs/joyce-story.md, docs/kasandra-story.md): the Melvin, the
-//              Joyce and the Kasandra
+//              ModelStory.jsx, docs/melvin-story.md, docs/joyce-story.md, docs/kasandra-story.md,
+//              docs/karla-story.md): the Melvin, the Joyce, the Kasandra and the Karla
 //   walk       the virtual walkthrough (src/pages/Walkthrough.jsx), when there is one: see below. The Melvin's is the
 //              only one; the other five are waited for and show none (KULANG.md)
 //   photos, ideas   Joyce only: photographs of a finished house (the owner confirmed them on 11 December 2026), and
@@ -102,6 +102,7 @@ export const MODELS = [
       ['second', 'Second floor plan of the Karla, with measurements in millimetres: the master’s bedroom with its own toilet and bath, bedrooms 1 and 2, a second living room, a second common toilet and bath, two balconies and the stairs'],
     ],
     where: null,
+    story: true,
   },
   {
     slug: 'athena', name: 'Athena',

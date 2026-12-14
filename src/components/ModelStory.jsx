@@ -1,14 +1,15 @@
-// On the page of a house model with a story (Melvin, Joyce, Kasandra), right after its heading: the house drawn from its floor
+// On the page of a house model with a story (Melvin, Joyce, Kasandra, Karla), right after its heading: the house drawn from its floor
 // plan to the finished house as the page scrolls, with the size of each room on the way. The same engine as the
 // building story on Home (lib/story.js) and the same look (site.css, "Home: the building story"), with each house's own
 // frames and timing (public/<slug>-scroll/manifest.json, rendered by _build/<slug>/render.mjs).
 //
 // Still (no JavaScript, reduced motion, ?nomotion, Save-Data): the last frame as a picture, with the first panel only.
-// See docs/melvin-story.md, docs/joyce-story.md and docs/kasandra-story.md.
+// See docs/melvin-story.md, docs/joyce-story.md, docs/kasandra-story.md and docs/karla-story.md.
 import { Fragment, useEffect, useRef, useState } from 'react';
 import MELVIN from '../../public/melvin-scroll/manifest.json';
 import JOYCE from '../../public/joyce-scroll/manifest.json';
 import KASANDRA from '../../public/kasandra-scroll/manifest.json';
+import KARLA from '../../public/karla-scroll/manifest.json';
 import { cx, useLinks } from '../lib/links.jsx';
 import { still } from '../lib/reveal.js';
 import { DESKTOP_QUERY, startStory } from '../lib/story.js';
@@ -165,6 +166,48 @@ const STORIES = {
           <In as="p" i={0} className="eyebrow">Outside</In>
           <Rise text="Room for the car." from={1} />
           <Facts from={5} list={[['Carpark', '', '2.8 × 4.4 m'], ['Balcony', 'Before bedroom 1, and on along the front', '2.8 × 3.5 m'], ['Garden area', 'Before the living room', '3.2 × 1.4 m']]} />
+        </>
+      ),
+    }),
+  },
+  karla: {
+    manifest: KARLA,
+    alt: 'a two-storey house with a glass balcony, behind a fence clad in white marble',
+    content: m => ({
+      intro: (
+        <>
+          <In as="p" i={0} className="eyebrow">From plan to house</In>
+          <Rise text={`The ${m.name}, from its plan.`} from={1} />
+          <In as="p" i={6} className="story__lede">Two storeys with {m.floor} sqm of floor area, on a plan 8 by 9.9 metres, carpark and service area included.</In>
+        </>
+      ),
+      rooms: (
+        <>
+          <In as="p" i={0} className="eyebrow">Room by room</In>
+          <Rise text="Three bedrooms on two floors." from={1} />
+          <In as="p" i={6} className="story__lede">Living room, dining, kitchen and a common CR downstairs; three bedrooms, a second living room, two more toilet and baths and a balcony upstairs.</In>
+          <In as="p" i={7} className="story__note">{NOTE}</In>
+        </>
+      ),
+      ground: (
+        <>
+          <In as="p" i={0} className="eyebrow">Ground floor</In>
+          <Rise text="Living, dining and kitchen." from={1} />
+          <Facts from={5} list={[['Living room', 'At the front', '3.1 × 3.8 m'], ['Dining', 'Open to the living room', '3.1 × 2.7 m'], ['Kitchen', 'Beside the dining', '3.3 × 2.8 m'], ['Common CR', 'Under the stairs', '2.0 × 1.2 m']]} />
+        </>
+      ),
+      upstairs: (
+        <>
+          <In as="p" i={0} className="eyebrow">{m.bedrooms} bedrooms</In>
+          <Rise text="Three bedrooms upstairs." from={1} />
+          <Facts from={4} list={[['Master’s bedroom', 'At the front, with its own T&B', '3.3 × 4.9 m'], ['Bedroom 1', 'Onto the balcony', '3.1 × 2.5 m'], ['Bedroom 2', 'At the back', '3.3 × 2.8 m'], ['Living room 2', 'At the top of the stairs', '3.1 × 2.8 m']]} />
+        </>
+      ),
+      outside: (
+        <>
+          <In as="p" i={0} className="eyebrow">Outside</In>
+          <Rise text="Room for the car." from={1} />
+          <Facts from={5} list={[['Carpark', 'With the carport', '3.3 × 5.9 m'], ['Balcony', 'Along the front and the side', '1.0 m deep'], ['Service area', 'Along the side', '1.6 × 7.8 m']]} />
         </>
       ),
     }),

@@ -1,7 +1,7 @@
 {
-  "name": "Joyce house model - from plan to house",
+  "name": "Kasandra house model - from plan to house",
   "backgroundColor": "#E4E4DF",
-  "progressNote": "Chapter ranges are scroll progress 0..1 across the scrub range. The frames are rendered from the Joyce's floor plans by _build/kasandra/render.mjs, which reads the counts, sizes and chapter ranges from this file: change a range, render again (docs/kasandra-story.md).",
+  "progressNote": "Chapter ranges are scroll progress 0..1 across the scrub range. The frames are rendered from the Kasandra's floor plans by _build/kasandra/render.mjs, which reads the counts, sizes and chapter ranges from this file: change a range, render again (docs/kasandra-story.md).",
   "sequences": {
     "desktop": {
       "path": "/kasandra-scroll/desktop/{index}.webp",
