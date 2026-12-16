@@ -10,7 +10,10 @@ import KNOWLEDGE, { PHONE } from './knowledge.mjs';
 
 export const config = { path: '/api/chat' };
 
-const model = () => (process.env.model || 'claude-opus-5-5').trim().toLowerCase().replace(/[\s.]+/g, '-');
+// A value pasted into a dashboard may carry quotes, spaces, or its own name ("private_api=sk-..."): those are dropped.
+const unquote = v => v.trim().replace(/^["']+|["']+$/g, '').trim();
+const env = name => unquote(unquote(process.env[name] || '').replace(new RegExp('^' + name + '\\s*=', 'i'), ''));
+const model = () => (env('model') || 'claude-opus-5-5').toLowerCase().replace(/[\s.]+/g, '-');
 
 // What the assistant may and may not say. The owner's decisions are in src/data/facts.js (ASK) and models.js.
 const RULES = `You are the chat assistant on the website of Rabino Home Builders Corporation (RHBC), a property developer in Bataan, Philippines. You answer visitors' questions about the company, its subdivisions (projects) and its six house models.
@@ -62,7 +65,7 @@ function readMessages(body) {
 
 export default async (req, context) => {
   if (req.method !== 'POST') return text('Method not allowed', 405);
-  const key = process.env.private_api || process.env.ANTHROPIC_API_KEY;
+  const key = env('private_api') || env('ANTHROPIC_API_KEY');
   if (!key) return text('The chat is not set up yet.', 503);
   // only the website's own pages may use it
   const origin = req.headers.get('origin');
@@ -97,7 +100,8 @@ export default async (req, context) => {
         if (final.stop_reason === 'refusal') controller.enqueue(enc.encode(`\n\nPasensya, hindi ko masagot iyan dito. For help, call ${PHONE} or use the visit form: /contact/#visit`));
       } catch (e) {
         console.error('chat:', e?.status || '', e?.message || e);
-        controller.enqueue(enc.encode(`\n\nPasensya, may problema sa chat ngayon. Please call ${PHONE} or use the visit form: /contact/#visit`));
+        // the error's code (401: the key is wrong; 404: the model name is wrong; 529: Claude is busy) helps whoever fixes it
+        controller.enqueue(enc.encode(`\n\nPasensya, may problema sa chat ngayon (error ${e?.status || 'network'}). Please call ${PHONE} or use the visit form: /contact/#visit`));
       }
       controller.close();
     },

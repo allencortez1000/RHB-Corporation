@@ -38,6 +38,17 @@ The key never goes in the repository: this repository is public. `.env` is in `.
 
 Netlify installs `@anthropic-ai/sdk` from `package.json` and bundles the function (`[functions]` in `netlify.toml`).
 
+The value is read leniently: quotes around it, spaces, or the name pasted in front (`private_api=sk-ant-…`) are dropped. When a question fails, the chat's answer ends with a code, and the function's log (**Logs > Functions > chat** in Netlify) has the full error:
+
+| What the chat says | Why | What to do |
+|---|---|---|
+| "the chat is not available right now" | `/api/chat` gave no answer: the variable is missing (503), or the function is not deployed (404) | Add `private_api` with the **Functions** scope, then deploy again |
+| "may problema sa chat ngayon (error 401)" | The key is wrong or was revoked | Paste the key again, exactly as platform.claude.com shows it, and deploy again |
+| "(error 404)" | The `model` value is not a model name | Delete `model`, or set it to `claude-opus-5-5`, and deploy again |
+| "(error 400)" | The account has no credit, or the request was refused | Check **Billing** on platform.claude.com, then the log |
+| "(error 429)" or "(error 529)" | Too many requests on the account, or Claude is busy | Wait, then try again |
+| "(error network)" | Netlify could not reach the Claude API | Try again; if it lasts, check the log |
+
 The cost is billed by Anthropic for each question, on the account the key belongs to. Watch it under **Usage** on platform.claude.com, and set a monthly spend limit there.
 
 ## Trying it on the working computer
