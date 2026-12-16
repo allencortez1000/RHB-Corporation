@@ -17,8 +17,8 @@
 //   isNew      the flyer announces the model as newly launched
 //   story      the scroll story from the floor plan to the finished house, right after the heading (components/
 //              ModelStory.jsx, docs/melvin-story.md, docs/joyce-story.md, docs/kasandra-story.md,
-//              docs/karla-story.md, docs/athena-story.md): the Melvin, the Joyce, the Kasandra, the Karla and the
-//              Athena
+//              docs/karla-story.md, docs/athena-story.md, docs/hera-story.md): the Melvin, the Joyce, the Kasandra,
+//              the Karla, the Athena and the Hera
 //   walk       the virtual walkthrough (src/pages/Walkthrough.jsx), when there is one: see below. The Melvin's is the
 //              only one; the other five are waited for and show none (KULANG.md)
 //   photos, ideas   Joyce only: photographs of a finished house (the owner confirmed them on 11 December 2026), and
@@ -131,6 +131,7 @@ export const MODELS = [
       ['roofdeck', 'Roof deck plan of the Hera, with measurements in millimetres: an open roof deck and the stairs up to it'],
     ],
     where: null, isNew: true,
+    story: true,
   },
 ];
 

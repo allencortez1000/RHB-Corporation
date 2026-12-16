@@ -1,7 +1,7 @@
 // One house model. Rendered once for each entry in MODELS (src/data/models.js).
 // The heading is a black band with the model's render beside the text, whole, and its four numbers below it. Then the
 // scroll story from the floor plan to the finished house, when the model has one (story: the Melvin, the Joyce, the
-// Kasandra, the Karla and the Athena). Then:
+// Kasandra, the Karla, the Athena and the Hera). Then:
 // what the house includes and where it is offered, the floor plans (not when there is a story: it shows the plan, so
 // the owner had the plan section taken off the Melvin's page on 14 December 2026), the walkthrough when there is one, photographs of
 // a finished house (Joyce), the price section (no prices: the approved lines, ASK in facts.js), sample interiors

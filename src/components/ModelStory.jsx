@@ -1,16 +1,17 @@
-// On the page of a house model with a story (Melvin, Joyce, Kasandra, Karla, Athena), right after its heading: the house drawn from its floor
+// On the page of a house model with a story (Melvin, Joyce, Kasandra, Karla, Athena, Hera), right after its heading: the house drawn from its floor
 // plan to the finished house as the page scrolls, with the size of each room on the way. The same engine as the
 // building story on Home (lib/story.js) and the same look (site.css, "Home: the building story"), with each house's own
 // frames and timing (public/<slug>-scroll/manifest.json, rendered by _build/<slug>/render.mjs).
 //
 // Still (no JavaScript, reduced motion, ?nomotion, Save-Data): the last frame as a picture, with the first panel only.
-// See docs/melvin-story.md, docs/joyce-story.md, docs/kasandra-story.md, docs/karla-story.md and docs/athena-story.md.
+// See docs/melvin-story.md, docs/joyce-story.md, docs/kasandra-story.md, docs/karla-story.md, docs/athena-story.md and docs/hera-story.md.
 import { Fragment, useEffect, useRef, useState } from 'react';
 import MELVIN from '../../public/melvin-scroll/manifest.json';
 import JOYCE from '../../public/joyce-scroll/manifest.json';
 import KASANDRA from '../../public/kasandra-scroll/manifest.json';
 import KARLA from '../../public/karla-scroll/manifest.json';
 import ATHENA from '../../public/athena-scroll/manifest.json';
+import HERA from '../../public/hera-scroll/manifest.json';
 import { cx, useLinks } from '../lib/links.jsx';
 import { still } from '../lib/reveal.js';
 import { DESKTOP_QUERY, startStory } from '../lib/story.js';
@@ -251,6 +252,48 @@ const STORIES = {
           <In as="p" i={0} className="eyebrow">Outside and on top</In>
           <Rise text="Room for the car, and a roof deck." from={1} />
           <Facts from={8} list={[['Garage', 'Under the master’s bedroom', '3.6 × 3.8 m'], ['Carport', 'Before the garage, to the gate', '3.6 × 3.1 m'], ['Roof deck', 'Up a third flight, with a pergola', '3.6 × 9.3 m']]} />
+        </>
+      ),
+    }),
+  },
+  hera: {
+    manifest: HERA,
+    alt: 'a white house with an arch lined in brick, a curved brick corner and a tall grey frame, behind a black gate with the number 28',
+    content: m => ({
+      intro: (
+        <>
+          <In as="p" i={0} className="eyebrow">From plan to house</In>
+          <Rise text={`The ${m.name}, from its plan.`} from={1} />
+          <In as="p" i={6} className="story__lede">Two storeys and a roof deck, with {m.floor} sqm of floor area, on a lot 8 by 15 metres, garage included.</In>
+        </>
+      ),
+      rooms: (
+        <>
+          <In as="p" i={0} className="eyebrow">Room by room</In>
+          <Rise text="Four bedrooms on two floors." from={1} />
+          <In as="p" i={6} className="story__lede">Living, dining and kitchen, bedroom 1, a T&amp;B and a powder room downstairs; the master’s bedroom, bedrooms 2 and 3 and two T&amp;B upstairs; and a roof deck on top.</In>
+          <In as="p" i={7} className="story__note">{NOTE}</In>
+        </>
+      ),
+      ground: (
+        <>
+          <In as="p" i={0} className="eyebrow">Ground floor</In>
+          <Rise text="Living, dining and a bedroom." from={1} />
+          <Facts from={5} list={[['Living area', 'At the front, onto the porch', '4.8 × 2.9 m'], ['Dining area', 'Open to the kitchen', '4.7 × 4.2 m'], ['Kitchen', 'At the back, with an island', '3.4 × 2.1 m'], ['Bedroom 1', 'On the ground floor', '3.4 × 3.1 m']]} />
+        </>
+      ),
+      upstairs: (
+        <>
+          <In as="p" i={0} className="eyebrow">{m.bedrooms} bedrooms</In>
+          <Rise text="Three more bedrooms upstairs." from={1} />
+          <Facts from={4} list={[['Master’s bedroom', 'At the front, with its T&B and balcony', '5.6 × 2.9 m'], ['Bedroom 2', 'At the back', '3.5 × 3.1 m'], ['Bedroom 3', 'At the back', '3.4 × 3.1 m'], ['T&B', 'Off the hall', '2.4 × 2.6 m']]} />
+        </>
+      ),
+      outside: (
+        <>
+          <In as="p" i={0} className="eyebrow">Outside and on top</In>
+          <Rise text="Room for the car, and a roof deck." from={1} />
+          <Facts from={8} list={[['Garage', 'Beside the living area, to the gate', '3.2 × 5.8 m'], ['Balcony', 'Behind the arch', '0.85 m deep'], ['Roof deck', 'Up a third flight, part under a roof', '6.8 × 11.0 m']]} />
         </>
       ),
     }),
