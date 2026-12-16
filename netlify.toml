@@ -7,6 +7,13 @@
 [build]
   publish = "site"
 
+# The chat's server side (netlify/functions/chat/), at /api/chat. Netlify bundles it with its one dependency,
+# @anthropic-ai/sdk. It needs the environment variable private_api (the Claude API key), and optionally model, set in
+# the Netlify dashboard (docs/chat.md).
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
 # Amica Residences Bataan was renamed Amica Residences Parang (4PH) on 11 December 2026: its old address
 # leads to the new one.
 [[redirects]]

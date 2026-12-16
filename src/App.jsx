@@ -4,6 +4,7 @@ import { PageContext } from './lib/links.jsx';
 import Intro from './components/Intro.jsx';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
+import Chat from './components/Chat.jsx';
 
 export default function App({ p, Body }) {
   if (p.immersive) {
@@ -21,6 +22,7 @@ export default function App({ p, Body }) {
         <Body {...(p.props || {})} />
       </main>
       {!p.bare && <Footer p={p} />}
+      <Chat />
     </PageContext.Provider>
   );
 }

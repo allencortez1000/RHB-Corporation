@@ -19,6 +19,11 @@ _qa-shots/
 _design-directions/
 .claude/
 
+# Secrets: the Claude API key for the chat (private_api) lives here on the working computer, and in Netlify's
+# environment variables for the live site. Never commit it.
+.env
+.env.*
+
 # Made by every build
 node_modules/
 _build/.ssr/

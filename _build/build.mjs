@@ -70,7 +70,7 @@ await build({
 // Imported by its plain address: the page chunks import shared code back from this same file,
 // and a query string here would load it twice, with two copies of the page context.
 const ssr = await import(pathToFileURL(join(SSR_OUT, 'entry-server.mjs')).href);
-const { PAGES, SITE_URL, TODAY, documentHtml, render } = ssr;
+const { PAGES, SITE_URL, TODAY, documentHtml, render, F, PROJECTS, STATUS, ASK, MODELS } = ssr;
 
 // What each page links: the hashed entry script, the chunks to preload, and the stylesheet with a fingerprint.
 const manifestFile = join(OUT, '.vite', 'manifest.json');
@@ -103,6 +103,41 @@ for (const p of PAGES) {
   }));
 }
 rmSync(SSR_OUT, { recursive: true, force: true });
+
+/* ---------- 3b. what the chat knows ---------- */
+// The chat (netlify/functions/chat/) answers from what the website says, and nothing else: the facts in src/data,
+// then the words of every page's <main>, as plain text. Written again by every build, so the chat stays in step with
+// the site. Pages with nothing to tell (the 404, the thank-you page) are left out.
+const pageText = html => (html.match(/<main\b[\s\S]*?<\/main>/)?.[0] || '')
+  .replace(/<(script|style|svg|noscript|template)\b[\s\S]*?<\/\1>/g, ' ')
+  .replace(/<img\b[^>]*\balt="([^"]*)"[^>]*>/g, (_, alt) => (alt ? ` [picture: ${alt}] ` : ' '))
+  .replace(/<(br|\/p|\/h[1-6]|\/li|\/dt|\/dd|\/tr|\/figcaption|\/blockquote|\/div|\/section)\b[^>]*>/gi, '\n')
+  .replace(/<\/(td|th)>/gi, ' | ')
+  .replace(/<[^>]+>/g, ' ')
+  .replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
+  .replace(/&#x27;|&#39;|&rsquo;/g, '’').replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d))
+  .split('\n').map(l => l.replace(/\s+/g, ' ').trim()).filter(Boolean)
+  .filter((l, i, a) => l !== a[i - 1])
+  .join('\n');
+const facts = [
+  `Company: ${F.name}. ${F.tagline} Office: ${F.street}, ${F.town}, ${F.province} ${F.zip}. Phone: ${F.phone} (${F.phoneTo}). Email: ${F.email}. Office hours: ${F.hours}. Facebook: ${F.fb}. Messenger: ${F.messenger}. Visit form: /contact/#visit.`,
+  `Approved words for what the website does not give: ${Object.values(ASK).join('; ')}.`,
+  'Projects (subdivisions):',
+  ...PROJECTS.map(x => `- ${x.name}: ${x.where}. Status: ${STATUS[x.status]}. DHSUD License to Sell no. ${[].concat(x.dhsud?.lts || []).join(' and ') || 'not posted'}, Certificate of Registration no. ${x.dhsud?.cr || 'not posted'}. House models offered: ${x.models ? 'the six house models' : 'none'}. Page: /projects/${x.slug}/`),
+  'House models (smallest first):',
+  ...MODELS.map(m => `- ${m.name}${m.isNew ? ' (newly launched)' : ''}: ${m.floor} sqm floor area, ${m.plans.length === 3 ? 'two storeys and a roof deck' : m.plans.length === 2 ? 'two storeys' : 'single storey'}, ${m.bedrooms} bedrooms, ${m.baths} toilet and bath. Includes: ${m.rooms.join(', ')}. ${m.intro} Page: /house-models/${m.slug}/${m.walk ? ` Virtual walkthrough: /house-models/${m.slug}/walkthrough/` : ''}`),
+].join('\n');
+const pagesText = [];
+for (const p of PAGES) {
+  if (p.is404 || /thank-you/.test(p.path)) continue;
+  const t = pageText(readFileSync(join(OUT, p.path), 'utf8'));
+  if (t) pagesText.push(`=== PAGE /${p.path.replace(/index\.html$/, '')} (${p.title}) ===\n${t}`);
+}
+const knowledge = `FACTS\n${facts}\n\nTHE PAGES, WORD FOR WORD\n\n${pagesText.join('\n\n')}`;
+const chatDir = join(ROOT, 'netlify', 'functions', 'chat');
+mkdirSync(chatDir, { recursive: true });
+writeFileSync(join(chatDir, 'knowledge.mjs'), `// Written by \`npm run build\` (_build/build.mjs) from the built pages. Do not edit: change the site, then build.\nexport const PHONE = ${JSON.stringify(F.phone)};\nexport default ${JSON.stringify(knowledge)};\n`, 'utf8');
+console.log(`chat knowledge: ${pagesText.length} pages, ${Math.round(knowledge.length / 1000)}k characters`);
 
 /* ---------- 4. sitemap, robots, checks, KULANG.md ---------- */
 const clean = p => `${SITE_URL}/${p.replace(/index\.html$/, '')}`;

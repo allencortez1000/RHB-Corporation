@@ -21,9 +21,29 @@ const notFoundPage = {
   },
 };
 
+// /api/chat runs the chat's Netlify function here too, with the key from .env (never committed), so the chat can be
+// tried before it goes live. On Netlify the same function is served by Netlify itself (netlify.toml).
+const chatApi = {
+  name: 'rhb-chat',
+  configurePreviewServer(server) {
+    if (existsSync(new URL('./.env', import.meta.url))) process.loadEnvFile(new URL('./.env', import.meta.url));
+    server.middlewares.use('/api/chat', async (req, res) => {
+      const { default: handler } = await import('./netlify/functions/chat/chat.mjs');
+      const chunks = [];
+      for await (const c of req) chunks.push(c);
+      const request = new Request(`http://${req.headers.host}/api/chat`, { method: req.method, headers: req.headers, body: req.method === 'POST' ? Buffer.concat(chunks) : undefined });
+      const response = await handler(request, { ip: req.socket.remoteAddress });
+      res.statusCode = response.status;
+      response.headers.forEach((v, k) => res.setHeader(k, v));
+      if (response.body) for await (const c of response.body) res.write(c);
+      res.end();
+    });
+  },
+};
+
 export default defineConfig({
   appType: 'mpa',
   build: { outDir: 'site' },
   preview: { host: '127.0.0.1' },
-  plugins: [notFoundPage],
+  plugins: [chatApi, notFoundPage],
 });
