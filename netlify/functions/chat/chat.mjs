@@ -78,7 +78,9 @@ export default async (req, context) => {
   const messages = readMessages(body);
   if (!messages) return text('Bad request', 400);
 
-  const client = new Anthropic({ apiKey: key });
+  // The address and the key are given here, not read from the environment: Netlify's AI Gateway sets its own
+  // ANTHROPIC_BASE_URL (and token) in every function, and the SDK would send our key there, which answers 401.
+  const client = new Anthropic({ apiKey: key, authToken: null, baseURL: 'https://api.anthropic.com' });
   const enc = new TextEncoder();
   const stream = new ReadableStream({
     async start(controller) {

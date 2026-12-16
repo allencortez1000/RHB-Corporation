@@ -43,7 +43,7 @@ The value is read leniently: quotes around it, spaces, or the name pasted in fro
 | What the chat says | Why | What to do |
 |---|---|---|
 | "the chat is not available right now" | `/api/chat` gave no answer: the variable is missing (503), or the function is not deployed (404) | Add `private_api` with the **Functions** scope, then deploy again |
-| "may problema sa chat ngayon (error 401)" | The key is wrong or was revoked | Paste the key again, exactly as platform.claude.com shows it, and deploy again |
+| "may problema sa chat ngayon (error 401)" | The key is wrong or was revoked. (Another cause, found on 16 December 2026 when the chat worked locally but gave 401 on Netlify: Netlify's AI Gateway can set `ANTHROPIC_BASE_URL` in every function, and the SDK would send the key there. The function now names `https://api.anthropic.com` itself, so that cannot happen.) | Paste the key again, exactly as platform.claude.com shows it, and deploy again |
 | "(error 404)" | The `model` value is not a model name | Delete `model`, or set it to `claude-opus-5-5`, and deploy again |
 | "(error 400)" | The account has no credit, or the request was refused | Check **Billing** on platform.claude.com, then the log |
 | "(error 429)" or "(error 529)" | Too many requests on the account, or Claude is busy | Wait, then try again |
