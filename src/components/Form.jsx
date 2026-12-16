@@ -6,13 +6,13 @@
 // The hidden form-name field tells Netlify which form a request belongs to; bot-field is a trap for spam robots
 // (a person never sees it, so a request with it filled in is dropped by Netlify).
 import { useEffect, useRef, useState } from 'react';
-import { F, PROJECTS } from '../data/facts.js';
+import { ALL_PROJECTS, F } from '../data/facts.js';
 import { MODELS } from '../data/models.js';
 import { FORM_ACTION, FORM_NAMES } from '../settings.js';
 import { cx, useLinks } from '../lib/links.jsx';
 import { Icon } from './ui.jsx';
 
-const CHOICES = ['Not sure yet', ...PROJECTS.map(x => x.name), ...MODELS.map(m => `${m.name} house model`)];
+const CHOICES = ['Not sure yet', ...ALL_PROJECTS.map(x => x.name), ...MODELS.map(m => `${m.name} house model`)];
 
 const RULES = {
   name: v => (v.trim().length >= 2 ? '' : 'Please write your name, at least 2 characters.'),

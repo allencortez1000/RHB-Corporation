@@ -5,7 +5,7 @@ import { PAGES } from './data/pages.js';
 import { takeKulang } from './components/ui.jsx';
 
 export { PAGES };
-export { SITE_URL, TODAY, F, PROJECTS, STATUS, ASK } from './data/facts.js';
+export { SITE_URL, TODAY, F, PROJECTS, UPCOMING, STATUS, ASK } from './data/facts.js';
 export { MODELS } from './data/models.js';
 export { documentHtml } from './lib/seo.js';
 

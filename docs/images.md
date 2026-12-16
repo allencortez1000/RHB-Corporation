@@ -123,6 +123,11 @@ Site plans:
 | `amica-orion-site-plan.jpg` | Amica Residences Orion page |
 | `amica-parang-site-plan.jpg` | Amica Residences Parang (4PH) page |
 | `dlandsource-ville-site-plan.jpg` | D’Landsource Ville: its card, its row and its page |
+| `amica-mariveles-site-plan.jpg` (1600 px wide) | Amica Residences Mariveles (4PH): its row on Projects and its page |
+| `amica-calapan-site-plan.jpg` (2400 px wide, the plan is long and narrow) | Amica Residences Calapan (4PH): its row and its page |
+| `amica-executive-villas-site-plan.jpg` (1400 px wide) | Amica Executive Villas: its row and its page |
+
+The three upcoming plans (16 December 2026) come from the developer's site development plan PDFs, kept in `client-photos/site-plans/` and not published. Each PDF was turned into a 6500-pixel PNG with `_build/pdf-to-png.ps1`, and the drawing of the plan was cut from it in headless Chrome. The cuts leave out the title block (the owner's, architect's and engineers' names and PRC numbers), the table of lot sizes, and the vicinity maps (the Mariveles and Executive Villas maps name the owners of neighbouring land and their TCT numbers). On the Mariveles plan, the note on the neighbouring lot below Block 14 (its lot number, area, owner and TCT number) is painted white. Cadastral lot numbers along the edges ("Lot 464, Mariveles Cadastre") stay: they name no one. The lot sizes printed on each lot stay, at the owner's word.
 
 Floor plans, labelled "Floor plan", made by `_build/make-plans.mjs` and not by `make-images.ps1` ([content-guide.md](content-guide.md)):
 

@@ -15,6 +15,9 @@ The content follows the owner's approved update requirements of 11 December 2026
 | Amica Residences Parang (4PH) | `/projects/amica-residences-parang-4ph/` (the old `/projects/amica-residences-bataan/` leads here) | In the dropdown | Yes |
 | Amica North Residences | `/projects/amica-north-residences/` | In the dropdown | Yes |
 | D’Landsource Ville | `/projects/dlandsource-ville/` | In the dropdown | Yes |
+| Amica Residences Mariveles (4PH), upcoming | `/projects/amica-residences-mariveles-4ph/` | In the dropdown | Yes |
+| Amica Residences Calapan (4PH), upcoming | `/projects/amica-residences-calapan-4ph/` | In the dropdown | Yes |
+| Amica Executive Villas, upcoming | `/projects/amica-executive-villas/` | In the dropdown | Yes |
 | House Models | `/house-models/` | Yes, with a dropdown | Yes |
 | Six house model pages: Melvin, Joyce, Kasandra, Karla, Athena, Hera | `/house-models/<name>/`, such as `/house-models/melvin/` | In the dropdown | Yes |
 | The Melvin walkthrough | `/house-models/melvin/walkthrough/` | No | Yes |
@@ -58,7 +61,8 @@ Title: "Rabino Home Builders Corporation | Property Developer in Bataan"
 Title: "Projects in Bagac and Orion, Bataan | Rabino Home Builders"
 
 1. **Heading.** A photograph of the entrance of Amica Residences 2, its gate and sign, "Subdivisions in Bagac and Orion." with the introduction "Three in Bagac and two in Orion, each with its own page.", and a white card with a facts list: the number of subdivisions (counted from `PROJECTS`), the towns, the developer.
-2. **Five rows**, one per subdivision, alternating sides: a picture with its label, and a black plate with the name, place, status, lot types and lot sizes (each the approved "Contact Us for …" line, a link to the form with that subdivision chosen), and the DHSUD License to Sell number (two for Amica North Residences). Amica North Residences has no picture yet: its row shows "Photographs to follow" in the picture's place.
+2. **Five rows**, one per subdivision on sale, alternating sides: a picture with its label, and a black plate with the name, place, status, lot types and lot sizes (each the approved "Contact Us for …" line, a link to the form with that subdivision chosen), and the DHSUD License to Sell number (two for Amica North Residences). Amica North Residences has no picture yet: its row shows "Photographs to follow" in the picture's place.
+3. **"Coming in 2027."** On cream, the three upcoming projects (`UPCOMING` in `facts.js`, added on 16 December 2026 at the owner's request): Amica Residences Mariveles (4PH) in Brgy. Batangas II, Mariveles, Bataan; Amica Residences Calapan (4PH) in Brgy. Canubing I, Calapan, Oriental Mindoro, the first project outside Bataan; and Amica Executive Villas in Brgy. Santo Domingo, Orion, Bataan. Each has a row like the ones above, with "Upcoming (2027)" as its status, and a page of its own whose button reads "Ask about this project", and whose house models section says the six models "will be offered" there (the owner's word). Each shows its site development plan ("Where the lots are."), and the plan is also the picture of its row, labelled "Site plan", as D’Landsource Ville's is. The owner asked for the plans on 16 December 2026; they are cut without the title block, the table of lot sizes, the vicinity maps and a neighbouring lot's title number ([images.md](images.md)). The lot sizes printed on the drawings stay, which the owner accepted; the words of the site still give none. The Home carousel, the building story, the ticker and the counts on Projects keep to the five on sale; the menu, the footer, the visit form's choices and the chat list all eight.
 
 ## A subdivision page
 

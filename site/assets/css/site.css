@@ -809,6 +809,8 @@ main:focus{outline:none}
 .status--rfo{background:var(--gold);color:var(--ink)}
 .status--dev{box-shadow:inset 0 0 0 2px currentColor}
 .on-dark .status--dev{color:#fff}
+.status--soon{box-shadow:inset 0 0 0 2px var(--gold);color:var(--gold-ink)}
+.on-dark .status--soon{color:var(--gold-light)}
 .sband__status{margin:-4px 0 18px}
 
 /* the approved lines in place of a price (PriceAsk in sections.jsx): wide links on a band of sunlight */

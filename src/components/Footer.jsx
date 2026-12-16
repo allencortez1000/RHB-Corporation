@@ -1,7 +1,7 @@
 // The footer is the page's closing call to action, then the link columns and the legal line.
 // On Contact and Thank you the form half is left out, because those pages already hold the form or its answer.
 import { useEffect, useState } from 'react';
-import { F, PROJECTS } from '../data/facts.js';
+import { ALL_PROJECTS, F } from '../data/facts.js';
 import { cx, useLinks } from '../lib/links.jsx';
 import Form from './Form.jsx';
 import { Address, Bg, Email, Icon, R, Words } from './ui.jsx';
@@ -54,7 +54,7 @@ export default function Footer({ p }) {
           <div className="foot-col">
             <h2 className="foot-h">Projects</h2>
             <ul>
-              {PROJECTS.map(x => <li key={x.slug}><a href={page('projects/' + x.slug)}>{x.name}</a></li>)}
+              {ALL_PROJECTS.map(x => <li key={x.slug}><a href={page('projects/' + x.slug)}>{x.name}</a></li>)}
               <li><a href={page('projects')}>All projects</a></li>
             </ul>
           </div>

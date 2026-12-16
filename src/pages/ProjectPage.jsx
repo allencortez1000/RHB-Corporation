@@ -43,7 +43,7 @@ export default function ProjectPage({ x }) {
             <RiseNow id="p-h" text={x.name} />
             <p className="sband__status"><Status x={x} /></p>
             <p className="lede">{x.intro}</p>
-            <Btn to={visitUrl(x.name)}>Book a site visit</Btn>
+            <Btn to={visitUrl(x.name)}>{x.status === 'soon' ? 'Ask about this project' : 'Book a site visit'}</Btn>
           </div>
           {photo ? (
             <figure className={x.card.sign ? 'sband__pic sband__pic--sign' : 'sband__pic'}>
@@ -100,7 +100,9 @@ export default function ProjectPage({ x }) {
             <header className="section__head">
               <p className="eyebrow">House models</p>
               <Words as="h2" id="models-h" text="Six models to choose from." />
-              <R as="p" className="lede" delay={80}>All six house models are offered in {x.name}. Ask our marketing department which units are available now.</R>
+              <R as="p" className="lede" delay={80}>{x.status === 'soon'
+                ? `All six house models will be offered in ${x.name}. Ask our marketing department about them.`
+                : `All six house models are offered in ${x.name}. Ask our marketing department which units are available now.`}</R>
             </header>
             <ul className="mtiles mtiles--more mtiles--six">
               {MODELS.map((m, i) => (

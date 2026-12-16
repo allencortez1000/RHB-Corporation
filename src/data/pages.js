@@ -12,13 +12,13 @@
 //   immersive the page is <main> alone, with no header, footer or logo entrance (a walkthrough)
 //   share     a different sharing picture (none set yet)
 //   schema    extra structured data for this page
-import { PROJECTS } from './facts.js';
+import { ALL_PROJECTS } from './facts.js';
 import { MODELS } from './models.js';
 import { canonical } from '../lib/links.jsx';
 
 const place = x => ({
   '@type': 'Place', name: x.name, description: x.intro,
-  address: { '@type': 'PostalAddress', addressLocality: x.town, addressRegion: 'Bataan', addressCountry: 'PH' },
+  address: { '@type': 'PostalAddress', addressLocality: x.town, addressRegion: x.province || 'Bataan', addressCountry: 'PH' },
   url: canonical(`projects/${x.slug}/index.html`),
 });
 // A house model's search description: its size and rooms, from its data. No price: the site gives none.
@@ -37,7 +37,7 @@ export const PAGES = [
     title: 'Projects in Bagac and Orion, Bataan | Rabino Home Builders',
     desc: 'The subdivisions of Rabino Home Builders Corporation in Bagac and Orion, Bataan: where each one is, its status and licences, and how to book a site visit.',
   },
-  ...PROJECTS.map(x => ({
+  ...ALL_PROJECTS.map(x => ({
     path: `projects/${x.slug}/index.html`, module: 'src/pages/ProjectPage.jsx', load: () => import('../pages/ProjectPage.jsx').then(m => m.default),
     props: { x }, section: 'projects', crumbs: [['Projects', 'projects'], [x.name, `projects/${x.slug}`]],
     title: x.title, desc: x.desc, schema: [place(x)],

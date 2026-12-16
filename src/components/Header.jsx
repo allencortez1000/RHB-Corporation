@@ -1,13 +1,13 @@
 // The skip link, the header with the menu and the "Book a site visit" button, and the phone menu (the drawer).
 import { useEffect, useRef, useState } from 'react';
-import { F, NAV, PROJECTS } from '../data/facts.js';
+import { ALL_PROJECTS, F, NAV } from '../data/facts.js';
 import { MODELS } from '../data/models.js';
 import { cx, useLinks } from '../lib/links.jsx';
 import { Icon, Img } from './ui.jsx';
 
 // The two menu items with a panel: the page of the section, and each of its pages. [path, name, line under it]
 const PANELS = {
-  projects: { sr: 'Show the subdivisions', all: 'The subdivisions, side by side', list: PROJECTS.map(x => ['projects/' + x.slug, x.name, x.where]) },
+  projects: { sr: 'Show the subdivisions', all: 'The subdivisions, side by side', list: ALL_PROJECTS.map(x => ['projects/' + x.slug, x.name, x.status === 'soon' ? `Upcoming 2027 · ${x.town}, ${x.province}` : x.where]) },
   'house-models': { sr: 'Show the house models', all: 'Six models, side by side', list: MODELS.map(m => ['house-models/' + m.slug, m.name, `${m.floor} sqm, ${m.bedrooms} bedrooms, ${m.baths} ${m.baths > 1 ? 'baths' : 'bath'}`]) },
 };
 
@@ -145,7 +145,7 @@ export default function Header({ p }) {
             {drawerLink('projects', 'Projects')}
             <li>
               <ul className="drawer__sub">
-                {PROJECTS.map(x => <li key={x.slug}><a href={page('projects/' + x.slug)} aria-current={here('projects/' + x.slug)}>{x.name}</a></li>)}
+                {ALL_PROJECTS.map(x => <li key={x.slug}><a href={page('projects/' + x.slug)} aria-current={here('projects/' + x.slug)}>{x.name}</a></li>)}
               </ul>
             </li>
             {drawerLink('house-models', 'House Models')}

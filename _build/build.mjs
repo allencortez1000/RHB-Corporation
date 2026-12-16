@@ -70,7 +70,7 @@ await build({
 // Imported by its plain address: the page chunks import shared code back from this same file,
 // and a query string here would load it twice, with two copies of the page context.
 const ssr = await import(pathToFileURL(join(SSR_OUT, 'entry-server.mjs')).href);
-const { PAGES, SITE_URL, TODAY, documentHtml, render, F, PROJECTS, STATUS, ASK, MODELS } = ssr;
+const { PAGES, SITE_URL, TODAY, documentHtml, render, F, PROJECTS, UPCOMING, STATUS, ASK, MODELS } = ssr;
 
 // What each page links: the hashed entry script, the chunks to preload, and the stylesheet with a fingerprint.
 const manifestFile = join(OUT, '.vite', 'manifest.json');
@@ -124,6 +124,8 @@ const facts = [
   `Approved words for what the website does not give: ${Object.values(ASK).join('; ')}.`,
   'Projects (subdivisions):',
   ...PROJECTS.map(x => `- ${x.name}: ${x.where}. Status: ${STATUS[x.status]}. DHSUD License to Sell no. ${[].concat(x.dhsud?.lts || []).join(' and ') || 'not posted'}, Certificate of Registration no. ${x.dhsud?.cr || 'not posted'}. House models offered: ${x.models ? 'the six house models' : 'none'}. Page: /projects/${x.slug}/`),
+  'Upcoming projects (announced for 2027; each page shows its site development plan; no lot details, prices or DHSUD numbers posted yet):',
+  ...UPCOMING.map(x => `- ${x.name}: ${x.where}. Status: ${STATUS[x.status]}. House models: ${x.models ? 'the six house models will be offered' : 'none yet'}. Page: /projects/${x.slug}/`),
   'House models (smallest first):',
   ...MODELS.map(m => `- ${m.name}${m.isNew ? ' (newly launched)' : ''}: ${m.floor} sqm floor area, ${m.plans.length === 3 ? 'two storeys and a roof deck' : m.plans.length === 2 ? 'two storeys' : 'single storey'}, ${m.bedrooms} bedrooms, ${m.baths} toilet and bath. Includes: ${m.rooms.join(', ')}. ${m.intro} Page: /house-models/${m.slug}/${m.walk ? ` Virtual walkthrough: /house-models/${m.slug}/walkthrough/` : ''}`),
 ].join('\n');

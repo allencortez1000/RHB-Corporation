@@ -220,13 +220,13 @@ export function Communities() {
 }
 
 // One project row on Projects: a picture with its label, and a black plate. The rows are the page's sections, so their names are h2.
-export function ProjectRow({ x, i }) {
+export function ProjectRow({ x, i, h: H = 'h2' }) {
   const { page } = useLinks();
   return (
     <article className={cx('prow', i % 2 && 'prow--flip', x.card?.sign && 'prow--sign')}>
       <R as="figure" kind="cover" className="prow__media"><ProjectPic x={x} sizes="(min-width: 900px) 56vw, 100vw" /></R>
       <R className="prow__plate on-dark" delay={120}>
-        <h2 className="prow__name">{x.name}</h2>
+        <H className="prow__name">{x.name}</H>
         <p className="prow__where"><Icon.pin />{x.where}</p>
         <dl className="spec">
           <div><dt>Status</dt><dd>{STATUS[x.status]}</dd></div>

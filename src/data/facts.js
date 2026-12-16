@@ -38,7 +38,8 @@ export const ASK = {
 
 // A project's development status, as the owner gave it.
 // dev was "Under Development" until 12 December 2026, when it became "Ongoing Development".
-export const STATUS = { rfo: 'Ready for Occupancy (RFO)', dev: 'Ongoing Development' };
+// soon: an upcoming project, announced for 2027 (the owner's word, 16 December 2026).
+export const STATUS = { rfo: 'Ready for Occupancy (RFO)', dev: 'Ongoing Development', soon: 'Upcoming (2027)' };
 
 // status is a key of STATUS.
 // models: the six house models are offered there (all but Amica Residences Parang (4PH)). Offered is not a promise
@@ -121,6 +122,49 @@ export const PROJECTS = [
   },
 ];
 // Amica Coast, in the company profile, is left off the site at the owner's word (11 December 2026).
+
+// The upcoming projects, for 2027, added on 16 December 2026 from their site development plans (client-photos/, not
+// published). Kept apart from PROJECTS, so the five subdivisions on sale keep their own counts, carousel and wording; each
+// still has a page of its own (ALL_PROJECTS). Their plans are shown, at the owner's word (16 December 2026), cut
+// from the drawings without the title block (people's names, PRC numbers), the table of lot sizes, the vicinity maps,
+// and the note on the neighbouring lot's title in Mariveles (docs/images.md). The lot sizes printed on the plans stay:
+// the owner accepted that; the site's words still give none (ASK). All six house models will be offered on them (the
+// owner's word, 16 December 2026). No DHSUD numbers are posted yet. Amica Residences Calapan (4PH) is the first project
+// outside Bataan, so each one names its province.
+export const UPCOMING = [
+  {
+    slug: 'amica-residences-mariveles-4ph', name: 'Amica Residences Mariveles (4PH)', status: 'soon', models: true,
+    where: 'Brgy. Batangas II, Mariveles, Bataan', town: 'Mariveles', province: 'Bataan',
+    title: 'Amica Residences Mariveles (4PH) | Upcoming in Mariveles, Bataan',
+    desc: 'Amica Residences Mariveles (4PH), an upcoming subdivision by Rabino Home Builders Corporation in Brgy. Batangas II, Mariveles, Bataan, for 2027.',
+    intro: 'An upcoming subdivision by Rabino Home Builders Corporation in Barangay Batangas II, Mariveles, Bataan, planned for 2027.',
+    card: { img: 'amica-mariveles-site-plan.jpg', alt: 'Site development plan of Amica Residences Mariveles (4PH)', tag: 'Site plan', plan: true },
+    plan: { img: 'amica-mariveles-site-plan.jpg', alt: 'Site development plan of Amica Residences Mariveles (4PH), showing its lots, roads, park and commercial area' },
+    more: null,
+  },
+  {
+    slug: 'amica-residences-calapan-4ph', name: 'Amica Residences Calapan (4PH)', status: 'soon', models: true,
+    where: 'Brgy. Canubing I, Calapan, Oriental Mindoro', town: 'Calapan', province: 'Oriental Mindoro',
+    title: 'Amica Residences Calapan (4PH) | Upcoming in Calapan, Mindoro',
+    desc: 'Amica Residences Calapan (4PH), an upcoming subdivision by Rabino Home Builders Corporation in Brgy. Canubing I, Calapan, Oriental Mindoro, for 2027.',
+    intro: 'An upcoming subdivision by Rabino Home Builders Corporation in Barangay Canubing I, Calapan, Oriental Mindoro, planned for 2027: the company’s first project outside Bataan.',
+    card: { img: 'amica-calapan-site-plan.jpg', alt: 'Site development plan of Amica Residences Calapan (4PH)', tag: 'Site plan', plan: true },
+    plan: { img: 'amica-calapan-site-plan.jpg', alt: 'Site development plan of Amica Residences Calapan (4PH), showing its lots, roads and park' },
+    more: null,
+  },
+  {
+    slug: 'amica-executive-villas', name: 'Amica Executive Villas', status: 'soon', models: true,
+    where: 'Brgy. Santo Domingo, Orion, Bataan', town: 'Orion', province: 'Bataan',
+    title: 'Amica Executive Villas | Upcoming in Santo Domingo, Orion, Bataan',
+    desc: 'Amica Executive Villas, an upcoming subdivision by Rabino Home Builders Corporation in Brgy. Santo Domingo, Orion, Bataan, for 2027.',
+    intro: 'An upcoming subdivision by Rabino Home Builders Corporation in Barangay Santo Domingo, Orion, Bataan, planned for 2027.',
+    card: { img: 'amica-executive-villas-site-plan.jpg', alt: 'Site development plan of Amica Executive Villas', tag: 'Site plan', plan: true },
+    plan: { img: 'amica-executive-villas-site-plan.jpg', alt: 'Site development plan of Amica Executive Villas, showing its lots, roads and park' },
+    more: null,
+  },
+];
+// Every project with a page: the five on sale, then the upcoming ones
+export const ALL_PROJECTS = [...PROJECTS, ...UPCOMING];
 
 // The house models are in models.js.
 
