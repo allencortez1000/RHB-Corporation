@@ -117,6 +117,12 @@ Any static host works. Point it at the `site/` folder with no build command. Two
 - The headers in `netlify.toml`, in the new host's own format.
 - The 404 page. `site/404.html` is found automatically by Netlify and GitHub Pages. Other hosts may need to be told.
 
+### Vercel
+
+A Vercel project was made from the repository on 16 December 2026, while Netlify was skipping deploys. `vercel.json` tells Vercel to publish `site/` as it is, with no build (without it Vercel published `public/` and every page was a 404), and carries the headers and the redirect from `netlify.toml`. The chat runs there through `api/chat.mjs`, which calls the same code as the Netlify function; it needs `private_api` (and optionally `model`) in the Vercel project's Environment Variables, then a redeploy.
+
+**The site visit form does not work on Vercel.** It is sent through Netlify Forms, which exist only on Netlify; on Vercel a request fails and the visitor is told to call or message instead. Before Vercel can be the real host, the form needs another way to reach the office's inbox (an email service with its own key), which has not been chosen.
+
 ## Going live
 
 The site goes on `rabinohomebuilders.estate` only after the checks below and the owner's word to release it. Review happens on the staging site first. What is still open is in [open-items.md](open-items.md).
