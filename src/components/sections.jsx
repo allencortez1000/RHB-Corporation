@@ -103,7 +103,7 @@ const AUTO = 5000;   // also the length of ccar-fill in site.css
 const wrap = (n, m) => ((n % m) + m) % m;
 const two = k => String(k).padStart(2, '0');
 
-export function Communities() {
+export function Communities({ onFront }) {
   const { page } = useLinks();
   const [pos, setPos] = useState(0);                // which place of the ring is in front; grows without end
   const [drag, setDrag] = useState(0);              // places moved by a drag still under way, fractional
@@ -116,6 +116,7 @@ export function Communities() {
   const n = PROJECTS.length, at = wrap(pos, n), x = PROJECTS[at];
   const playing = auto && !stopped && !drag && !Object.values(hold).some(Boolean);
   useEffect(() => { setAuto(!still() && 'IntersectionObserver' in window); }, []);
+  useEffect(() => { onFront?.(at); }, [at, onFront]);
   useEffect(() => {
     const el = ref.current;
     if (!auto || !el) return undefined;
@@ -171,14 +172,15 @@ export function Communities() {
           {Array.from({ length: RING }, (_, j) => {
             const d = wrap(j - p + RING / 2, RING) - RING / 2;   // where this place stands from the front, in places
             const y = PROJECTS[wrap(j, n)];
+            const c = y.ccar || y.card;   // a picture of its own for the carousel, where it has one
             const far = Math.abs(d);
             return (
               <a key={j} className={cx('ccar__card', far < 0.5 && 'is-on', far > 2.4 && 'is-off')} href={page('projects/' + y.slug)}
                 tabIndex={-1} aria-hidden="true" draggable={false}
                 style={{ '--d': d.toFixed(3), '--c': Math.max(0, 1 - far).toFixed(3), zIndex: 10 - Math.round(far) }}
                 onClick={e => { if (Math.round(d) !== 0) { e.preventDefault(); setPos(q => q + Math.round(d)); } }}>
-                {y.card
-                  ? <span className={cx('ccar__pic', y.card.plan && 'ccar__pic--plan')}><Img file={y.card.img} srcset={y.card.srcset} alt="" sizes="(min-width: 960px) 640px, 80vw" />{y.card.tag && <span className="tag">{y.card.tag}</span>}</span>
+                {c
+                  ? <span className={cx('ccar__pic', c.plan && 'ccar__pic--plan')}><Img file={c.img} srcset={c.srcset} alt="" sizes="(min-width: 960px) 640px, 80vw" />{c.tag && <span className="tag">{c.tag}</span>}</span>
                   : <span className="ccar__pic ccar__pic--none"><Pending what={`totoong larawan ng ${y.name}`}><span className="ccar__wait"><Icon.ridge /><span>Photographs to follow</span></span></Pending></span>}
               </a>
             );
@@ -215,6 +217,21 @@ export function Communities() {
           </button>
         )}
       </div>
+    </div>
+  );
+}
+
+// Behind Our communities on Home: the picture of the community in front of the carousel (at), whole, in black and white
+// under the dark tint, as behind "Come see it for yourself."; one layer for each, the one in front fading in.
+export function CommunitiesBg({ at }) {
+  return (
+    <div className="bg bg--whole bg--ccar" aria-hidden="true">
+      {PROJECTS.map((y, k) => (y.ccar || y.card) && (
+        <div key={y.slug} className={cx('bg__layer', k === at && 'is-on')}>
+          <Img file={(y.ccar || y.card).img} srcset={(y.ccar || y.card).srcset} alt="" sizes="100vw" />
+        </div>
+      ))}
+      <span className="bg__tint bg__tint--dark" />
     </div>
   );
 }

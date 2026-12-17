@@ -70,6 +70,9 @@ export const PROJECTS = [
     // The owner's drone photographs of 17 December 2026 (sent as "Amica Residences 1"). The whole subdivision (aerial)
     // stands in the plan's section, with the plan small in its corner, so the two do not look like the same picture
     // twice (the owner's word, the same day); its houses are a set of their own (houses), kept apart as asked.
+    // In the Home carousel (and behind it) the drone photograph of the whole subdivision, not the gate: the owner's word,
+    // 17 December 2026. Its page and its row on Projects keep the gate, since the drone photograph is on its page already.
+    ccar: { img: 'amica-orion-aerial-1600.jpg', srcset: [['amica-orion-aerial-960.jpg', 960], ['amica-orion-aerial-1600.jpg', 1600]] },
     aerial: { img: 'amica-orion-aerial-1600.jpg', srcset: [['amica-orion-aerial-960.jpg', 960], ['amica-orion-aerial-1600.jpg', 1600]], alt: 'Aerial photograph of the whole of Amica Residences Orion: its long straight roads among forest, the guardhouse at its gate, the houses built so far and its water tank at the far end', text: 'The whole subdivision from the air, in a photograph: its long, straight roads, the guardhouse at the gate, the houses built so far, and the water tank at the far end.' },
     more: null,
     houses: {

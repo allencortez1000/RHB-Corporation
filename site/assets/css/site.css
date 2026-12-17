@@ -543,6 +543,11 @@ main:focus{outline:none}
 .bg__layer img{filter:grayscale(1)}
 .bg__tint--cream{background:rgb(245 241 234 / .9)}
 .bg__tint--dark{background:rgb(20 20 20 / .88)}
+/* bg--whole: not enlarged for the drift and kept still, so as much of the picture shows as the section allows */
+.bg--whole .bg__layer{inset:0;animation:none !important}
+.bg--ccar .bg__layer{opacity:0;transition:opacity .9s ease}
+.bg--ccar .bg__layer.is-on{opacity:1}
+.nomotion .bg--ccar .bg__layer{transition:none}
 
 /* ---------- Home: our communities, a panorama carousel ---------- */
 /* The cards stand round a ring seen from outside. Each card is set by its place from the front, --d (fractional while

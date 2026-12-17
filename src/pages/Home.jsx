@@ -4,10 +4,11 @@ import { MODELS } from '../data/models.js';
 import { useLinks } from '../lib/links.jsx';
 import BuildStory from '../components/BuildStory.jsx';
 import Facade from '../components/Facade.jsx';
-import { Communities, PhotoBand, Steps, Ticker } from '../components/sections.jsx';
+import { Communities, CommunitiesBg, PhotoBand, Steps, Ticker } from '../components/sections.jsx';
 import { Bg, Go, Icon, Img, R, Words, srcsetOf } from '../components/ui.jsx';
 
 export default function Home() {
+  const [front, setFront] = useState(0);   // the community in front of the carousel, for the picture behind it
   const { page } = useLinks();
   // the house model whose render shows beside the list (the one the pointer or the keyboard is on), and the one before
   // it, which stays under the new one until it has risen over it
@@ -28,14 +29,17 @@ export default function Home() {
       <BuildStory />
       <Ticker />
 
-      <section className="section section--ccar on-dark" id="communities" aria-labelledby="comm-h">
+      {/* Behind it, since 17 December 2026 (the owner's word), the picture of the community in front of the carousel,
+          whole and dark, as the photograph behind "Come see it for yourself."; it changes as the carousel turns. */}
+      <section className="section section--ccar on-dark has-bg" id="communities" aria-labelledby="comm-h">
+        <CommunitiesBg at={front} />
         <div className="container">
           <header className="section__head section__head--center">
             <p className="eyebrow">Projects</p>
             <Words as="h2" id="comm-h" text="Our communities." />
             <R as="p" className="lede" delay={80}>In Bagac and Orion, Bataan.</R>
           </header>
-          <Communities />
+          <Communities onFront={setFront} />
           <p className="section__more section__more--center"><Go to={page('projects')}>See all projects</Go></p>
         </div>
       </section>
