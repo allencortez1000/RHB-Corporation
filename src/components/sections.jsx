@@ -76,7 +76,7 @@ function ProjectPic({ x, sizes }) {
   }
   return (
     <>
-      <div className={cx('frame', x.card.sign ? 'frame--169 frame--still' : 'frame--43', x.card.plan && 'frame--plan')}>
+      <div className={cx('frame', x.card.sign || x.card.wide ? 'frame--169 frame--still' : 'frame--43', x.card.plan && 'frame--plan')}>
         <Img file={x.card.img} srcset={x.card.srcset} alt={x.card.alt} sizes={sizes} />
       </div>
       {x.card.tag && <span className="tag">{x.card.tag}</span>}
@@ -223,7 +223,7 @@ export function Communities() {
 export function ProjectRow({ x, i, h: H = 'h2' }) {
   const { page } = useLinks();
   return (
-    <article className={cx('prow', i % 2 && 'prow--flip', x.card?.sign && 'prow--sign')}>
+    <article className={cx('prow', i % 2 && 'prow--flip', (x.card?.sign || x.card?.wide) && 'prow--sign')}>
       <R as="figure" kind="cover" className="prow__media"><ProjectPic x={x} sizes="(min-width: 900px) 56vw, 100vw" /></R>
       <R className="prow__plate on-dark" delay={120}>
         <H className="prow__name">{x.name}</H>

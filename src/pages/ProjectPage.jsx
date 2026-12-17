@@ -1,7 +1,8 @@
 // One subdivision. Rendered once for each entry in PROJECTS.
 // The heading is a black band with the project's picture beside the text, and its facts on a white card.
 // A project with no photograph (its only picture is its site plan, or it has none yet) shows the card in the picture's
-// place. The site plan has a section of its own when there is one. Then the six house models where they are offered,
+// place. The site plan has a section of its own when there is one, then a second picture (more) and photographs of
+// its houses (houses), when it has them. Then the six house models where they are offered,
 // and the price section: the approved lines in place of prices and lots (the owner's word, 11 December 2026), the
 // marketing department's channels and the DHSUD numbers.
 // What is still to come (photographs, a site plan, licence numbers) is left off the page and listed in KULANG.md.
@@ -17,7 +18,20 @@ export default function ProjectPage({ x }) {
   const photo = !!x.card && !x.card.plan;
   const planUrl = x.plan && asset('img/' + x.plan.img);
   // the site plan opens on the whole screen, from the picture or from the link beside it
-  const planView = useViewer(x.plan ? [{ file: x.plan.img, alt: x.plan.alt, tag: 'Site plan' }] : [], `Site development plan of ${x.name}`);
+  // aerial: a photograph of the whole site, shown in the plan's place with the plan small in its corner, so the two
+  // read as one picture (the owner's wish, 17 December 2026); both open on the whole screen, the photograph first
+  const air = x.plan && x.aerial;
+  const planList = x.plan ? [{ file: x.plan.img, alt: x.plan.alt, tag: 'Site plan' }] : [];
+  // aerial.also: a second photograph that fades in and out over the first (frame--fade), and opens after it
+  const airPics = air ? [{ file: x.aerial.img, alt: x.aerial.alt }, ...(x.aerial.also ? [{ file: x.aerial.also.img, alt: x.aerial.also.alt }] : [])] : [];
+  const planView = useViewer([...airPics, ...planList], air ? `The site of ${x.name}: aerial photographs and the site development plan` : `Site development plan of ${x.name}`);
+  const planAt = airPics.length;
+  // site: aerial photographs of the whole site where there is no site plan yet (Amica Residences 2), never labelled
+  // "Site plan": the first large, the others under it, all opening on the whole screen
+  const sitePics = !x.plan && x.site ? x.site.list.map(([file, small, alt]) => ({ file, small, alt })) : [];
+  const siteView = useViewer(sitePics, `Aerial photographs of ${x.name}`);
+  // photographs of its houses, three to a row (four with cols: 4), each opening on the whole screen
+  const houseView = useViewer(x.houses ? x.houses.list.map(([file, , alt]) => ({ file, alt })) : [], `Photographs of houses in ${x.name}`);
   // the sections after the heading alternate white and mist, whichever of them this project has
   let n = 0;
   const tone = () => (n++ % 2 ? 'section--cream' : '');
@@ -46,8 +60,12 @@ export default function ProjectPage({ x }) {
             <Btn to={visitUrl(x.name)}>{x.status === 'soon' ? 'Ask about this project' : 'Book a site visit'}</Btn>
           </div>
           {photo ? (
-            <figure className={x.card.sign ? 'sband__pic sband__pic--sign' : 'sband__pic'}>
-              <div className={x.card.sign ? 'frame frame--169 frame--still' : 'frame frame--43'}><Img file={x.card.img} srcset={x.card.srcset} alt={x.card.alt} sizes="(min-width: 900px) 46vw, 100vw" eager /></div>
+            <figure className={x.card.sign || x.card.wide ? 'sband__pic sband__pic--sign' : 'sband__pic'}>
+              <div className={cx(x.card.sign || x.card.wide ? 'frame frame--169 frame--still' : 'frame frame--43', x.card.also && 'frame--fade')}>
+                <Img file={x.card.img} srcset={x.card.srcset} alt={x.card.alt} sizes="(min-width: 900px) 46vw, 100vw" eager />
+                {/* also: a second photograph that fades in and out over the first, here only (CSS: frame--fade) */}
+                {x.card.also && <Img file={x.card.also.img} srcset={x.card.also.srcset} alt={x.card.also.alt} cls="frame__also" sizes="(min-width: 900px) 46vw, 100vw" now />}
+              </div>
               {x.card.tag && <span className="tag">{x.card.tag}</span>}
             </figure>
           ) : glance}
@@ -62,27 +80,68 @@ export default function ProjectPage({ x }) {
         <section className={cx('section', tone())} aria-labelledby="plan-h">
           <div className="container split split--plan">
             <header className="split__text">
-              <p className="eyebrow">Site development plan</p>
+              <p className="eyebrow">{air ? 'The site' : 'Site development plan'}</p>
               <Words as="h2" id="plan-h" text="Where the lots are." />
-              <p>The plan as published by the developer, with its lots and its roads.</p>
-              <p><Go to={planUrl} onClick={planView.open(0)}>See the plan on the whole screen</Go></p>
+              {air && <p>{x.aerial.text}</p>}
+              <p>{air ? 'In the corner, the site development plan as published by the developer, with its lots and its roads.' : 'The plan as published by the developer, with its lots and its roads.'}</p>
+              <p><Go to={planUrl} onClick={planView.open(planAt)}>See the plan on the whole screen</Go></p>
             </header>
-            <R as="figure" kind="cover" className="plan">
-              <Zoom file={x.plan.img} onClick={planView.open(0)} label={`Enlarge the site development plan of ${x.name}`}>
-                <Img file={x.plan.img} alt={x.plan.alt} sizes="(min-width: 900px) 60vw, 100vw" eager={!photo} />
-              </Zoom>
-              <span className="tag">Site plan</span>
-            </R>
+            {air ? (
+              <R as="figure" kind="cover" className="plan plan--aerial">
+                <Zoom file={x.aerial.img} onClick={planView.open(0)} label={`Enlarge the aerial photograph of ${x.name}`}>
+                  <div className={cx('frame frame--169 frame--still', x.aerial.also && 'frame--fade')}>
+                    <Img file={x.aerial.img} srcset={x.aerial.srcset} alt={x.aerial.alt} sizes="(min-width: 900px) 60vw, 100vw" eager={!photo} />
+                    {x.aerial.also && <Img file={x.aerial.also.img} srcset={x.aerial.also.srcset} alt={x.aerial.also.alt} cls="frame__also" sizes="(min-width: 900px) 60vw, 100vw" />}
+                  </div>
+                </Zoom>
+                <a className="plan__inset" href={planUrl} onClick={planView.open(planAt)} aria-label={`Enlarge the site development plan of ${x.name}`}>
+                  <Img file={x.plan.img} alt={x.plan.alt} sizes="(min-width: 900px) 22vw, 40vw" />
+                  <span className="tag">Site plan</span>
+                </a>
+              </R>
+            ) : (
+              <R as="figure" kind="cover" className="plan">
+                <Zoom file={x.plan.img} onClick={planView.open(0)} label={`Enlarge the site development plan of ${x.name}`}>
+                  <Img file={x.plan.img} alt={x.plan.alt} sizes="(min-width: 900px) 60vw, 100vw" eager={!photo} />
+                </Zoom>
+                <span className="tag">Site plan</span>
+              </R>
+            )}
           </div>
           {planView.viewer}
         </section>
-      ) : <Pending what={`site development plan ng ${x.name}`} />}
+      ) : (
+        <Pending what={`site development plan ng ${x.name}`}>
+          {x.site && (
+            <section className={cx('section', tone())} aria-labelledby="plan-h">
+              <div className="container split split--plan">
+                <header className="split__text">
+                  <p className="eyebrow">The site</p>
+                  <Words as="h2" id="plan-h" text="Where the lots are." />
+                  <p>{x.site.text}</p>
+                  <p><Go to={asset('img/' + sitePics[0].file)} onClick={siteView.open(0)}>See them on the whole screen</Go></p>
+                </header>
+                <div className="sitepics">
+                  {sitePics.map((p, i) => (
+                    <R as="figure" kind="cover" key={p.file} delay={i * 90}>
+                      <Zoom file={p.file} onClick={siteView.open(i)} label={`Enlarge: ${p.alt}`}>
+                        <div className="frame frame--169 frame--still"><Img file={p.file} srcset={[[p.small, 960], [p.file, 1600]]} alt={p.alt} sizes={i ? '(min-width: 900px) 30vw, 50vw' : '(min-width: 900px) 60vw, 100vw'} /></div>
+                      </Zoom>
+                    </R>
+                  ))}
+                </div>
+              </div>
+              {siteView.viewer}
+            </section>
+          )}
+        </Pending>
+      )}
 
       {x.more && (
         <section className={cx('section', tone())} aria-labelledby="more-h">
           <div className="container split split--flip">
             <R as="figure" kind="cover">
-              <div className="frame frame--43"><Img file={x.more.img} srcset={x.more.srcset} pos={x.more.pos} alt={x.more.alt} sizes="(min-width: 900px) 50vw, 100vw" /></div>
+              <div className={x.more.wide ? 'frame frame--169 frame--still' : 'frame frame--43'}><Img file={x.more.img} srcset={x.more.srcset} pos={x.more.pos} alt={x.more.alt} sizes="(min-width: 900px) 50vw, 100vw" /></div>
               {x.more.tag && <span className="tag">{x.more.tag}</span>}
             </R>
             <div className="split__text">
@@ -91,6 +150,28 @@ export default function ProjectPage({ x }) {
               <p>{x.more.text}</p>
             </div>
           </div>
+        </section>
+      )}
+
+      {x.houses && (
+        <section className={cx('section', tone())} aria-labelledby="houses-h">
+          <div className="container">
+            <header className="section__head">
+              <p className="eyebrow">{x.houses.eyebrow || 'The houses'}</p>
+              <Words as="h2" id="houses-h" text={x.houses.title} />
+              <R as="p" className="lede" delay={80}>{x.houses.text}</R>
+            </header>
+            <div className={cx('gallery', x.houses.cols === 4 ? 'gallery--4' : 'gallery--3')}>
+              {x.houses.list.map(([file, small, alt], i) => (
+                <R as="figure" kind="cover" key={file} delay={i * 90}>
+                  <Zoom file={file} onClick={houseView.open(i)} label={`Enlarge: ${alt}`}>
+                    <div className="frame frame--169"><Img file={file} srcset={[[small, 960], [file, 1600]]} alt={alt} sizes={x.houses.cols === 4 ? '(min-width: 1000px) 25vw, (min-width: 600px) 50vw, 100vw' : '(min-width: 1000px) 33vw, (min-width: 600px) 50vw, 100vw'} /></div>
+                  </Zoom>
+                </R>
+              ))}
+            </div>
+          </div>
+          {houseView.viewer}
         </section>
       )}
 

@@ -57,11 +57,29 @@ export const PROJECTS = [
     title: 'Amica Residences Orion | Lots in Sabatan, Orion, Bataan',
     desc: 'Amica Residences Orion is a subdivision by Rabino Home Builders Corporation in Brgy. Sabatan, Orion, Bataan. See the site development plan and book a site visit.',
     intro: 'A subdivision by Rabino Home Builders Corporation in Barangay Sabatan, Orion, Bataan.',
-    // sign: its two signs reach close to both edges of the picture (the letters start about 48 px in from each side of
-    // 900), so wherever it is framed it is 16:9 and kept still: a 4:3 frame, or the slow zoom of a row, cuts letters.
-    card: { img: 'amica-orion-entrance-render.jpg', alt: '3D render of the entrance road and gate of Amica Residences Orion', sign: true },
+    // Its entrance, in the owner's photographs of 17 December 2026, in place of the 3D render of the gate
+    // (amica-orion-entrance-render.jpg). The guardhouse is its card everywhere: its "Amica Residences" letters sit in
+    // the middle (37% to 59% of the width), so no frame cuts them. sign keeps it 16:9 and still all the same. also: the
+    // gates, which fade in and out over it at the top of its page only.
+    card: {
+      img: 'amica-orion-guardhouse-1600.jpg', srcset: [['amica-orion-guardhouse-960.jpg', 960], ['amica-orion-guardhouse-1600.jpg', 1600]], sign: true,
+      alt: 'The guardhouse at the entrance of Amica Residences Orion, with the steel letters of its "Amica Residences" sign, planting in front and its sliding gates',
+      also: { img: 'amica-orion-gates-1600.jpg', srcset: [['amica-orion-gates-960.jpg', 960], ['amica-orion-gates-1600.jpg', 1600]], alt: 'The entrance of Amica Residences Orion from the road: its gates on both sides of the guardhouse, with street lights and planting' },
+    },
     plan: { img: 'amica-orion-site-plan.jpg', alt: 'Site development plan of Amica Residences Orion, showing its lots, roads and open spaces' },
+    // The owner's drone photographs of 17 December 2026 (sent as "Amica Residences 1"). The whole subdivision (aerial)
+    // stands in the plan's section, with the plan small in its corner, so the two do not look like the same picture
+    // twice (the owner's word, the same day); its houses are a set of their own (houses), kept apart as asked.
+    aerial: { img: 'amica-orion-aerial-1600.jpg', srcset: [['amica-orion-aerial-960.jpg', 960], ['amica-orion-aerial-1600.jpg', 1600]], alt: 'Aerial photograph of the whole of Amica Residences Orion: its long straight roads among forest, the guardhouse at its gate, the houses built so far and its water tank at the far end', text: 'The whole subdivision from the air, in a photograph: its long, straight roads, the guardhouse at the gate, the houses built so far, and the water tank at the far end.' },
     more: null,
+    houses: {
+      title: 'Houses on its streets.', text: 'Two-storey houses built in Amica Residences Orion, photographed from the air: their gates and balconies from the street, and their roofs from above. Ask our marketing department which units are available now.',
+      list: [
+        ['amica-orion-houses-front-1600.jpg', 'amica-orion-houses-front-960.jpg', 'Aerial photograph of four two-storey houses in a row in Amica Residences Orion, with their gates, balconies and brown-and-white walls'],
+        ['amica-orion-houses-corner-1600.jpg', 'amica-orion-houses-corner-960.jpg', 'The same row of houses in Amica Residences Orion from the corner, with the street and its kerbs in front'],
+        ['amica-orion-houses-top-1600.jpg', 'amica-orion-houses-top-960.jpg', 'The roofs of the same four houses in Amica Residences Orion, seen from straight above, between two of its streets'],
+      ],
+    },
   },
   {
     // The owner's word (11 December 2026): the barangay is "Daan Pare", as its DHSUD papers spell it. The office's
@@ -78,6 +96,17 @@ export const PROJECTS = [
     intro: 'A subdivision by Rabino Home Builders Corporation in Barangay Daan Pare, Orion, Bataan, the same barangay as the company’s office.',
     card: { img: 'hero-entrance-1600.jpg', srcset: [['hero-entrance-960.jpg', 960], ['hero-entrance-1600.jpg', 1600]], alt: 'The entrance of Amica Residences 2: the gate, and the steel letters of its sign among planting' },
     plan: null,
+    // The owner's drone photographs of 17 December 2026, sent "as the site plan": it has none published yet, so they
+    // stand in its place as photographs (site), never labelled as a plan. The view from the hill first: the company's
+    // office (the RHBC Corporate Building, as on Home) stands beside its gate on the main road.
+    site: {
+      text: 'Amica Residences 2 from the air, in photographs: its roads and lots, the courts, the houses going up along its streets, and, beside its gate on the main road, the company’s office. Its site development plan is not posted yet.',
+      list: [
+        ['amica-r2-aerial-view-1600.jpg', 'amica-r2-aerial-view-960.jpg', 'Aerial photograph of Amica Residences 2 from the hill behind it: the company’s office and its gate on the main road in front, its roads and lots behind them, and the sea beyond'],
+        ['amica-r2-aerial-top-gate-1600.jpg', 'amica-r2-aerial-top-gate-960.jpg', 'Amica Residences 2 from straight above, at its gate: its roads and lots beside the main road'],
+        ['amica-r2-aerial-top-north-1600.jpg', 'amica-r2-aerial-top-north-960.jpg', 'Amica Residences 2 from straight above, further in: its roads, rows of houses being built, and the courts'],
+      ],
+    },
     more: { img: 'hero-signage-1600.jpg', srcset: [['hero-signage-960.jpg', 960], ['hero-signage-1600.jpg', 1600]], pos: '75% 50%', alt: 'The steel letters of the Amica Residences 2 sign, among planting at its entrance', title: 'At the entrance.', text: 'The steel sign of Amica Residences 2, beside its gate. Like the picture at the top of this page, it is a photograph.' },
   },
   {
@@ -91,8 +120,33 @@ export const PROJECTS = [
     title: 'Amica Residences Parang (4PH) | Lots in Sitio Nag-ilog, Bagac',
     desc: 'Amica Residences Parang (4PH), in ongoing development in Sitio Nag-ilog, Brgy. Parang, Bagac, Bataan. See the land and the site plan.',
     intro: 'A subdivision in ongoing development by Rabino Home Builders Corporation in Sitio Nag-ilog, Barangay Parang, Bagac, Bataan, on land that looks toward the mountains.',
-    card: { img: 'amica-parang-aerial.jpg', alt: 'Aerial photograph of coconut trees and a mountain at the Amica Residences Parang (4PH) site in Parang, Bagac' },
+    // Since 17 December 2026 (the owner's word) the wide drone photograph of the site, in place of the coconut trees and
+    // the mountain (amica-parang-aerial.jpg); 16:9 and still (wide), so the whole site shows.
+    card: { img: 'amica-parang-aerial-wide-1600.jpg', srcset: [['amica-parang-aerial-wide-960.jpg', 960], ['amica-parang-aerial-wide-1600.jpg', 1600]], wide: true, alt: 'Aerial photograph of Amica Residences Parang (4PH): its roads and cleared lots among forest and coconut trees, with the mountains to one side and the sea on the horizon' },
     plan: { img: 'amica-parang-site-plan.jpg', alt: 'Site development plan of Amica Residences Parang (4PH), showing its lots and roads' },
+    // The owner's drone photographs of 17 December 2026, sent "as the site plan": shown in the plan's place with the plan
+    // small in their corner, as for Amica Residences Orion. The wider view is the card, so it is not repeated here.
+    aerial: {
+      img: 'amica-parang-aerial-near-1600.jpg', srcset: [['amica-parang-aerial-near-960.jpg', 960], ['amica-parang-aerial-near-1600.jpg', 1600]],
+      alt: 'Aerial photograph of Amica Residences Parang (4PH): its concrete roads, cleared lots, the first buildings going up and its water tank, among coconut trees',
+      text: 'The site from the air, in a photograph: its concrete roads, the cleared lots between them, the first buildings going up and the water tank, among coconut trees.',
+    },
+    // The owner's photographs of 17 December 2026 of a house built on the site, sent "as the built house sample":
+    // outside first, then inside; eight, so four to a row (cols: 4). Originals in client-photos/amica-residences-parang-4ph/house-*.jpg.
+    houses: {
+      eyebrow: 'The sample house', cols: 4,
+      title: 'A house already built.', text: 'A sample house built in Amica Residences Parang (4PH): from the street, with its porch of red pavers, the wood-look ceiling under its roof and its stone-look tiles, and inside, its white walls, its windows and its toilet and bath. Ask our marketing department about the houses offered here.',
+      list: [
+        ['amica-parang-house-front-1600.jpg', 'amica-parang-house-front-960.jpg', 'Front of the sample house in Amica Residences Parang (4PH), brown with white trim, a dark door, a porch of red pavers and a wood-look ceiling under its roof'],
+        ['amica-parang-house-angle-1600.jpg', 'amica-parang-house-angle-960.jpg', 'The sample house in Amica Residences Parang (4PH) from one corner, with its side wall and its low front wall'],
+        ['amica-parang-house-front-near-1600.jpg', 'amica-parang-house-front-near-960.jpg', 'The front of the sample house in Amica Residences Parang (4PH), nearer, with its two windows, its door and its strip of stone-look tiles beside wood-look slats'],
+        ['amica-parang-house-side-1600.jpg', 'amica-parang-house-side-960.jpg', 'The side of a white house in Amica Residences Parang (4PH), with its wood-look eave, a light, its door and its windows, and houses being built beyond'],
+        ['amica-parang-house-detail-1600.jpg', 'amica-parang-house-detail-960.jpg', 'Close view of the small window of the sample house in Amica Residences Parang (4PH), set in stone-look tiles beside wood-look slats'],
+        ['amica-parang-house-inside-bath-1600.jpg', 'amica-parang-house-inside-bath-960.jpg', 'Inside the sample house in Amica Residences Parang (4PH): a white room with its front door, a window and the toilet and bath'],
+        ['amica-parang-house-inside-windows-1600.jpg', 'amica-parang-house-inside-windows-960.jpg', 'Inside the sample house in Amica Residences Parang (4PH): a white room with two windows looking out on coconut trees'],
+        ['amica-parang-house-inside-sink-1600.jpg', 'amica-parang-house-inside-sink-960.jpg', 'Inside the sample house in Amica Residences Parang (4PH): the toilet and bath, with its sink and window, beside the front door'],
+      ],
+    },
     more: { img: 'amica-parang-entrance-render.jpg', alt: '3D render of the entrance gate of Amica Residences Parang (4PH)', title: 'The planned entrance.', text: 'How the gate and guardhouse are designed to look. This picture is a 3D render from the developer, not a photograph.' },
   },
   {
@@ -105,7 +159,11 @@ export const PROJECTS = [
     title: 'Amica North Residences | Lots in Atilano Ricardo, Bagac, Bataan',
     desc: 'Amica North Residences is a subdivision by Rabino Home Builders Corporation in Brgy. Atilano Ricardo, Bagac, Bataan. See its DHSUD licences and book a visit.',
     intro: 'A subdivision in ongoing development by Rabino Home Builders Corporation in Barangay Atilano Ricardo, Bagac, Bataan.',
-    card: null, plan: null, more: null,
+    // The owner's two aerial photographs of the whole site (17 December 2026). wide: framed 16:9 and kept still
+    // everywhere, like a sign, so the whole site stays in view. The first is its card, the second its band.
+    card: { img: 'amica-north-aerial-1600.jpg', srcset: [['amica-north-aerial-960.jpg', 960], ['amica-north-aerial-1600.jpg', 1600]], wide: true, alt: 'Aerial photograph of Amica North Residences: its concrete roads, the cleared lots between them and the guardhouse at its gate, among the forest of Atilano Ricardo, Bagac' },
+    plan: null,
+    more: { img: 'amica-north-aerial-2-1600.jpg', srcset: [['amica-north-aerial-2-960.jpg', 960], ['amica-north-aerial-2-1600.jpg', 1600]], wide: true, alt: 'Aerial photograph of the whole of Amica North Residences, with its road winding up the hill and its water tank', title: 'The whole site.', text: 'Amica North Residences from above: its roads, its lots, the guardhouse at the gate, and the road that winds up the hill past the water tank. Like the picture at the top of this page, it is a photograph.' },
   },
   {
     // In Brgy. Parang since 12 December 2026, by the owner's word (Sitio Nag-ilog is Amica Residences Parang (4PH)'s).
