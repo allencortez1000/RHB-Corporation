@@ -2,16 +2,42 @@
 // The heading is a black band with the project's picture beside the text, and its facts on a white card.
 // A project with no photograph (its only picture is its site plan, or it has none yet) shows the card in the picture's
 // place. The site plan has a section of its own when there is one, then a second picture (more) and photographs of
-// its houses (houses), when it has them. Then the six house models where they are offered,
+// its houses (houses), when it has them; a video (video) comes first after the heading where there is one. Then the six house models where they are offered,
 // and the price section: the approved lines in place of prices and lots (the owner's word, 11 December 2026), the
 // marketing department's channels and the DHSUD numbers.
 // What is still to come (photographs, a site plan, licence numbers) is left off the page and listed in KULANG.md.
+import { useEffect, useRef, useState } from 'react';
 import { MODELS } from '../data/models.js';
 import { STATUS } from '../data/facts.js';
 import { cx, useLinks } from '../lib/links.jsx';
 import { AskLink, ModelTile, PriceAsk, Status } from '../components/sections.jsx';
-import { Btn, Go, Crumbs, Img, Pending, R, RiseNow, Words, nos } from '../components/ui.jsx';
+import { Btn, Go, Crumbs, Icon, Img, Pending, R, RiseNow, Words, nos } from '../components/ui.jsx';
 import { Zoom, useViewer } from '../components/Viewer.jsx';
+
+// The project's video: its poster with a large play button in the middle (the owner's word, 18 December 2026). The
+// browser's own controls show once it has started; paused, the button comes back. Without the script, the browser's
+// controls only.
+function ProjectVideo({ x }) {
+  const { asset } = useLinks();
+  const ref = useRef(null);
+  const [ready, setReady] = useState(false);       // the script runs, so the button can work
+  const [started, setStarted] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => { setReady(true); }, []);
+  const play = () => { const v = ref.current; if (v) { v.play(); v.focus(); } };
+  return (
+    <R kind="cover" className={cx('pvideo', ready && !playing && 'is-paused')}>
+      <video ref={ref} controls={!ready || started} playsInline preload="none" poster={asset('img/' + x.video.poster)}
+        onPlay={() => { setStarted(true); setPlaying(true); }} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)}>
+        <source src={asset('vid/' + x.video.file)} type="video/mp4" />
+        <a href={asset('vid/' + x.video.file)}>Download the video of {x.name}</a>
+      </video>
+      {ready && !playing && (
+        <button type="button" className="pvideo__play" onClick={play} aria-label={`Play the video of ${x.name}`}><Icon.play /></button>
+      )}
+    </R>
+  );
+}
 
 export default function ProjectPage({ x }) {
   const { asset, page, visitUrl } = useLinks();
@@ -75,6 +101,21 @@ export default function ProjectPage({ x }) {
       {/* the owner is sending new photographs of every project; until they come, the pictures here stay */}
       <Pending what={`bagong larawan ng ${x.name}`} />
       {!photo && <Pending what={`totoong larawan ng ${x.name}`} />}
+
+      {/* video: the developer's video of the project (18 December 2026), first after the heading; it plays only when
+          pressed, with its sound, and loads nothing but its poster until then */}
+      {x.video && (
+        <section className={cx('section', tone())} aria-labelledby="video-h">
+          <div className="container">
+            <header className="section__head section__head--center">
+              <p className="eyebrow">Video</p>
+              <Words as="h2" id="video-h" text="A look around." />
+              <R as="p" className="lede" delay={80}>{`${x.name} in a short video from the developer, from the air and on the ground. It has sound.`}</R>
+            </header>
+            <ProjectVideo x={x} />
+          </div>
+        </section>
+      )}
 
       {x.plan ? (
         <section className={cx('section', tone())} aria-labelledby="plan-h">

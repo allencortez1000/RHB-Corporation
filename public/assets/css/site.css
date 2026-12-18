@@ -248,6 +248,7 @@ main:focus{outline:none}
 .site-header.is-scrolled{background:#fff;box-shadow:0 1px 0 var(--line-strong)}
 .site-header.is-hidden{transform:translateY(-100%);box-shadow:none}
 .site-header__in{display:flex;align-items:center;gap:14px;height:100%}
+.site-header__menu{position:relative;display:flex;align-items:center;gap:14px}
 /* the logo, cut out, with nothing behind it: only a soft white glow that follows its outline, so it stays readable
    on the photographs the clear header runs over (on the white header it does not show) */
 .brand{flex:none;display:block;margin-right:auto}
@@ -263,6 +264,9 @@ main:focus{outline:none}
 .nav__list{display:flex;align-items:center;gap:2px;padding:4px 10px;border-radius:999px;background:var(--dark)}
 .nav :focus-visible{outline-color:var(--gold)}
 .nav__item{position:relative;display:flex;align-items:center}
+/* the dropdowns open under the menu and the button, from the menu's start to the button's end (the owner's word,
+   18 December 2026), whichever of the two is open */
+.nav__item.dd{position:static}
 .nav__link{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font:600 1rem var(--text);color:#fff;text-decoration:none;white-space:nowrap}
 .nav__link::after{content:"";position:absolute;left:12px;right:12px;bottom:8px;height:2px;border-radius:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
 .nav__link:hover::after,.nav__link.is-current::after{transform:scaleX(1)}
@@ -272,21 +276,39 @@ main:focus{outline:none}
 .dd__btn{display:grid;place-items:center;width:28px;height:40px;margin-left:-8px;padding:0;border:0;border-radius:8px;background:none;color:#fff;cursor:pointer}
 .dd__btn .i{width:16px;height:16px;transition:transform .25s var(--ease)}
 .dd.is-open .dd__btn .i{transform:rotate(180deg)}
-.dd__panel{position:absolute;top:calc(100% + 14px);left:-24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:10px;width:min(600px,70vw);padding:10px;border:1px solid var(--line);border-radius:var(--r);background:#fff;color:var(--ink);box-shadow:0 10px 24px -16px rgb(20 20 20 / .5);visibility:hidden;opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .25s var(--ease),visibility 0s .25s}
+.dd__panel{position:absolute;top:calc(100% + 14px);left:-14px;right:0;display:grid;gap:4px;padding:12px;border:1px solid rgb(20 20 20 / .06);border-radius:20px;background:#fff;color:var(--ink);box-shadow:0 30px 60px -24px rgb(20 20 20 / .4),0 2px 8px rgb(20 20 20 / .06);transform-origin:88% 0;visibility:hidden;opacity:0;transform:translateY(-10px) scale(.97);transition:opacity .14s,transform .14s,visibility 0s .14s}
 .dd__panel :focus-visible{outline-color:var(--ink)}
 .dd__panel::before{content:"";position:absolute;left:0;right:0;top:-18px;height:18px}
-.dd:hover .dd__panel,.dd:focus-within .dd__panel,.dd.is-open .dd__panel{visibility:visible;opacity:1;transform:none;transition-delay:0s}
-.dd.is-shut .dd__panel{visibility:hidden;opacity:0;transform:translateY(-6px)}
-.dd__all{display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:18px;border-radius:14px;background:var(--dark);color:#fff;text-decoration:none}
-.dd__all :focus-visible,.dd__all:focus-visible{outline-color:var(--ink)}
-.dd__all strong{font:800 1.375rem/1.05 var(--display);letter-spacing:-.02em}
-.dd__all span{font-size:var(--fs-small);color:var(--soft-on-dark)}
-.dd__list{display:grid;gap:2px}
-.dd__list a{display:block;padding:10px 14px;border-radius:10px;text-decoration:none;transition:background .2s}
+/* opening: the panel grows a little and settles; closing is quick, so the page never shows through it for long */
+.dd:hover .dd__panel,.dd:focus-within .dd__panel,.dd.is-open .dd__panel{visibility:visible;opacity:1;transform:none;transition:opacity .22s,transform .38s var(--ease),visibility 0s}
+.dd.is-shut .dd__panel{visibility:hidden;opacity:0;transform:translateY(-10px) scale(.97);transition:opacity .14s,transform .14s,visibility 0s .14s}
+.dd__list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+/* each item rises in after the one before; when the panel closes they go at once */
+.dd__list li{opacity:0;transform:translateY(8px);transition:opacity .1s,transform .1s}
+.dd:hover .dd__list li,.dd:focus-within .dd__list li,.dd.is-open .dd__list li{opacity:1;transform:none;transition:opacity .3s calc(60ms + var(--i) * 35ms),transform .45s var(--ease) calc(60ms + var(--i) * 35ms)}
+.dd.is-shut .dd__list li{opacity:0;transform:translateY(8px);transition:opacity .1s,transform .1s}
+.dd__list a{display:flex;align-items:center;gap:14px;padding:8px;border-radius:12px;text-decoration:none;transition:background .2s}
 .dd__list a:hover{background:var(--cream)}
 .dd__list a[aria-current]{background:var(--cream);box-shadow:inset 3px 0 var(--gold-ink)}
-.dd__list strong{display:block;font:700 1.0625rem/1.3 var(--display)}
-.dd__list span{font-size:var(--fs-small);color:var(--soft)}
+.dd__thumb{flex:none;width:72px;aspect-ratio:4 / 3;overflow:hidden;border-radius:9px;background:var(--cream)}
+.dd__thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.dd__thumb--none{display:grid;place-items:center;background:var(--dark);color:var(--gold)}
+.dd__thumb--none .i{width:34px;height:auto;transition:transform .5s var(--ease)}
+.dd__list a:hover .dd__thumb--none .i{transform:scale(1.12)}
+.dd__list a:hover .dd__thumb img{transform:scale(1.08)}
+.dd__txt{min-width:0}
+.dd__txt strong{display:block;font:700 1rem/1.3 var(--display);transition:color .2s}
+.dd__list a:hover .dd__txt strong{color:var(--gold-ink)}
+.dd__txt>span{display:block;margin-top:2px;font-size:var(--fs-small);line-height:1.4;color:var(--soft)}
+/* the section's own page, under the list: a line above it, the gold arrow moving on hover */
+.dd__all{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:6px;padding:14px 14px 12px;border-top:1px solid var(--line);border-radius:0 0 14px 14px;color:var(--ink);text-decoration:none;transition:background .2s}
+.dd__all:hover{background:var(--cream)}
+.dd__all strong{display:block;font:800 1.0625rem/1.3 var(--display);letter-spacing:-.01em}
+.dd__all span span{font-size:var(--fs-small);color:var(--soft)}
+.dd__all .i{flex:none;width:18px;height:18px;color:var(--gold-ink);transition:transform .25s var(--ease)}
+.dd__all:hover .i{transform:translateX(4px)}
+@media (prefers-reduced-motion:reduce){.dd__panel,.dd__list li,.dd__thumb img{transition:none !important;transform:none !important}}
+.nomotion .dd__panel,.nomotion .dd__list li,.nomotion .dd__thumb img{transition:none !important;transform:none !important}
 
 /* the phone menu */
 .drawer{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;overflow-y:auto;visibility:hidden;opacity:0;transform:translateY(-12px);transition:opacity .25s,transform .35s var(--ease),visibility 0s .35s}
@@ -1183,6 +1205,21 @@ html:not(.js) .walk__rooms,html:not(.js) .walk__rail,html:not(.js) .walk__hint,h
 .plan__inset .tag{left:6px;top:6px;padding:4px 10px;background:var(--dark);color:#fff}
 .plan__inset:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 /* aerial photographs of a site without a plan (site in facts.js): the first across, the others two to a row under it */
+/* the project video: wide, rounded, black while its poster loads */
+.pvideo{position:relative;max-width:1120px;margin-inline:auto}
+/* the play button, large and gold in the middle, with a ring that breathes out from it; gone while it plays */
+.pvideo__play{position:absolute;inset:0;z-index:2;display:grid;place-items:center;width:clamp(68px,8vw,104px);height:clamp(68px,8vw,104px);margin:auto;padding:0;border:0;border-radius:50%;background:var(--gold);color:var(--dark);box-shadow:0 14px 40px rgb(0 0 0 / .35);cursor:pointer;transition:transform .3s var(--ease),background .2s}
+.pvideo__play .i{width:42%;height:42%;margin-left:8%}
+.pvideo__play:hover{transform:scale(1.08);background:#fff}
+.pvideo__play:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.pvideo__play::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--gold);opacity:0}
+@media (prefers-reduced-motion:no-preference){.pvideo__play::after{animation:pvideo-ring 2.2s var(--ease) infinite}}
+.nomotion .pvideo__play::after{animation:none}
+@keyframes pvideo-ring{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.6)}}
+/* before it starts and while paused, the poster a little darker, so the button stands out */
+.pvideo::before{content:"";position:absolute;inset:0;z-index:1;border-radius:var(--r);background:rgb(0 0 0 / .18);opacity:0;pointer-events:none;transition:opacity .3s}
+.pvideo.is-paused::before{opacity:1}
+.pvideo video{display:block;width:100%;aspect-ratio:16 / 9;border-radius:var(--r);background:var(--dark);box-shadow:0 18px 50px rgba(0,0,0,.18)}
 .sitepics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.4vw,16px)}
 .sitepics>:first-child{grid-column:1 / -1}
 /* its focus ring is drawn inside the picture, as the rounded frame around it cuts off anything outside */

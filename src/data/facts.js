@@ -53,6 +53,9 @@ export const PROJECTS = [
   {
     slug: 'amica-residences-orion', name: 'Amica Residences Orion', status: 'rfo', models: true,
     where: 'Brgy. Sabatan, Orion, Bataan', town: 'Orion',
+    // The developer's video, sent 18 December 2026 (original in client-photos/video/), made smaller for the web:
+    // H.264 and AAC, 1920 x 1080, 43 seconds, with sound. Its poster is a frame from it.
+    video: { file: 'amica-residences-orion.mp4', poster: 'amica-residences-orion-video-1600.jpg' },
     dhsud: { lts: '0001407', cr: '0001365' },
     title: 'Amica Residences Orion | Lots in Sabatan, Orion, Bataan',
     desc: 'Amica Residences Orion is a subdivision by Rabino Home Builders Corporation in Brgy. Sabatan, Orion, Bataan. See the site development plan and book a site visit.',
@@ -93,6 +96,9 @@ export const PROJECTS = [
     // Home, which is made as tall as its letters need. pos centres the sign's letters in the 4:3 frame of the close-up.
     slug: 'amica-residences-2', name: 'Amica Residences 2', status: 'rfo', models: true,
     where: 'Brgy. Daan Pare, Orion, Bataan', town: 'Orion',
+    // The developer's video, sent 18 December 2026 (original in client-photos/video/), made smaller for the web:
+    // H.264 and AAC, 1920 x 1080, 41 seconds, with sound. Its poster is a frame from it.
+    video: { file: 'amica-residences-2.mp4', poster: 'amica-residences-2-video-1600.jpg' },
     dhsud: { lts: '0001406', cr: '0001364' },
     title: 'Amica Residences 2 | Lots in Daan Pare, Orion, Bataan',
     desc: 'Amica Residences 2 is a subdivision by Rabino Home Builders Corporation in Brgy. Daan Pare, Orion, Bataan. See its DHSUD licence and book a site visit.',
@@ -122,6 +128,9 @@ export const PROJECTS = [
     // Its DHSUD numbers were read from the certificates the owner showed on 14 December 2026.
     slug: 'amica-residences-parang-4ph', name: 'Amica Residences Parang (4PH)', status: 'dev', models: false,
     where: 'Sitio Nag-ilog, Brgy. Parang, Bagac, Bataan', town: 'Bagac',
+    // The developer's video, sent 18 December 2026 (original in client-photos/video/), made smaller for the web:
+    // H.264 and AAC, 1920 x 1080, 41 seconds, with sound. Its poster is a frame from it.
+    video: { file: 'amica-residences-parang-4ph.mp4', poster: 'amica-residences-parang-4ph-video-1600.jpg' },
     dhsud: { lts: '0000281', cr: '0000262' },
     title: 'Amica Residences Parang (4PH) | Lots in Sitio Nag-ilog, Bagac',
     desc: 'Amica Residences Parang (4PH), in ongoing development in Sitio Nag-ilog, Brgy. Parang, Bagac, Bataan. See the land and the site plan.',
@@ -161,6 +170,9 @@ export const PROJECTS = [
     // Ready for Occupancy (RFO) until 12 December 2026
     slug: 'amica-north-residences', name: 'Amica North Residences', status: 'dev', models: true,
     where: 'Brgy. Atilano Ricardo, Bagac, Bataan', town: 'Bagac',
+    // The developer's video, sent 18 December 2026 (original in client-photos/video/), made smaller for the web:
+    // H.264 and AAC, 1920 x 1080, 49 seconds, with sound. Its poster is a frame from it.
+    video: { file: 'amica-north-residences.mp4', poster: 'amica-north-residences-video-1600.jpg' },
     dhsud: { lts: ['0001404', '0001405'], cr: '0001363' },
     title: 'Amica North Residences | Lots in Atilano Ricardo, Bagac, Bataan',
     desc: 'Amica North Residences is a subdivision by Rabino Home Builders Corporation in Brgy. Atilano Ricardo, Bagac, Bataan. See its DHSUD licences and book a visit.',

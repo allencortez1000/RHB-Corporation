@@ -5,10 +5,12 @@ import { MODELS } from '../data/models.js';
 import { cx, useLinks } from '../lib/links.jsx';
 import { Icon, Img } from './ui.jsx';
 
-// The two menu items with a panel: the page of the section, and each of its pages. [path, name, line under it]
+// The two menu items with a panel: the page of the section, and each of its pages. [path, name, line under it, thumbnail]
+// The thumbnails (nav-<slug>.jpg, 192 x 144) are cut from the picture each has in the carousel or on its page. The
+// upcoming projects, whose only picture is a plan in fine lines, show the ridge of the hills in its place.
 const PANELS = {
-  projects: { sr: 'Show the subdivisions', all: 'The subdivisions, side by side', list: ALL_PROJECTS.map(x => ['projects/' + x.slug, x.name, x.status === 'soon' ? `Upcoming 2027 · ${x.town}, ${x.province}` : x.where]) },
-  'house-models': { sr: 'Show the house models', all: 'Six models, side by side', list: MODELS.map(m => ['house-models/' + m.slug, m.name, `${m.floor} sqm, ${m.bedrooms} bedrooms, ${m.baths} ${m.baths > 1 ? 'baths' : 'bath'}`]) },
+  projects: { sr: 'Show the subdivisions', all: 'The subdivisions, side by side', list: ALL_PROJECTS.map(x => ['projects/' + x.slug, x.name, x.status === 'soon' ? `Upcoming 2027 · ${x.town}, ${x.province}` : x.where, x.status === 'soon' ? null : `nav-${x.slug}.jpg`]) },
+  'house-models': { sr: 'Show the house models', all: 'Six models, side by side', list: MODELS.map(m => ['house-models/' + m.slug, m.name, `${m.floor} sqm, ${m.bedrooms} bedrooms, ${m.baths} ${m.baths > 1 ? 'baths' : 'bath'}`, `nav-${m.slug}.jpg`]) },
 };
 
 function Dropdown({ slug, label, href, current, here }) {
@@ -33,7 +35,7 @@ function Dropdown({ slug, label, href, current, here }) {
   }, []);
 
   return (
-    <li ref={ref} className={cx('nav__item dd', open && 'is-open', shut && 'is-shut')}
+    <li ref={ref} className={cx('nav__item dd', 'dd--' + slug, open && 'is-open', shut && 'is-shut')}
       onMouseEnter={() => setShut(false)}
       onMouseLeave={() => { if (!ref.current.contains(document.activeElement)) setOpen(false); }}
       onFocus={e => { if (!ref.current.contains(e.relatedTarget)) setShut(false); }}
@@ -46,13 +48,20 @@ function Dropdown({ slug, label, href, current, here }) {
           <span className="sr-only">{panel.sr}</span><Icon.chev />
         </button>
       )}
+      {/* white throughout (the owner's word, 18 December 2026): the pages two to a row, each with its thumbnail, rising
+          in one after another as the panel opens (--i), then the section's page under a line */}
       <div className="dd__panel" id={id}>
-        <a className="dd__all" href={href}><strong>All {label.toLowerCase()}</strong><span>{panel.all}</span></a>
         <ul className="dd__list">
-          {panel.list.map(([to, name, line]) => (
-            <li key={to}><a href={page(to)} aria-current={here(to)}><strong>{name}</strong><span>{line}</span></a></li>
+          {panel.list.map(([to, name, line, thumb], i) => (
+            <li key={to} style={{ '--i': i }}>
+              <a href={page(to)} aria-current={here(to)}>
+                <span className={cx('dd__thumb', !thumb && 'dd__thumb--none')}>{thumb ? <Img file={thumb} alt="" sizes="96px" /> : <Icon.ridge />}</span>
+                <span className="dd__txt"><strong>{name}</strong><span>{line}</span></span>
+              </a>
+            </li>
           ))}
         </ul>
+        <a className="dd__all" href={href}><span><strong>All {label.toLowerCase()}</strong><span>{panel.all}</span></span><Icon.arrow /></a>
       </div>
     </li>
   );
@@ -120,6 +129,8 @@ export default function Header({ p }) {
       <header ref={headerRef} className={cx('site-header', scrolled && 'is-scrolled', hidden && 'is-hidden')} onFocus={() => setHidden(false)}>
         <div className="container site-header__in">
           <a className="brand" href={page('')}><Img file="logo-rabino-cutout.png" alt={`${F.name}, home`} eager /></a>
+          {/* the menu and the button together, so the dropdowns open under both, from the menu's start to the button's end */}
+          <div className="site-header__menu">
           <nav className="nav" aria-label="Main">
             <ul className="nav__list">
               {NAV.map(([slug, label]) => PANELS[slug]
@@ -128,6 +139,7 @@ export default function Header({ p }) {
             </ul>
           </nav>
           <a className="btn btn--sm nav__cta" href={visitUrl()}><span>Book a site visit</span><Icon.arrow /></a>
+          </div>
           <button ref={menuBtn} className="menu-btn" type="button" aria-expanded={open} aria-controls="drawer" onClick={() => setOpen(true)}>
             <Icon.menu /><span>Menu</span>
           </button>

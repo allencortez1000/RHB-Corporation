@@ -167,9 +167,22 @@ There is no vector original yet. The logo comes from the JPG on the company's Fa
 
 When the client supplies a vector file or a clean transparent PNG, replace `logo-rabino.png` (keeping its name, or updating `schema()` and the sharing picture), remake the cutout from it (used by `Header.jsx` and `Intro.jsx`), and make the favicons and the sharing picture again.
 
+## Project videos
+
+Since 18 December 2026 four project pages show the developer's video, in "A look around." first after the heading (`video` in `facts.js`). It plays only when pressed, with its sound, and loads nothing but its poster until then. The originals, as sent, are kept in `client-photos/video/` (not published): two were over GitHub's 100 MB limit for one file. The web copies were made with ffmpeg: H.264 (CRF 23, at most 5 Mbit/s), AAC 128 kbit/s stereo, 1920 by 1080, `+faststart` so it starts before the whole file has come.
+
+| File in `public/assets/vid/` | Original | Length | Size | Poster (`public/assets/img/`, a frame from it, 1600 wide) |
+|---|---|---|---|---|
+| `amica-north-residences.mp4` | `Amica North Residences.mp4`, 56 MB | 49 s | 19 MB | `amica-north-residences-video-1600.jpg`, at 9.8 s, with its name |
+| `amica-residences-2.mp4` | `Amica Residences 2.mov`, 142 MB | 41 s | 22 MB | `amica-residences-2-video-1600.jpg`, at 8.2 s, with its name |
+| `amica-residences-orion.mp4` | `Amica Residences Orion.mp4`, 102 MB | 43 s | 24 MB | `amica-residences-orion-video-1600.jpg`, at 6.3 s, with its name |
+| `amica-residences-parang-4ph.mp4` | `Amica Residences Parang (4PH).mov`, 123 MB | 41 s | 17 MB | `amica-residences-parang-4ph-video-1600.jpg`, at 8.2 s, from the air |
+
+To add one: keep the original in `client-photos/video/`, encode it as above into `public/assets/vid/<slug>.mp4`, save a frame as `<slug>-video-1600.jpg`, and add `video: { file, poster }` to the project.
+
 ## The walkthrough pictures
 
-The site has no video. The Melvin walkthrough, as supplied on 10 December 2026 (`client-photos/video/melvin_walkthrough.mp4`: H.264, 1920 by 1080, 40 seconds, no sound track, 18 MB), is kept on the working computer only. `_build/make-walk-frames.mjs` cut it into ten pictures a second, WebP at quality 0.7, and the walkthrough page draws them as the visitor scrolls ([behaviour.md](behaviour.md)):
+Apart from the project videos, the site has no video. The Melvin walkthrough, as supplied on 10 December 2026 (`client-photos/video/melvin_walkthrough.mp4`: H.264, 1920 by 1080, 40 seconds, no sound track, 18 MB), is kept on the working computer only. `_build/make-walk-frames.mjs` cut it into ten pictures a second, WebP at quality 0.7, and the walkthrough page draws them as the visitor scrolls ([behaviour.md](behaviour.md)):
 
 | Folder | Pictures | Size | Loaded by |
 |---|---|---|---|
