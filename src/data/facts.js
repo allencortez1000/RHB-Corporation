@@ -102,6 +102,9 @@ export const PROJECTS = [
     // The owner's drone photographs of 17 December 2026, sent "as the site plan": it has none published yet, so they
     // stand in its place as photographs (site), never labelled as a plan. The view from the hill first: the company's
     // office (the RHBC Corporate Building, as on Home) stands beside its gate on the main road.
+    // In the Home carousel (and behind it) the owner's drone photograph of the site, not the gate: the owner's word,
+    // 18 December 2026. Its page and its row on Projects keep the gate, since the drone photographs are on its page already.
+    ccar: { img: 'amica-r2-aerial-view-1600.jpg', srcset: [['amica-r2-aerial-view-960.jpg', 960], ['amica-r2-aerial-view-1600.jpg', 1600]] },
     site: {
       text: 'Amica Residences 2 from the air, in photographs: its roads and lots, the courts, the houses going up along its streets, and, beside its gate on the main road, the company’s office. Its site development plan is not posted yet.',
       list: [
